@@ -88,7 +88,7 @@ app.get('/api/stats/global', async (req, res) => {
         const { sql: whereClause, params } = buildFilters(req.query);
 
         // Run independent queries in parallel
-        const [outcomes, intakes, locationsRaw, trendsRaw] = await Promise.all([
+        const [outcomes, intakes, locationsRaw, trendsRaw, intakeTypes] = await Promise.all([
             // 1. Outcome Distribution
             queryDB(`
                 SELECT Target_Outcome, COUNT(*) as count 
@@ -97,7 +97,7 @@ app.get('/api/stats/global', async (req, res) => {
                 GROUP BY Target_Outcome
             `, params),
 
-            // 2. Intake by Type
+            // 2. Intake by Type (Species)
             queryDB(`
                 SELECT Intake_Animal_Type, COUNT(*) as count 
                 FROM animals 
@@ -115,9 +115,7 @@ app.get('/api/stats/global', async (req, res) => {
                 LIMIT 200
             `, params),
 
-            // 4. Time Series Trend (Adoptions per Month) - SQLite specific string manipulation
-            // DateTime format is 'MM/DD/YYYY ...'. We extract YYYY-MM for sorting.
-            // Substr(DateTime, 7, 4) is Year, Substr(DateTime, 1, 2) is Month.
+            // 4. Time Series Trend (Adoptions per Month)
             queryDB(`
                 SELECT 
                     substr(Outcome_DateTime, 7, 4) || '-' || substr(Outcome_DateTime, 1, 2) as month_year,
@@ -127,6 +125,14 @@ app.get('/api/stats/global', async (req, res) => {
                 GROUP BY month_year
                 ORDER BY month_year DESC
                 LIMIT 24
+            `, params),
+
+            // 5. Intake Source (Stray, Surrender, etc.)
+            queryDB(`
+                SELECT Intake_Intake_Type, COUNT(*) as count
+                FROM animals
+                ${whereClause}
+                GROUP BY Intake_Intake_Type
             `, params)
         ]);
 
@@ -155,7 +161,8 @@ app.get('/api/stats/global', async (req, res) => {
             outcomes,
             intakes,
             locations,
-            trends
+            trends,
+            intake_types: intakeTypes
         });
     } catch (err) {
         res.status(500).json({ error: err.message });

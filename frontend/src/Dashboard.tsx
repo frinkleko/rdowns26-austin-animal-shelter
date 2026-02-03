@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, AreaChart, Area, CartesianGrid } from 'recharts';
+import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, AreaChart, Area, CartesianGrid, RadialBarChart, RadialBar } from 'recharts';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
-import { Filter, LayoutGrid, Map as MapIcon, List, Info, Search, ShieldCheck, Heart, Clock, ChevronDown, MapPin, TrendingUp } from 'lucide-react';
+import { Filter, LayoutGrid, Map as MapIcon, List, Info, Search, ShieldCheck, Heart, Clock, ChevronDown, MapPin, TrendingUp, AlertCircle } from 'lucide-react';
 import 'leaflet/dist/leaflet.css';
 
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
@@ -18,6 +18,7 @@ interface Stats {
       top_breeds: string[];
   }[];
   trends: { month_year: string; count: number }[];
+  intake_types: { Intake_Intake_Type: string; count: number }[];
 }
 
 interface Animal {
@@ -268,7 +269,7 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                     </div>
                 </div>
 
-                {/* BOTTOM CHARTS */}
+                {/* ROW 1: Distribution Charts */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
                     <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
                         <div className="flex items-center justify-between mb-8">
@@ -305,29 +306,54 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                     </div>
                 </div>
 
-                {/* NEW: ADOPTION TRENDS CHART */}
-                <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px] max-w-7xl mx-auto mt-8">
-                    <div className="flex items-center justify-between mb-8">
-                        <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                            <TrendingUp size={18} className="text-amber-500" />
-                            Adoption Trends (Monthly)
-                        </h3>
+                {/* ROW 2: Trends & Intake Source */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto mt-8">
+                    {/* Adoption Trends */}
+                    <div className="lg:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
+                        <div className="flex items-center justify-between mb-8">
+                            <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                                <TrendingUp size={18} className="text-amber-500" />
+                                Adoption Trends (Monthly)
+                            </h3>
+                        </div>
+                        <ResponsiveContainer width="100%" height="100%">
+                            <AreaChart data={stats.trends}>
+                                <defs>
+                                    <linearGradient id="colorTrend" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.8}/>
+                                        <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0}/>
+                                    </linearGradient>
+                                </defs>
+                                <XAxis dataKey="month_year" axisLine={false} tickLine={false} fontSize={12} minTickGap={30} />
+                                <YAxis axisLine={false} tickLine={false} fontSize={12} />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                                <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                                <Area type="monotone" dataKey="count" stroke="#8B5CF6" fillOpacity={1} fill="url(#colorTrend)" strokeWidth={3} />
+                            </AreaChart>
+                        </ResponsiveContainer>
                     </div>
-                    <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={stats.trends}>
-                            <defs>
-                                <linearGradient id="colorTrend" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.8}/>
-                                    <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0}/>
-                                </linearGradient>
-                            </defs>
-                            <XAxis dataKey="month_year" axisLine={false} tickLine={false} fontSize={12} minTickGap={30} />
-                            <YAxis axisLine={false} tickLine={false} fontSize={12} />
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                            <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                            <Area type="monotone" dataKey="count" stroke="#8B5CF6" fillOpacity={1} fill="url(#colorTrend)" strokeWidth={3} />
-                        </AreaChart>
-                    </ResponsiveContainer>
+
+                    {/* Intake Source */}
+                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
+                        <div className="flex items-center justify-between mb-8">
+                            <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                                <AlertCircle size={18} className="text-rose-500" />
+                                Intake Sources
+                            </h3>
+                        </div>
+                        <ResponsiveContainer width="100%" height="100%">
+                            <RadialBarChart innerRadius="10%" outerRadius="80%" barSize={10} data={stats.intake_types}>
+                                <RadialBar
+                                    label={{ position: 'insideStart', fill: '#fff' }}
+                                    background
+                                    dataKey="count"
+                                    cornerRadius={10}
+                                />
+                                <Legend iconSize={10} layout="vertical" verticalAlign="middle" wrapperStyle={{ right: 0 }} />
+                                <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                            </RadialBarChart>
+                        </ResponsiveContainer>
+                    </div>
                 </div>
             </div>
         )}
