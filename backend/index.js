@@ -35,6 +35,11 @@ const buildFilters = (query) => {
     let sql = ' WHERE 1=1';
     let params = [];
 
+    if (query.city && query.city !== 'All') {
+        sql += ' AND City = ?';
+        params.push(query.city);
+    }
+
     if (query.type && query.type !== 'All') {
         sql += ' AND Intake_Animal_Type = ?';
         params.push(query.type);
@@ -107,10 +112,10 @@ app.get('/api/stats/global', async (req, res) => {
 
             // 3. Outcomes by Location (Top 200)
             queryDB(`
-                SELECT Intake_Found_Location, COUNT(*) as count
+                SELECT Intake_Found_Location, City, COUNT(*) as count
                 FROM animals
                 ${whereClause} AND Target_Outcome = 'Adoption'
-                GROUP BY Intake_Found_Location
+                GROUP BY Intake_Found_Location, City
                 ORDER BY count DESC
                 LIMIT 200
             `, params),
@@ -118,11 +123,16 @@ app.get('/api/stats/global', async (req, res) => {
             // 4. Time Series Trend (Adoptions per Month)
             queryDB(`
                 SELECT 
-                    substr(Outcome_DateTime, 7, 4) || '-' || substr(Outcome_DateTime, 1, 2) as month_year,
+                    CASE
+                        WHEN Outcome_DateTime LIKE '__/__/%' THEN substr(Outcome_DateTime, 7, 4) || '-' || substr(Outcome_DateTime, 1, 2)
+                        WHEN Outcome_DateTime LIKE '____-__-%' THEN substr(Outcome_DateTime, 1, 4) || '-' || substr(Outcome_DateTime, 6, 2)
+                        ELSE 'Unknown'
+                    END as month_year,
                     COUNT(*) as count
                 FROM animals
                 ${whereClause} AND Target_Outcome = 'Adoption'
                 GROUP BY month_year
+                HAVING month_year != 'Unknown'
                 ORDER BY month_year DESC
                 LIMIT 24
             `, params),
@@ -139,6 +149,11 @@ app.get('/api/stats/global', async (req, res) => {
         // Fast Coordinate Generation (No DB calls inside loop)
         const locations = locationsRaw.map(loc => {
             const hash = loc.Intake_Found_Location.split("").reduce((a, b) => { a = ((a << 5) - a) + b.charCodeAt(0); return a & a }, 0);
+            const cityCenter = {
+                'Austin': { lat: 30.2672, lng: -97.7431 },
+                'Long Beach': { lat: 33.7701, lng: -118.1937 },
+                'San Jose': { lat: 37.3382, lng: -121.8863 },
+            }[loc.City] || { lat: 30.2672, lng: -97.7431 };
             
             // Radial Distribution
             const seed = (Math.abs(hash) % 10000) / 10000;
@@ -148,8 +163,8 @@ app.get('/api/stats/global', async (req, res) => {
 
             return {
                 ...loc,
-                lat: 30.2672 + dist * Math.cos(angle), 
-                lng: -97.7431 + dist * Math.sin(angle),
+                lat: cityCenter.lat + dist * Math.cos(angle), 
+                lng: cityCenter.lng + dist * Math.sin(angle),
                 top_breeds: [] // Disabled for performance
             };
         });

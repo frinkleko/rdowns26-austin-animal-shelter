@@ -45,6 +45,11 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
   });
   const [showFilters, setShowFilters] = useState(false);
   const [city, setCity] = useState("Austin");
+  const cityCenters: Record<string, [number, number]> = {
+    "Austin": [30.2672, -97.7431],
+    "Long Beach": [33.7701, -118.1937],
+    "San Jose": [37.3382, -121.8863],
+  };
 
   // React to external filter requests (e.g. from AI Tools)
   useEffect(() => {
@@ -55,21 +60,16 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
   }, [externalFilters]);
 
   const handleCityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-      const newCity = e.target.value;
-      if (newCity !== "Austin") {
-          alert(`Real-time data for ${newCity} is coming soon! Switching back to Austin demo.`);
-          setCity("Austin");
-      } else {
-          setCity(newCity);
-      }
+      setCity(e.target.value);
   };
 
   useEffect(() => {
-    const params = { ...filters };
+    const params = { ...filters, city };
     if (params.type === 'All') delete (params as any).type;
     if (params.age === 'All') delete (params as any).age;
     if (params.sex === 'All') delete (params as any).sex;
     if (params.condition === 'All') delete (params as any).condition;
+    if ((params as any).city === 'All') delete (params as any).city;
 
     if (view === 'map') {
         axios.get('http://localhost:3000/api/stats/global', { params })
@@ -80,7 +80,7 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
         .then(res => setAnimals(res.data))
         .catch(console.error);
     }
-  }, [filters, view]);
+  }, [filters, view, city]);
 
   const handleFilterChange = (key: string, value: string) => {
       setFilters(prev => ({ ...prev, [key]: value }));
@@ -106,9 +106,8 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                             className="appearance-none bg-blue-50 border border-blue-100 text-blue-700 font-bold py-1 pl-3 pr-8 rounded-lg cursor-pointer focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:bg-blue-100 transition-colors"
                         >
                             <option value="Austin">Austin</option>
-                            <option value="Dallas">Dallas</option>
-                            <option value="Houston">Houston</option>
-                            <option value="San Antonio">San Antonio</option>
+                            <option value="Long Beach">Long Beach</option>
+                            <option value="San Jose">San Jose</option>
                         </select>
                         <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 text-blue-500 pointer-events-none" size={16} />
                     </div>
@@ -218,7 +217,7 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
         {view === 'map' && stats && (
             <div className="space-y-8 animate-in fade-in zoom-in-95 duration-500 pb-10">
                 <div className="h-[65vh] min-h-[500px] rounded-3xl overflow-hidden shadow-2xl shadow-blue-100/50 border-4 border-white relative z-0">
-                    <MapContainer center={[30.2672, -97.7431]} zoom={11} style={{ height: '100%', width: '100%' }}>
+                    <MapContainer center={cityCenters[city] || cityCenters["Austin"]} zoom={11} style={{ height: '100%', width: '100%' }} key={city}>
                         <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" attribution='&copy; CARTO' />
                         {stats.locations.filter(loc => loc.lat && loc.lng).map((loc, idx) => (
                             <CircleMarker 

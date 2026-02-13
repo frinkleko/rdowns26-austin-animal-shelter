@@ -1,0 +1,1946 @@
+0 verbose cli /opt/homebrew/Cellar/node/25.6.1/bin/node /opt/homebrew/bin/npm
+1 info using npm@11.9.0
+2 info using node@v25.6.1
+3 silly config load:file:/opt/homebrew/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/.npmrc
+5 silly config load:file:/Users/lijinxin/.npmrc
+6 silly config load:file:/opt/homebrew/etc/npmrc
+7 verbose title npm install
+8 verbose argv "install" "--cache" "/Users/lijinxin/rdowns26-austin-animal-shelter/.npm-cache"
+9 verbose logfile logs-max:10 dir:/Users/lijinxin/rdowns26-austin-animal-shelter/.npm-cache/_logs/2026-02-13T16_56_30_371Z-
+10 verbose logfile /Users/lijinxin/rdowns26-austin-animal-shelter/.npm-cache/_logs/2026-02-13T16_56_30_371Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 http fetch GET https://registry.npmjs.org/npm attempt 1 failed with ENOTFOUND
+14 silly idealTree buildDeps
+15 silly reify mark retired [
+15 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/acorn'
+15 silly reify ]
+16 silly reify mark retired [
+16 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/acorn-jsx'
+16 silly reify ]
+17 silly reify mark retired [
+17 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ansi-styles'
+17 silly reify ]
+18 silly reify mark retired [
+18 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ajv'
+18 silly reify ]
+19 silly reify mark retired [
+19 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/argparse'
+19 silly reify ]
+20 silly reify mark retired [
+20 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/asynckit'
+20 silly reify ]
+21 silly reify mark retired [
+21 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/autoprefixer'
+21 silly reify ]
+22 silly reify mark retired [
+22 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/axios'
+22 silly reify ]
+23 silly reify mark retired [
+23 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/balanced-match'
+23 silly reify ]
+24 silly reify mark retired [
+24 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/baseline-browser-mapping'
+24 silly reify ]
+25 silly reify mark retired [
+25 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/brace-expansion'
+25 silly reify ]
+26 silly reify mark retired [
+26 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/browserslist'
+26 silly reify ]
+27 silly reify mark retired [
+27 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/call-bind-apply-helpers'
+27 silly reify ]
+28 silly reify mark retired [
+28 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/callsites'
+28 silly reify ]
+29 silly reify mark retired [
+29 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/caniuse-lite'
+29 silly reify ]
+30 silly reify mark retired [
+30 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/chalk'
+30 silly reify ]
+31 silly reify mark retired [
+31 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/clsx'
+31 silly reify ]
+32 silly reify mark retired [
+32 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/color-convert'
+32 silly reify ]
+33 silly reify mark retired [
+33 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/color-name'
+33 silly reify ]
+34 silly reify mark retired [
+34 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/combined-stream'
+34 silly reify ]
+35 silly reify mark retired [
+35 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/concat-map'
+35 silly reify ]
+36 silly reify mark retired [
+36 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/convert-source-map'
+36 silly reify ]
+37 silly reify mark retired [
+37 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/cross-spawn'
+37 silly reify ]
+38 silly reify mark retired [
+38 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/csstype'
+38 silly reify ]
+39 silly reify mark retired [
+39 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-array'
+39 silly reify ]
+40 silly reify mark retired [
+40 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-color'
+40 silly reify ]
+41 silly reify mark retired [
+41 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-ease'
+41 silly reify ]
+42 silly reify mark retired [
+42 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-format'
+42 silly reify ]
+43 silly reify mark retired [
+43 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-interpolate'
+43 silly reify ]
+44 silly reify mark retired [
+44 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-path'
+44 silly reify ]
+45 silly reify mark retired [
+45 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-shape'
+45 silly reify ]
+46 silly reify mark retired [
+46 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-scale'
+46 silly reify ]
+47 silly reify mark retired [
+47 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-time'
+47 silly reify ]
+48 silly reify mark retired [
+48 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-time-format'
+48 silly reify ]
+49 silly reify mark retired [
+49 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/debug'
+49 silly reify ]
+50 silly reify mark retired [
+50 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-timer'
+50 silly reify ]
+51 silly reify mark retired [
+51 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/decimal.js-light'
+51 silly reify ]
+52 silly reify mark retired [
+52 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/deep-is'
+52 silly reify ]
+53 silly reify mark retired [
+53 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/delayed-stream'
+53 silly reify ]
+54 silly reify mark retired [
+54 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/detect-libc'
+54 silly reify ]
+55 silly reify mark retired [
+55 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/dunder-proto'
+55 silly reify ]
+56 silly reify mark retired [
+56 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/electron-to-chromium'
+56 silly reify ]
+57 silly reify mark retired [
+57 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/enhanced-resolve'
+57 silly reify ]
+58 silly reify mark retired [
+58 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-define-property'
+58 silly reify ]
+59 silly reify mark retired [
+59 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-errors'
+59 silly reify ]
+60 silly reify mark retired [
+60 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-object-atoms'
+60 silly reify ]
+61 silly reify mark retired [
+61 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-set-tostringtag'
+61 silly reify ]
+62 silly reify mark retired [
+62 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-toolkit'
+62 silly reify ]
+63 silly reify mark retired [
+63 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/escalade'
+63 silly reify ]
+64 silly reify mark retired [
+64 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/esbuild'
+64 silly reify ]
+65 silly reify mark retired [
+65 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/escape-string-regexp'
+65 silly reify ]
+66 silly reify mark retired [
+66 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint'
+66 silly reify ]
+67 silly reify mark retired [
+67 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint-plugin-react-hooks'
+67 silly reify ]
+68 silly reify mark retired [
+68 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint-plugin-react-refresh'
+68 silly reify ]
+69 silly reify mark retired [
+69 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint-scope'
+69 silly reify ]
+70 silly reify mark retired [
+70 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint-visitor-keys'
+70 silly reify ]
+71 silly reify mark retired [
+71 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/espree'
+71 silly reify ]
+72 silly reify mark retired [
+72 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/esquery'
+72 silly reify ]
+73 silly reify mark retired [
+73 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/esrecurse'
+73 silly reify ]
+74 silly reify mark retired [
+74 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/estraverse'
+74 silly reify ]
+75 silly reify mark retired [
+75 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/esutils'
+75 silly reify ]
+76 silly reify mark retired [
+76 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eventemitter3'
+76 silly reify ]
+77 silly reify mark retired [
+77 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fast-deep-equal'
+77 silly reify ]
+78 silly reify mark retired [
+78 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fast-json-stable-stringify'
+78 silly reify ]
+79 silly reify mark retired [
+79 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fast-levenshtein'
+79 silly reify ]
+80 silly reify mark retired [
+80 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fdir'
+80 silly reify ]
+81 silly reify mark retired [
+81 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/file-entry-cache'
+81 silly reify ]
+82 silly reify mark retired [
+82 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/find-up'
+82 silly reify ]
+83 silly reify mark retired [
+83 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/flat-cache'
+83 silly reify ]
+84 silly reify mark retired [
+84 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/flatted'
+84 silly reify ]
+85 silly reify mark retired [
+85 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/follow-redirects'
+85 silly reify ]
+86 silly reify mark retired [
+86 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/form-data'
+86 silly reify ]
+87 silly reify mark retired [
+87 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fraction.js'
+87 silly reify ]
+88 silly reify mark retired [
+88 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fsevents'
+88 silly reify ]
+89 silly reify mark retired [
+89 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/function-bind'
+89 silly reify ]
+90 silly reify mark retired [
+90 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/gensync'
+90 silly reify ]
+91 silly reify mark retired [
+91 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/get-intrinsic'
+91 silly reify ]
+92 silly reify mark retired [
+92 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/get-proto'
+92 silly reify ]
+93 silly reify mark retired [
+93 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/glob-parent'
+93 silly reify ]
+94 silly reify mark retired [
+94 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/globals'
+94 silly reify ]
+95 silly reify mark retired [
+95 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/gopd'
+95 silly reify ]
+96 silly reify mark retired [
+96 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/graceful-fs'
+96 silly reify ]
+97 silly reify mark retired [
+97 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/has-flag'
+97 silly reify ]
+98 silly reify mark retired [
+98 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/has-symbols'
+98 silly reify ]
+99 silly reify mark retired [
+99 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/has-tostringtag'
+99 silly reify ]
+100 silly reify mark retired [
+100 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/hasown'
+100 silly reify ]
+101 silly reify mark retired [
+101 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/hermes-estree'
+101 silly reify ]
+102 silly reify mark retired [
+102 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/hermes-parser'
+102 silly reify ]
+103 silly reify mark retired [
+103 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ignore'
+103 silly reify ]
+104 silly reify mark retired [
+104 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/immer'
+104 silly reify ]
+105 silly reify mark retired [
+105 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/import-fresh'
+105 silly reify ]
+106 silly reify mark retired [
+106 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/imurmurhash'
+106 silly reify ]
+107 silly reify mark retired [
+107 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/internmap'
+107 silly reify ]
+108 silly reify mark retired [
+108 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/is-extglob'
+108 silly reify ]
+109 silly reify mark retired [
+109 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/is-glob'
+109 silly reify ]
+110 silly reify mark retired [
+110 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/isexe'
+110 silly reify ]
+111 silly reify mark retired [
+111 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/jiti'
+111 silly reify ]
+112 silly reify mark retired [
+112 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/js-tokens'
+112 silly reify ]
+113 silly reify mark retired [
+113 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/js-yaml'
+113 silly reify ]
+114 silly reify mark retired [
+114 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/jsesc'
+114 silly reify ]
+115 silly reify mark retired [
+115 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/json-buffer'
+115 silly reify ]
+116 silly reify mark retired [
+116 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/json-schema-traverse'
+116 silly reify ]
+117 silly reify mark retired [
+117 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/json-stable-stringify-without-jsonify'
+117 silly reify ]
+118 silly reify mark retired [
+118 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/json5'
+118 silly reify ]
+119 silly reify mark retired [
+119 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/keyv'
+119 silly reify ]
+120 silly reify mark retired [
+120 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/leaflet'
+120 silly reify ]
+121 silly reify mark retired [
+121 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/levn'
+121 silly reify ]
+122 silly reify mark retired [
+122 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lightningcss'
+122 silly reify ]
+123 silly reify mark retired [
+123 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lightningcss-darwin-arm64'
+123 silly reify ]
+124 silly reify mark retired [
+124 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/locate-path'
+124 silly reify ]
+125 silly reify mark retired [
+125 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lodash.merge'
+125 silly reify ]
+126 silly reify mark retired [
+126 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lru-cache'
+126 silly reify ]
+127 silly reify mark retired [
+127 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/magic-string'
+127 silly reify ]
+128 silly reify mark retired [
+128 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lucide-react'
+128 silly reify ]
+129 silly reify mark retired [
+129 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/math-intrinsics'
+129 silly reify ]
+130 silly reify mark retired [
+130 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/mime-db'
+130 silly reify ]
+131 silly reify mark retired [
+131 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/mime-types'
+131 silly reify ]
+132 silly reify mark retired [
+132 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ms'
+132 silly reify ]
+133 silly reify mark retired [
+133 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/minimatch'
+133 silly reify ]
+134 silly reify mark retired [
+134 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/nanoid'
+134 silly reify ]
+135 silly reify mark retired [
+135 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/natural-compare'
+135 silly reify ]
+136 silly reify mark retired [
+136 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/node-releases'
+136 silly reify ]
+137 silly reify mark retired [
+137 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/optionator'
+137 silly reify ]
+138 silly reify mark retired [
+138 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/p-limit'
+138 silly reify ]
+139 silly reify mark retired [
+139 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/p-locate'
+139 silly reify ]
+140 silly reify mark retired [
+140 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/parent-module'
+140 silly reify ]
+141 silly reify mark retired [
+141 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/path-exists'
+141 silly reify ]
+142 silly reify mark retired [
+142 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/path-key'
+142 silly reify ]
+143 silly reify mark retired [
+143 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/picocolors'
+143 silly reify ]
+144 silly reify mark retired [
+144 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/picomatch'
+144 silly reify ]
+145 silly reify mark retired [
+145 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/postcss'
+145 silly reify ]
+146 silly reify mark retired [
+146 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/postcss-value-parser'
+146 silly reify ]
+147 silly reify mark retired [
+147 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/proxy-from-env'
+147 silly reify ]
+148 silly reify mark retired [
+148 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/prelude-ls'
+148 silly reify ]
+149 silly reify mark retired [
+149 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/punycode'
+149 silly reify ]
+150 silly reify mark retired [
+150 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react'
+150 silly reify ]
+151 silly reify mark retired [
+151 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-dom'
+151 silly reify ]
+152 silly reify mark retired [
+152 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-is'
+152 silly reify ]
+153 silly reify mark retired [
+153 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-leaflet'
+153 silly reify ]
+154 silly reify mark retired [
+154 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-redux'
+154 silly reify ]
+155 silly reify mark retired [
+155 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-refresh'
+155 silly reify ]
+156 silly reify mark retired [
+156 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/recharts'
+156 silly reify ]
+157 silly reify mark retired [
+157 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/redux'
+157 silly reify ]
+158 silly reify mark retired [
+158 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/redux-thunk'
+158 silly reify ]
+159 silly reify mark retired [
+159 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/reselect'
+159 silly reify ]
+160 silly reify mark retired [
+160 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/resolve-from'
+160 silly reify ]
+161 silly reify mark retired [
+161 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/rollup'
+161 silly reify ]
+162 silly reify mark retired [
+162 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/scheduler'
+162 silly reify ]
+163 silly reify mark retired [
+163 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/semver'
+163 silly reify ]
+164 silly reify mark retired [
+164 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/shebang-command'
+164 silly reify ]
+165 silly reify mark retired [
+165 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/shebang-regex'
+165 silly reify ]
+166 silly reify mark retired [
+166 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/source-map-js'
+166 silly reify ]
+167 silly reify mark retired [
+167 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/strip-json-comments'
+167 silly reify ]
+168 silly reify mark retired [
+168 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/supports-color'
+168 silly reify ]
+169 silly reify mark retired [
+169 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/tailwindcss'
+169 silly reify ]
+170 silly reify mark retired [
+170 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/tapable'
+170 silly reify ]
+171 silly reify mark retired [
+171 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/tinyglobby'
+171 silly reify ]
+172 silly reify mark retired [
+172 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/tiny-invariant'
+172 silly reify ]
+173 silly reify mark retired [
+173 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ts-api-utils'
+173 silly reify ]
+174 silly reify mark retired [
+174 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/type-check'
+174 silly reify ]
+175 silly reify mark retired [
+175 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/typescript'
+175 silly reify ]
+176 silly reify mark retired [
+176 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/undici-types'
+176 silly reify ]
+177 silly reify mark retired [
+177 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/typescript-eslint'
+177 silly reify ]
+178 silly reify mark retired [
+178 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/update-browserslist-db'
+178 silly reify ]
+179 silly reify mark retired [
+179 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/uri-js'
+179 silly reify ]
+180 silly reify mark retired [
+180 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/use-sync-external-store'
+180 silly reify ]
+181 silly reify mark retired [
+181 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/victory-vendor'
+181 silly reify ]
+182 silly reify mark retired [
+182 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/vite'
+182 silly reify ]
+183 silly reify mark retired [
+183 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/which'
+183 silly reify ]
+184 silly reify mark retired [
+184 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/word-wrap'
+184 silly reify ]
+185 silly reify mark retired [
+185 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/yallist'
+185 silly reify ]
+186 silly reify mark retired [
+186 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/yocto-queue'
+186 silly reify ]
+187 silly reify mark retired [
+187 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/zod'
+187 silly reify ]
+188 silly reify mark retired [
+188 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/zod-validation-error'
+188 silly reify ]
+189 silly reify mark retired [
+189 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@alloc/quick-lru'
+189 silly reify ]
+190 silly reify mark retired [
+190 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/core'
+190 silly reify ]
+191 silly reify mark retired [
+191 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/code-frame'
+191 silly reify ]
+192 silly reify mark retired [
+192 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/compat-data'
+192 silly reify ]
+193 silly reify mark retired [
+193 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/generator'
+193 silly reify ]
+194 silly reify mark retired [
+194 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-compilation-targets'
+194 silly reify ]
+195 silly reify mark retired [
+195 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-globals'
+195 silly reify ]
+196 silly reify mark retired [
+196 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-module-imports'
+196 silly reify ]
+197 silly reify mark retired [
+197 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-module-transforms'
+197 silly reify ]
+198 silly reify mark retired [
+198 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-plugin-utils'
+198 silly reify ]
+199 silly reify mark retired [
+199 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-string-parser'
+199 silly reify ]
+200 silly reify mark retired [
+200 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-validator-identifier'
+200 silly reify ]
+201 silly reify mark retired [
+201 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-validator-option'
+201 silly reify ]
+202 silly reify mark retired [
+202 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helpers'
+202 silly reify ]
+203 silly reify mark retired [
+203 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/parser'
+203 silly reify ]
+204 silly reify mark retired [
+204 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/plugin-transform-react-jsx-self'
+204 silly reify ]
+205 silly reify mark retired [
+205 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/plugin-transform-react-jsx-source'
+205 silly reify ]
+206 silly reify mark retired [
+206 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/template'
+206 silly reify ]
+207 silly reify mark retired [
+207 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/traverse'
+207 silly reify ]
+208 silly reify mark retired [
+208 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/types'
+208 silly reify ]
+209 silly reify mark retired [
+209 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@esbuild/darwin-arm64'
+209 silly reify ]
+210 silly reify mark retired [
+210 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/config-array'
+210 silly reify ]
+211 silly reify mark retired [
+211 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/config-helpers'
+211 silly reify ]
+212 silly reify mark retired [
+212 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/core'
+212 silly reify ]
+213 silly reify mark retired [
+213 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/eslintrc'
+213 silly reify ]
+214 silly reify mark retired [
+214 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/js'
+214 silly reify ]
+215 silly reify mark retired [
+215 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/object-schema'
+215 silly reify ]
+216 silly reify mark retired [
+216 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/plugin-kit'
+216 silly reify ]
+217 silly reify mark retired [
+217 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint-community/eslint-utils'
+217 silly reify ]
+218 silly reify mark retired [
+218 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint-community/regexpp'
+218 silly reify ]
+219 silly reify mark retired [
+219 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanfs/core'
+219 silly reify ]
+220 silly reify mark retired [
+220 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanfs/node'
+220 silly reify ]
+221 silly reify mark retired [
+221 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanwhocodes/module-importer'
+221 silly reify ]
+222 silly reify mark retired [
+222 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanwhocodes/retry'
+222 silly reify ]
+223 silly reify mark retired [
+223 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/gen-mapping'
+223 silly reify ]
+224 silly reify mark retired [
+224 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/remapping'
+224 silly reify ]
+225 silly reify mark retired [
+225 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/resolve-uri'
+225 silly reify ]
+226 silly reify mark retired [
+226 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/sourcemap-codec'
+226 silly reify ]
+227 silly reify mark retired [
+227 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/trace-mapping'
+227 silly reify ]
+228 silly reify mark retired [
+228 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@react-leaflet/core'
+228 silly reify ]
+229 silly reify mark retired [
+229 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@reduxjs/toolkit'
+229 silly reify ]
+230 silly reify mark retired [
+230 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@rolldown/pluginutils'
+230 silly reify ]
+231 silly reify mark retired [
+231 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@rollup/rollup-darwin-arm64'
+231 silly reify ]
+232 silly reify mark retired [
+232 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@standard-schema/spec'
+232 silly reify ]
+233 silly reify mark retired [
+233 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@standard-schema/utils'
+233 silly reify ]
+234 silly reify mark retired [
+234 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/node'
+234 silly reify ]
+235 silly reify mark retired [
+235 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/oxide'
+235 silly reify ]
+236 silly reify mark retired [
+236 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/oxide-darwin-arm64'
+236 silly reify ]
+237 silly reify mark retired [
+237 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/postcss'
+237 silly reify ]
+238 silly reify mark retired [
+238 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/babel__core'
+238 silly reify ]
+239 silly reify mark retired [
+239 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/babel__generator'
+239 silly reify ]
+240 silly reify mark retired [
+240 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/babel__template'
+240 silly reify ]
+241 silly reify mark retired [
+241 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/babel__traverse'
+241 silly reify ]
+242 silly reify mark retired [
+242 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-array'
+242 silly reify ]
+243 silly reify mark retired [
+243 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-color'
+243 silly reify ]
+244 silly reify mark retired [
+244 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-ease'
+244 silly reify ]
+245 silly reify mark retired [
+245 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-interpolate'
+245 silly reify ]
+246 silly reify mark retired [
+246 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-path'
+246 silly reify ]
+247 silly reify mark retired [
+247 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-scale'
+247 silly reify ]
+248 silly reify mark retired [
+248 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-shape'
+248 silly reify ]
+249 silly reify mark retired [
+249 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-time'
+249 silly reify ]
+250 silly reify mark retired [
+250 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-timer'
+250 silly reify ]
+251 silly reify mark retired [
+251 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/estree'
+251 silly reify ]
+252 silly reify mark retired [
+252 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/json-schema'
+252 silly reify ]
+253 silly reify mark retired [
+253 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/node'
+253 silly reify ]
+254 silly reify mark retired [
+254 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/react'
+254 silly reify ]
+255 silly reify mark retired [
+255 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/react-dom'
+255 silly reify ]
+256 silly reify mark retired [
+256 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/use-sync-external-store'
+256 silly reify ]
+257 silly reify mark retired [
+257 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/eslint-plugin'
+257 silly reify ]
+258 silly reify mark retired [
+258 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/parser'
+258 silly reify ]
+259 silly reify mark retired [
+259 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/project-service'
+259 silly reify ]
+260 silly reify mark retired [
+260 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/scope-manager'
+260 silly reify ]
+261 silly reify mark retired [
+261 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/tsconfig-utils'
+261 silly reify ]
+262 silly reify mark retired [
+262 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/type-utils'
+262 silly reify ]
+263 silly reify mark retired [
+263 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/types'
+263 silly reify ]
+264 silly reify mark retired [
+264 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/typescript-estree'
+264 silly reify ]
+265 silly reify mark retired [
+265 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/utils'
+265 silly reify ]
+266 silly reify mark retired [
+266 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/visitor-keys'
+266 silly reify ]
+267 silly reify mark retired [
+267 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@vitejs/plugin-react'
+267 silly reify ]
+268 silly reify moves {
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/acorn': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.acorn-k2ReE89j',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/acorn-jsx': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.acorn-jsx-BPqzru9n',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ansi-styles': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.ansi-styles-sorpNXha',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ajv': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.ajv-KJyboVSi',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/argparse': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.argparse-447oRpk5',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/asynckit': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.asynckit-2EtHWfC4',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/autoprefixer': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.autoprefixer-9yhMKL8W',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/axios': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.axios-BBqggRom',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/balanced-match': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.balanced-match-YGc2AyMg',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/baseline-browser-mapping': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.baseline-browser-mapping-8r7WBQqf',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/brace-expansion': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.brace-expansion-rWpMQ9SO',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/browserslist': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.browserslist-gRFo4rXL',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/call-bind-apply-helpers': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.call-bind-apply-helpers-IXoQNIyl',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/callsites': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.callsites-d485Wc2R',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/caniuse-lite': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.caniuse-lite-tOtXC585',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/chalk': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.chalk-jXSmxntw',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/clsx': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.clsx-xnFCSgBS',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/color-convert': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.color-convert-EuxEyHUi',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/color-name': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.color-name-CFZjwjk1',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/combined-stream': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.combined-stream-Y8Lxkrsn',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/concat-map': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.concat-map-Ugib3hoU',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/convert-source-map': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.convert-source-map-XLCDP6xk',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/cross-spawn': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.cross-spawn-cxNYkmYc',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/csstype': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.csstype-hrTQ0pYV',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-array': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-array-I5l4Nlzg',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-color': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-color-Nt3u2BTS',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-ease': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-ease-Iq2joI3T',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-format': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-format-9u3GmkRI',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-interpolate': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-interpolate-VBzoUoA6',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-path': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-path-XUVOM76P',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-shape': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-shape-pq79LxcG',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-scale': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-scale-pgCptZW8',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-time': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-time-LAuzrTbk',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-time-format': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-time-format-GtSadK5z',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/debug': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.debug-tnjsGJBr',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/d3-timer': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.d3-timer-Abd9gAZM',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/decimal.js-light': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.decimal.js-light-fBfYLjvZ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/deep-is': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.deep-is-Uo5uB94d',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/delayed-stream': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.delayed-stream-pdHK649u',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/detect-libc': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.detect-libc-hjxf0ZCl',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/dunder-proto': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.dunder-proto-CWPSeuoY',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/electron-to-chromium': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.electron-to-chromium-ifWGqkML',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/enhanced-resolve': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.enhanced-resolve-Lhb51CTE',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-define-property': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.es-define-property-hH0NGlPb',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-errors': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.es-errors-q2Vuv67q',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-object-atoms': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.es-object-atoms-zzP7pvdL',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-set-tostringtag': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.es-set-tostringtag-PqmH1fs2',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/es-toolkit': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.es-toolkit-lSZUjomK',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/escalade': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.escalade-qFJnsdjV',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/esbuild': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.esbuild-mBM9p7FJ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/escape-string-regexp': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.escape-string-regexp-fbwLmXgG',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.eslint-cIj5p9S2',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint-plugin-react-hooks': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.eslint-plugin-react-hooks-SIBVYJyC',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint-plugin-react-refresh': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.eslint-plugin-react-refresh-FbFJCNIu',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint-scope': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.eslint-scope-cexRNfNV',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eslint-visitor-keys': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.eslint-visitor-keys-4xkFrwPN',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/espree': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.espree-hGuqyeeD',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/esquery': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.esquery-8F6C6WPH',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/esrecurse': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.esrecurse-soExajsr',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/estraverse': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.estraverse-2qqG1uPj',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/esutils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.esutils-QNHy7RXV',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/eventemitter3': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.eventemitter3-HKe3pcfa',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fast-deep-equal': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.fast-deep-equal-lLzXLNYM',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fast-json-stable-stringify': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.fast-json-stable-stringify-JsvD2rhO',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fast-levenshtein': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.fast-levenshtein-lf3E3Arc',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fdir': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.fdir-deN03CBb',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/file-entry-cache': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.file-entry-cache-Yhfn7uRm',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/find-up': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.find-up-mKZWGHLd',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/flat-cache': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.flat-cache-JLV5Ohxi',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/flatted': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.flatted-H7qO0rlZ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/follow-redirects': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.follow-redirects-IGBF4Eei',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/form-data': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.form-data-oOMW8w5R',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fraction.js': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.fraction.js-cVnyTRAi',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/fsevents': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.fsevents-dWPhaLXb',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/function-bind': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.function-bind-DlRLfl4R',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/gensync': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.gensync-JzSiB87F',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/get-intrinsic': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.get-intrinsic-q7JmzXoD',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/get-proto': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.get-proto-R6q8qdFf',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/glob-parent': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.glob-parent-VHLhEGqF',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/globals': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.globals-r9500reF',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/gopd': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.gopd-sFdOXBgf',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/graceful-fs': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.graceful-fs-4W44Tb0y',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/has-flag': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.has-flag-h8lFZ5jq',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/has-symbols': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.has-symbols-Q3CAGvmO',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/has-tostringtag': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.has-tostringtag-BCe6YHve',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/hasown': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.hasown-SX1AijwC',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/hermes-estree': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.hermes-estree-7z5MIG2s',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/hermes-parser': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.hermes-parser-zS4HBTks',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ignore': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.ignore-X7FGjM1V',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/immer': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.immer-q4MlFn5J',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/import-fresh': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.import-fresh-cECFixqo',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/imurmurhash': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.imurmurhash-RXuSKbbL',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/internmap': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.internmap-i6FAKPm1',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/is-extglob': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.is-extglob-nISC3Bev',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/is-glob': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.is-glob-jjxSxEl6',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/isexe': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.isexe-DlfF0kNq',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/jiti': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.jiti-mgQtX6vK',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/js-tokens': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.js-tokens-BxPlRF6T',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/js-yaml': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.js-yaml-uJ80MxkF',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/jsesc': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.jsesc-qbPPceHP',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/json-buffer': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.json-buffer-1kBSP7RS',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/json-schema-traverse': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.json-schema-traverse-TQP0kDhw',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/json-stable-stringify-without-jsonify': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.json-stable-stringify-without-jsonify-oj6xltgw',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/json5': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.json5-JAJix4Pg',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/keyv': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.keyv-SgYwjlQr',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/leaflet': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.leaflet-tMxgxZxW',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/levn': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.levn-oQV0G4oC',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lightningcss': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.lightningcss-alNslGiF',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lightningcss-darwin-arm64': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.lightningcss-darwin-arm64-LxNtTq4a',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/locate-path': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.locate-path-Jb06QI1O',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lodash.merge': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.lodash.merge-Pl6kforB',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lru-cache': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.lru-cache-weuPsRJo',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/magic-string': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.magic-string-RdHr22gh',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/lucide-react': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.lucide-react-LCSkq80o',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/math-intrinsics': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.math-intrinsics-rVSABMp7',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/mime-db': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.mime-db-9r4J8NCm',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/mime-types': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.mime-types-IkVwRRH4',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ms': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.ms-xm4lVykf',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/minimatch': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.minimatch-uMGEWm69',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/nanoid': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.nanoid-fvJeuxGW',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/natural-compare': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.natural-compare-mwvmy1Re',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/node-releases': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.node-releases-iyFADCIO',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/optionator': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.optionator-H9jZ3dbO',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/p-limit': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.p-limit-gBTlIGTL',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/p-locate': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.p-locate-fQ2UrN9l',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/parent-module': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.parent-module-zxLUtneg',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/path-exists': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.path-exists-47JvGVNe',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/path-key': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.path-key-fjS67tOA',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/picocolors': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.picocolors-TapZAtb0',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/picomatch': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.picomatch-COvDKAcb',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/postcss': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.postcss-bZFQ4fy5',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/postcss-value-parser': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.postcss-value-parser-QcQie43f',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/proxy-from-env': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.proxy-from-env-t7IbQ3PA',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/prelude-ls': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.prelude-ls-11tQsVAR',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/punycode': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.punycode-qdJJ616Y',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.react-Jn3Ag7QG',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-dom': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.react-dom-tDtX60NC',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-is': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.react-is-XOTT6S1k',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-leaflet': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.react-leaflet-tYmxUKfb',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-redux': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.react-redux-O4s7mFkX',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/react-refresh': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.react-refresh-gUHSmyfv',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/recharts': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.recharts-YfvZIFcH',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/redux': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.redux-wIRM5yeb',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/redux-thunk': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.redux-thunk-sCKFYSZp',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/reselect': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.reselect-gSwFqPZl',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/resolve-from': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.resolve-from-Q7X5drLa',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/rollup': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.rollup-0jNzJIdH',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/scheduler': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.scheduler-TM5dcEEy',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/semver': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.semver-ScU745qq',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/shebang-command': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.shebang-command-6owKo175',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/shebang-regex': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.shebang-regex-q19lmoFv',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/source-map-js': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.source-map-js-8oDajMDy',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/strip-json-comments': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.strip-json-comments-pvRzVZAa',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/supports-color': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.supports-color-F2QMYnBc',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/tailwindcss': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.tailwindcss-TtanbygT',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/tapable': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.tapable-YosLW57T',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/tinyglobby': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.tinyglobby-zJRRsIDr',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/tiny-invariant': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.tiny-invariant-NPFPt3sO',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/ts-api-utils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.ts-api-utils-OXMu6AYX',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/type-check': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.type-check-SPxNI7zh',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/typescript': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.typescript-axcp2YuE',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/undici-types': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.undici-types-IPviuFu2',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/typescript-eslint': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.typescript-eslint-J4NwRAFr',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/update-browserslist-db': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.update-browserslist-db-biZXX6cv',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/uri-js': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.uri-js-RhEWfuIu',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/use-sync-external-store': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.use-sync-external-store-D7xJHFEq',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/victory-vendor': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.victory-vendor-Fh0d84V6',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/vite': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.vite-hJ19oHiF',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/which': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.which-GQGoGGZK',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/word-wrap': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.word-wrap-UQmXxWO6',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/yallist': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.yallist-3VqKYiyj',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/yocto-queue': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.yocto-queue-mjsFBdDH',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/zod': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.zod-m1jX1jHn',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/zod-validation-error': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/.zod-validation-error-NpBySPhU',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@alloc/quick-lru': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@alloc/.quick-lru-ueb236lV',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/core': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.core-fMVlxMSb',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/code-frame': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.code-frame-640mBcMW',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/compat-data': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.compat-data-fTPXHVQf',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/generator': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.generator-h1OnAmlK',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-compilation-targets': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helper-compilation-targets-UQhqDuYt',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-globals': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helper-globals-tHII4fWZ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-module-imports': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helper-module-imports-vbjrjIKh',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-module-transforms': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helper-module-transforms-aXURdPLJ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-plugin-utils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helper-plugin-utils-hINl7P4N',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-string-parser': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helper-string-parser-L58iHFN8',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-validator-identifier': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helper-validator-identifier-nR3WSWHj',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helper-validator-option': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helper-validator-option-pPdcxb7w',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/helpers': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.helpers-mA1w5d8T',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/parser': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.parser-7FGiQpG2',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/plugin-transform-react-jsx-self': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.plugin-transform-react-jsx-self-c3ubEOnv',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/plugin-transform-react-jsx-source': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.plugin-transform-react-jsx-source-O1fuocW8',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/template': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.template-2XgDY6fT',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/traverse': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.traverse-aQDXbivN',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/types': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@babel/.types-yg5WBUmm',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@esbuild/darwin-arm64': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@esbuild/.darwin-arm64-LVbaVRiR',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/config-array': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/.config-array-c2i8vrqI',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/config-helpers': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/.config-helpers-BvFBovjI',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/core': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/.core-hQmJKNlF',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/eslintrc': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/.eslintrc-6H65aMbk',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/js': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/.js-C9nZJ72I',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/object-schema': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/.object-schema-8Qz96Ytn',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/plugin-kit': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint/.plugin-kit-ASXGEA1h',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint-community/eslint-utils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint-community/.eslint-utils-UrmGHN9J',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint-community/regexpp': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@eslint-community/.regexpp-edD9d0BO',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanfs/core': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanfs/.core-k8tXWyvl',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanfs/node': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanfs/.node-lACG13aw',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanwhocodes/module-importer': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanwhocodes/.module-importer-p1O8E2N1',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanwhocodes/retry': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@humanwhocodes/.retry-MCQIAKZ2',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/gen-mapping': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/.gen-mapping-hRRIEZbW',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/remapping': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/.remapping-FTGFMB53',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/resolve-uri': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/.resolve-uri-vX4QsWEO',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/sourcemap-codec': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/.sourcemap-codec-7mzcz3Df',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/trace-mapping': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@jridgewell/.trace-mapping-qHeia5Xq',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@react-leaflet/core': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@react-leaflet/.core-mE76ffG4',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@reduxjs/toolkit': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@reduxjs/.toolkit-uErpWysj',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@rolldown/pluginutils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@rolldown/.pluginutils-8Hh4VuTk',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@rollup/rollup-darwin-arm64': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@rollup/.rollup-darwin-arm64-S3WtmUDV',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@standard-schema/spec': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@standard-schema/.spec-9QDsMlUH',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@standard-schema/utils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@standard-schema/.utils-Ww0MqCeu',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/node': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/.node-MFilDYzC',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/oxide': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/.oxide-zJyPy7hn',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/oxide-darwin-arm64': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/.oxide-darwin-arm64-AFp3Uqtv',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/postcss': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@tailwindcss/.postcss-uHvpndCJ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/babel__core': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.babel__core-Ie3V0pi3',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/babel__generator': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.babel__generator-Ex51BG3i',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/babel__template': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.babel__template-z5tRQ9zL',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/babel__traverse': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.babel__traverse-xy88rOoG',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-array': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-array-4svMvCRN',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-color': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-color-i2ifLaen',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-ease': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-ease-XwYHFL6N',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-interpolate': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-interpolate-bvQWIiSK',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-path': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-path-p40B74pJ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-scale': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-scale-eyPQqotQ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-shape': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-shape-0WYXMmBU',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-time': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-time-p7KRr7MV',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/d3-timer': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.d3-timer-RV2T1UTk',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/estree': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.estree-umi1DvR0',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/json-schema': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.json-schema-T6dnck2q',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/node': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.node-CV6HVtl3',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/react': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.react-7unW035L',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/react-dom': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.react-dom-yNaJhacr',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/use-sync-external-store': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@types/.use-sync-external-store-fQuVPTvu',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/eslint-plugin': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.eslint-plugin-SqZHyZGe',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/parser': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.parser-tRKlBnG8',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/project-service': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.project-service-233f4j9l',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/scope-manager': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.scope-manager-SLgfo9SW',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/tsconfig-utils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.tsconfig-utils-zB1B6R2q',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/type-utils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.type-utils-f420C9GQ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/types': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.types-d4SRXxSU',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/typescript-estree': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.typescript-estree-6EsnRdLU',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/utils': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.utils-hh1jcPjQ',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/visitor-keys': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@typescript-eslint/.visitor-keys-LsAmuYPr',
+268 silly reify   '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@vitejs/plugin-react': '/Users/lijinxin/rdowns26-austin-animal-shelter/frontend/node_modules/@vitejs/.plugin-react-5y6U5gGW'
+268 silly reify }
+269 silly audit bulk request {
+269 silly audit   '@alloc/quick-lru': [ '5.2.0' ],
+269 silly audit   '@babel/code-frame': [ '7.29.0' ],
+269 silly audit   '@babel/compat-data': [ '7.29.0' ],
+269 silly audit   '@babel/core': [ '7.29.0' ],
+269 silly audit   '@babel/generator': [ '7.29.0' ],
+269 silly audit   '@babel/helper-compilation-targets': [ '7.28.6' ],
+269 silly audit   '@babel/helper-globals': [ '7.28.0' ],
+269 silly audit   '@babel/helper-module-imports': [ '7.28.6' ],
+269 silly audit   '@babel/helper-module-transforms': [ '7.28.6' ],
+269 silly audit   '@babel/helper-plugin-utils': [ '7.28.6' ],
+269 silly audit   '@babel/helper-string-parser': [ '7.27.1' ],
+269 silly audit   '@babel/helper-validator-identifier': [ '7.28.5' ],
+269 silly audit   '@babel/helper-validator-option': [ '7.27.1' ],
+269 silly audit   '@babel/helpers': [ '7.28.6' ],
+269 silly audit   '@babel/parser': [ '7.29.0' ],
+269 silly audit   '@babel/plugin-transform-react-jsx-self': [ '7.27.1' ],
+269 silly audit   '@babel/plugin-transform-react-jsx-source': [ '7.27.1' ],
+269 silly audit   '@babel/template': [ '7.28.6' ],
+269 silly audit   '@babel/traverse': [ '7.29.0' ],
+269 silly audit   '@babel/types': [ '7.29.0' ],
+269 silly audit   '@esbuild/aix-ppc64': [ '0.27.2' ],
+269 silly audit   '@esbuild/android-arm': [ '0.27.2' ],
+269 silly audit   '@esbuild/android-arm64': [ '0.27.2' ],
+269 silly audit   '@esbuild/android-x64': [ '0.27.2' ],
+269 silly audit   '@esbuild/darwin-arm64': [ '0.27.2' ],
+269 silly audit   '@esbuild/darwin-x64': [ '0.27.2' ],
+269 silly audit   '@esbuild/freebsd-arm64': [ '0.27.2' ],
+269 silly audit   '@esbuild/freebsd-x64': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-arm': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-arm64': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-ia32': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-loong64': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-mips64el': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-ppc64': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-riscv64': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-s390x': [ '0.27.2' ],
+269 silly audit   '@esbuild/linux-x64': [ '0.27.2' ],
+269 silly audit   '@esbuild/netbsd-arm64': [ '0.27.2' ],
+269 silly audit   '@esbuild/netbsd-x64': [ '0.27.2' ],
+269 silly audit   '@esbuild/openbsd-arm64': [ '0.27.2' ],
+269 silly audit   '@esbuild/openbsd-x64': [ '0.27.2' ],
+269 silly audit   '@esbuild/openharmony-arm64': [ '0.27.2' ],
+269 silly audit   '@esbuild/sunos-x64': [ '0.27.2' ],
+269 silly audit   '@esbuild/win32-arm64': [ '0.27.2' ],
+269 silly audit   '@esbuild/win32-ia32': [ '0.27.2' ],
+269 silly audit   '@esbuild/win32-x64': [ '0.27.2' ],
+269 silly audit   '@eslint-community/eslint-utils': [ '4.9.1' ],
+269 silly audit   'eslint-visitor-keys': [ '3.4.3', '4.2.1' ],
+269 silly audit   '@eslint-community/regexpp': [ '4.12.2' ],
+269 silly audit   '@eslint/config-array': [ '0.21.1' ],
+269 silly audit   '@eslint/config-helpers': [ '0.4.2' ],
+269 silly audit   '@eslint/core': [ '0.17.0' ],
+269 silly audit   '@eslint/eslintrc': [ '3.3.3' ],
+269 silly audit   globals: [ '14.0.0', '16.5.0' ],
+269 silly audit   '@eslint/js': [ '9.39.2' ],
+269 silly audit   '@eslint/object-schema': [ '2.1.7' ],
+269 silly audit   '@eslint/plugin-kit': [ '0.4.1' ],
+269 silly audit   '@humanfs/core': [ '0.19.1' ],
+269 silly audit   '@humanfs/node': [ '0.16.7' ],
+269 silly audit   '@humanwhocodes/module-importer': [ '1.0.1' ],
+269 silly audit   '@humanwhocodes/retry': [ '0.4.3' ],
+269 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+269 silly audit   '@jridgewell/remapping': [ '2.3.5' ],
+269 silly audit   '@jridgewell/resolve-uri': [ '3.1.2' ],
+269 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+269 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+269 silly audit   '@react-leaflet/core': [ '3.0.0' ],
+269 silly audit   '@reduxjs/toolkit': [ '2.11.2' ],
+269 silly audit   immer: [ '11.1.3', '10.2.0' ],
+269 silly audit   '@rolldown/pluginutils': [ '1.0.0-rc.2' ],
+269 silly audit   '@rollup/rollup-android-arm-eabi': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-android-arm64': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-darwin-arm64': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-darwin-x64': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-freebsd-arm64': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-freebsd-x64': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-arm-gnueabihf': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-arm-musleabihf': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-arm64-gnu': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-arm64-musl': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-loong64-gnu': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-loong64-musl': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-ppc64-gnu': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-ppc64-musl': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-riscv64-gnu': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-riscv64-musl': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-s390x-gnu': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-x64-gnu': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-linux-x64-musl': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-openbsd-x64': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-openharmony-arm64': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-win32-arm64-msvc': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-win32-ia32-msvc': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-win32-x64-gnu': [ '4.57.1' ],
+269 silly audit   '@rollup/rollup-win32-x64-msvc': [ '4.57.1' ],
+269 silly audit   '@standard-schema/spec': [ '1.1.0' ],
+269 silly audit   '@standard-schema/utils': [ '0.3.0' ],
+269 silly audit   '@tailwindcss/node': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-android-arm64': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-darwin-arm64': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-darwin-x64': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-freebsd-x64': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-linux-arm-gnueabihf': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-linux-arm64-gnu': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-linux-arm64-musl': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-linux-x64-gnu': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-linux-x64-musl': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-wasm32-wasi': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-win32-arm64-msvc': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/oxide-win32-x64-msvc': [ '4.1.18' ],
+269 silly audit   '@tailwindcss/postcss': [ '4.1.18' ],
+269 silly audit   '@types/babel__core': [ '7.20.5' ],
+269 silly audit   '@types/babel__generator': [ '7.27.0' ],
+269 silly audit   '@types/babel__template': [ '7.4.4' ],
+269 silly audit   '@types/babel__traverse': [ '7.28.0' ],
+269 silly audit   '@types/d3-array': [ '3.2.2' ],
+269 silly audit   '@types/d3-color': [ '3.1.3' ],
+269 silly audit   '@types/d3-ease': [ '3.0.2' ],
+269 silly audit   '@types/d3-interpolate': [ '3.0.4' ],
+269 silly audit   '@types/d3-path': [ '3.1.1' ],
+269 silly audit   '@types/d3-scale': [ '4.0.9' ],
+269 silly audit   '@types/d3-shape': [ '3.1.8' ],
+269 silly audit   '@types/d3-time': [ '3.0.4' ],
+269 silly audit   '@types/d3-timer': [ '3.0.2' ],
+269 silly audit   '@types/estree': [ '1.0.8' ],
+269 silly audit   '@types/json-schema': [ '7.0.15' ],
+269 silly audit   '@types/node': [ '24.10.10' ],
+269 silly audit   '@types/react': [ '19.2.10' ],
+269 silly audit   '@types/react-dom': [ '19.2.3' ],
+269 silly audit   '@types/use-sync-external-store': [ '0.0.6' ],
+269 silly audit   '@typescript-eslint/eslint-plugin': [ '8.54.0' ],
+269 silly audit   ignore: [ '7.0.5', '5.3.2' ],
+269 silly audit   '@typescript-eslint/parser': [ '8.54.0' ],
+269 silly audit   '@typescript-eslint/project-service': [ '8.54.0' ],
+269 silly audit   '@typescript-eslint/scope-manager': [ '8.54.0' ],
+269 silly audit   '@typescript-eslint/tsconfig-utils': [ '8.54.0' ],
+269 silly audit   '@typescript-eslint/type-utils': [ '8.54.0' ],
+269 silly audit   '@typescript-eslint/types': [ '8.54.0' ],
+269 silly audit   '@typescript-eslint/typescript-estree': [ '8.54.0' ],
+269 silly audit   'brace-expansion': [ '2.0.2', '1.1.12' ],
+269 silly audit   minimatch: [ '9.0.5', '3.1.2' ],
+269 silly audit   semver: [ '7.7.3', '6.3.1' ],
+269 silly audit   '@typescript-eslint/utils': [ '8.54.0' ],
+269 silly audit   '@typescript-eslint/visitor-keys': [ '8.54.0' ],
+269 silly audit   '@vitejs/plugin-react': [ '5.1.3' ],
+269 silly audit   acorn: [ '8.15.0' ],
+269 silly audit   'acorn-jsx': [ '5.3.2' ],
+269 silly audit   ajv: [ '6.12.6' ],
+269 silly audit   'ansi-styles': [ '4.3.0' ],
+269 silly audit   argparse: [ '2.0.1' ],
+269 silly audit   asynckit: [ '0.4.0' ],
+269 silly audit   autoprefixer: [ '10.4.24' ],
+269 silly audit   axios: [ '1.13.4' ],
+269 silly audit   'balanced-match': [ '1.0.2' ],
+269 silly audit   'baseline-browser-mapping': [ '2.9.19' ],
+269 silly audit   browserslist: [ '4.28.1' ],
+269 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+269 silly audit   callsites: [ '3.1.0' ],
+269 silly audit   'caniuse-lite': [ '1.0.30001767' ],
+269 silly audit   chalk: [ '4.1.2' ],
+269 silly audit   clsx: [ '2.1.1' ],
+269 silly audit   'color-convert': [ '2.0.1' ],
+269 silly audit   'color-name': [ '1.1.4' ],
+269 silly audit   'combined-stream': [ '1.0.8' ],
+269 silly audit   'concat-map': [ '0.0.1' ],
+269 silly audit   'convert-source-map': [ '2.0.0' ],
+269 silly audit   'cross-spawn': [ '7.0.6' ],
+269 silly audit   csstype: [ '3.2.3' ],
+269 silly audit   'd3-array': [ '3.2.4' ],
+269 silly audit   'd3-color': [ '3.1.0' ],
+269 silly audit   'd3-ease': [ '3.0.1' ],
+269 silly audit   'd3-format': [ '3.1.2' ],
+269 silly audit   'd3-interpolate': [ '3.0.1' ],
+269 silly audit   'd3-path': [ '3.1.0' ],
+269 silly audit   'd3-scale': [ '4.0.2' ],
+269 silly audit   'd3-shape': [ '3.2.0' ],
+269 silly audit   'd3-time': [ '3.1.0' ],
+269 silly audit   'd3-time-format': [ '4.1.0' ],
+269 silly audit   'd3-timer': [ '3.0.1' ],
+269 silly audit   debug: [ '4.4.3' ],
+269 silly audit   'decimal.js-light': [ '2.5.1' ],
+269 silly audit   'deep-is': [ '0.1.4' ],
+269 silly audit   'delayed-stream': [ '1.0.0' ],
+269 silly audit   'detect-libc': [ '2.1.2' ],
+269 silly audit   'dunder-proto': [ '1.0.1' ],
+269 silly audit   'electron-to-chromium': [ '1.5.286' ],
+269 silly audit   'enhanced-resolve': [ '5.19.0' ],
+269 silly audit   'es-define-property': [ '1.0.1' ],
+269 silly audit   'es-errors': [ '1.3.0' ],
+269 silly audit   'es-object-atoms': [ '1.1.1' ],
+269 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+269 silly audit   'es-toolkit': [ '1.44.0' ],
+269 silly audit   esbuild: [ '0.27.2' ],
+269 silly audit   escalade: [ '3.2.0' ],
+269 silly audit   'escape-string-regexp': [ '4.0.0' ],
+269 silly audit   eslint: [ '9.39.2' ],
+269 silly audit   'eslint-plugin-react-hooks': [ '7.0.1' ],
+269 silly audit   'eslint-plugin-react-refresh': [ '0.4.26' ],
+269 silly audit   'eslint-scope': [ '8.4.0' ],
+269 silly audit   espree: [ '10.4.0' ],
+269 silly audit   esquery: [ '1.7.0' ],
+269 silly audit   esrecurse: [ '4.3.0' ],
+269 silly audit   estraverse: [ '5.3.0' ],
+269 silly audit   esutils: [ '2.0.3' ],
+269 silly audit   eventemitter3: [ '5.0.4' ],
+269 silly audit   'fast-deep-equal': [ '3.1.3' ],
+269 silly audit   'fast-json-stable-stringify': [ '2.1.0' ],
+269 silly audit   'fast-levenshtein': [ '2.0.6' ],
+269 silly audit   fdir: [ '6.5.0' ],
+269 silly audit   'file-entry-cache': [ '8.0.0' ],
+269 silly audit   'find-up': [ '5.0.0' ],
+269 silly audit   'flat-cache': [ '4.0.1' ],
+269 silly audit   flatted: [ '3.3.3' ],
+269 silly audit   'follow-redirects': [ '1.15.11' ],
+269 silly audit   'form-data': [ '4.0.5' ],
+269 silly audit   'fraction.js': [ '5.3.4' ],
+269 silly audit   fsevents: [ '2.3.3' ],
+269 silly audit   'function-bind': [ '1.1.2' ],
+269 silly audit   gensync: [ '1.0.0-beta.2' ],
+269 silly audit   'get-intrinsic': [ '1.3.0' ],
+269 silly audit   'get-proto': [ '1.0.1' ],
+269 silly audit   'glob-parent': [ '6.0.2' ],
+269 silly audit   gopd: [ '1.2.0' ],
+269 silly audit   'graceful-fs': [ '4.2.11' ],
+269 silly audit   'has-flag': [ '4.0.0' ],
+269 silly audit   'has-symbols': [ '1.1.0' ],
+269 silly audit   'has-tostringtag': [ '1.0.2' ],
+269 silly audit   hasown: [ '2.0.2' ],
+269 silly audit   'hermes-estree': [ '0.25.1' ],
+269 silly audit   'hermes-parser': [ '0.25.1' ],
+269 silly audit   'import-fresh': [ '3.3.1' ],
+269 silly audit   imurmurhash: [ '0.1.4' ],
+269 silly audit   internmap: [ '2.0.3' ],
+269 silly audit   'is-extglob': [ '2.1.1' ],
+269 silly audit   'is-glob': [ '4.0.3' ],
+269 silly audit   isexe: [ '2.0.0' ],
+269 silly audit   jiti: [ '2.6.1' ],
+269 silly audit   'js-tokens': [ '4.0.0' ],
+269 silly audit   'js-yaml': [ '4.1.1' ],
+269 silly audit   jsesc: [ '3.1.0' ],
+269 silly audit   'json-buffer': [ '3.0.1' ],
+269 silly audit   'json-schema-traverse': [ '0.4.1' ],
+269 silly audit   'json-stable-stringify-without-jsonify': [ '1.0.1' ],
+269 silly audit   json5: [ '2.2.3' ],
+269 silly audit   keyv: [ '4.5.4' ],
+269 silly audit   leaflet: [ '1.9.4' ],
+269 silly audit   levn: [ '0.4.1' ],
+269 silly audit   lightningcss: [ '1.30.2' ],
+269 silly audit   'lightningcss-android-arm64': [ '1.30.2' ],
+269 silly audit   'lightningcss-darwin-arm64': [ '1.30.2' ],
+269 silly audit   'lightningcss-darwin-x64': [ '1.30.2' ],
+269 silly audit   'lightningcss-freebsd-x64': [ '1.30.2' ],
+269 silly audit   'lightningcss-linux-arm-gnueabihf': [ '1.30.2' ],
+269 silly audit   'lightningcss-linux-arm64-gnu': [ '1.30.2' ],
+269 silly audit   'lightningcss-linux-arm64-musl': [ '1.30.2' ],
+269 silly audit   'lightningcss-linux-x64-gnu': [ '1.30.2' ],
+269 silly audit   'lightningcss-linux-x64-musl': [ '1.30.2' ],
+269 silly audit   'lightningcss-win32-arm64-msvc': [ '1.30.2' ],
+269 silly audit   'lightningcss-win32-x64-msvc': [ '1.30.2' ],
+269 silly audit   'locate-path': [ '6.0.0' ],
+269 silly audit   'lodash.merge': [ '4.6.2' ],
+269 silly audit   'lru-cache': [ '5.1.1' ],
+269 silly audit   'lucide-react': [ '0.563.0' ],
+269 silly audit   'magic-string': [ '0.30.21' ],
+269 silly audit   'math-intrinsics': [ '1.1.0' ],
+269 silly audit   'mime-db': [ '1.52.0' ],
+269 silly audit   'mime-types': [ '2.1.35' ],
+269 silly audit   ms: [ '2.1.3' ],
+269 silly audit   nanoid: [ '3.3.11' ],
+269 silly audit   'natural-compare': [ '1.4.0' ],
+269 silly audit   'node-releases': [ '2.0.27' ],
+269 silly audit   optionator: [ '0.9.4' ],
+269 silly audit   'p-limit': [ '3.1.0' ],
+269 silly audit   'p-locate': [ '5.0.0' ],
+269 silly audit   'parent-module': [ '1.0.1' ],
+269 silly audit   'path-exists': [ '4.0.0' ],
+269 silly audit   'path-key': [ '3.1.1' ],
+269 silly audit   picocolors: [ '1.1.1' ],
+269 silly audit   picomatch: [ '4.0.3' ],
+269 silly audit   postcss: [ '8.5.6' ],
+269 silly audit   'postcss-value-parser': [ '4.2.0' ],
+269 silly audit   'prelude-ls': [ '1.2.1' ],
+269 silly audit   'proxy-from-env': [ '1.1.0' ],
+269 silly audit   punycode: [ '2.3.1' ],
+269 silly audit   react: [ '19.2.4' ],
+269 silly audit   'react-dom': [ '19.2.4' ],
+269 silly audit   'react-is': [ '19.2.4' ],
+269 silly audit   'react-leaflet': [ '5.0.0' ],
+269 silly audit   'react-redux': [ '9.2.0' ],
+269 silly audit   'react-refresh': [ '0.18.0' ],
+269 silly audit   recharts: [ '3.7.0' ],
+269 silly audit   redux: [ '5.0.1' ],
+269 silly audit   'redux-thunk': [ '3.1.0' ],
+269 silly audit   reselect: [ '5.1.1' ],
+269 silly audit   'resolve-from': [ '4.0.0' ],
+269 silly audit   rollup: [ '4.57.1' ],
+269 silly audit   scheduler: [ '0.27.0' ],
+269 silly audit   'shebang-command': [ '2.0.0' ],
+269 silly audit   'shebang-regex': [ '3.0.0' ],
+269 silly audit   'source-map-js': [ '1.2.1' ],
+269 silly audit   'strip-json-comments': [ '3.1.1' ],
+269 silly audit   'supports-color': [ '7.2.0' ],
+269 silly audit   tailwindcss: [ '4.1.18' ],
+269 silly audit   tapable: [ '2.3.0' ],
+269 silly audit   'tiny-invariant': [ '1.3.3' ],
+269 silly audit   tinyglobby: [ '0.2.15' ],
+269 silly audit   'ts-api-utils': [ '2.4.0' ],
+269 silly audit   'type-check': [ '0.4.0' ],
+269 silly audit   typescript: [ '5.9.3' ],
+269 silly audit   'typescript-eslint': [ '8.54.0' ],
+269 silly audit   'undici-types': [ '7.16.0' ],
+269 silly audit   'update-browserslist-db': [ '1.2.3' ],
+269 silly audit   'uri-js': [ '4.4.1' ],
+269 silly audit   'use-sync-external-store': [ '1.6.0' ],
+269 silly audit   'victory-vendor': [ '37.3.6' ],
+269 silly audit   vite: [ '7.3.1' ],
+269 silly audit   which: [ '2.0.2' ],
+269 silly audit   'word-wrap': [ '1.2.5' ],
+269 silly audit   yallist: [ '3.1.1' ],
+269 silly audit   'yocto-queue': [ '0.1.0' ],
+269 silly audit   zod: [ '4.3.6' ],
+269 silly audit   'zod-validation-error': [ '4.0.2' ]
+269 silly audit }
+270 verbose audit error FetchError: request to https://registry.npmjs.org/-/npm/v1/security/advisories/bulk failed, reason: getaddrinfo ENOTFOUND registry.npmjs.org
+270 verbose audit error     at ClientRequest.<anonymous> (/opt/homebrew/lib/node_modules/npm/node_modules/minipass-fetch/lib/index.js:130:14)
+270 verbose audit error     at ClientRequest.emit (node:events:508:20)
+270 verbose audit error     at emitErrorEvent (node:_http_client:108:11)
+270 verbose audit error     at _destroy (node:_http_client:963:9)
+270 verbose audit error     at onSocketNT (node:_http_client:983:5)
+270 verbose audit error     at process.processTicksAndRejections (node:internal/process/task_queues:91:21) {
+270 verbose audit error   code: 'ENOTFOUND',
+270 verbose audit error   errno: 'ENOTFOUND',
+270 verbose audit error   syscall: 'getaddrinfo',
+270 verbose audit error   hostname: 'registry.npmjs.org',
+270 verbose audit error   type: 'system'
+270 verbose audit error }
+271 silly audit error undefined
+272 silly audit report null
+273 http cache @typescript-eslint/visitor-keys@https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.54.0.tgz 0ms (cache hit)
+274 http cache @typescript-eslint/utils@https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.54.0.tgz 0ms (cache hit)
+275 http cache @typescript-eslint/typescript-estree@https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.54.0.tgz 0ms (cache hit)
+276 http cache @vitejs/plugin-react@https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-5.1.3.tgz 0ms (cache hit)
+277 http cache @typescript-eslint/types@https://registry.npmjs.org/@typescript-eslint/types/-/types-8.54.0.tgz 0ms (cache hit)
+278 http cache @typescript-eslint/type-utils@https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.54.0.tgz 0ms (cache hit)
+279 http cache @typescript-eslint/tsconfig-utils@https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.54.0.tgz 0ms (cache hit)
+280 http cache @typescript-eslint/parser@https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.54.0.tgz 0ms (cache hit)
+281 http cache @types/use-sync-external-store@https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.6.tgz 0ms (cache hit)
+282 http cache @typescript-eslint/eslint-plugin@https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.54.0.tgz 0ms (cache hit)
+283 http cache @types/react-dom@https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz 0ms (cache hit)
+284 http cache @types/node@https://registry.npmjs.org/@types/node/-/node-24.10.10.tgz 0ms (cache hit)
+285 http cache @types/json-schema@https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz 0ms (cache hit)
+286 http cache @typescript-eslint/project-service@https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.54.0.tgz 0ms (cache hit)
+287 http cache @types/react@https://registry.npmjs.org/@types/react/-/react-19.2.10.tgz 0ms (cache hit)
+288 http cache @types/d3-timer@https://registry.npmjs.org/@types/d3-timer/-/d3-timer-3.0.2.tgz 0ms (cache hit)
+289 http cache @types/d3-time@https://registry.npmjs.org/@types/d3-time/-/d3-time-3.0.4.tgz 0ms (cache hit)
+290 http cache @types/d3-scale@https://registry.npmjs.org/@types/d3-scale/-/d3-scale-4.0.9.tgz 0ms (cache hit)
+291 http cache @typescript-eslint/scope-manager@https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.54.0.tgz 0ms (cache hit)
+292 http cache @types/d3-path@https://registry.npmjs.org/@types/d3-path/-/d3-path-3.1.1.tgz 0ms (cache hit)
+293 http cache @types/d3-shape@https://registry.npmjs.org/@types/d3-shape/-/d3-shape-3.1.8.tgz 0ms (cache hit)
+294 http cache @types/d3-ease@https://registry.npmjs.org/@types/d3-ease/-/d3-ease-3.0.2.tgz 0ms (cache hit)
+295 http cache @types/estree@https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz 0ms (cache hit)
+296 http cache @types/d3-interpolate@https://registry.npmjs.org/@types/d3-interpolate/-/d3-interpolate-3.0.4.tgz 0ms (cache hit)
+297 http cache @types/d3-color@https://registry.npmjs.org/@types/d3-color/-/d3-color-3.1.3.tgz 0ms (cache hit)
+298 http cache @types/babel__template@https://registry.npmjs.org/@types/babel__template/-/babel__template-7.4.4.tgz 0ms (cache hit)
+299 http cache @types/d3-array@https://registry.npmjs.org/@types/d3-array/-/d3-array-3.2.2.tgz 0ms (cache hit)
+300 http cache @tailwindcss/postcss@https://registry.npmjs.org/@tailwindcss/postcss/-/postcss-4.1.18.tgz 0ms (cache hit)
+301 http cache @types/babel__core@https://registry.npmjs.org/@types/babel__core/-/babel__core-7.20.5.tgz 0ms (cache hit)
+302 http cache @tailwindcss/oxide@https://registry.npmjs.org/@tailwindcss/oxide/-/oxide-4.1.18.tgz 0ms (cache hit)
+303 http cache @tailwindcss/oxide-darwin-arm64@https://registry.npmjs.org/@tailwindcss/oxide-darwin-arm64/-/oxide-darwin-arm64-4.1.18.tgz 0ms (cache hit)
+304 http cache @tailwindcss/node@https://registry.npmjs.org/@tailwindcss/node/-/node-4.1.18.tgz 0ms (cache hit)
+305 http cache @standard-schema/utils@https://registry.npmjs.org/@standard-schema/utils/-/utils-0.3.0.tgz 0ms (cache hit)
+306 http cache @standard-schema/spec@https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz 0ms (cache hit)
+307 http cache @reduxjs/toolkit@https://registry.npmjs.org/@reduxjs/toolkit/-/toolkit-2.11.2.tgz 0ms (cache hit)
+308 http cache @rolldown/pluginutils@https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.0-rc.2.tgz 0ms (cache hit)
+309 http cache @rollup/rollup-darwin-arm64@https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.57.1.tgz 0ms (cache hit)
+310 http cache @types/babel__traverse@https://registry.npmjs.org/@types/babel__traverse/-/babel__traverse-7.28.0.tgz 0ms (cache hit)
+311 http cache @react-leaflet/core@https://registry.npmjs.org/@react-leaflet/core/-/core-3.0.0.tgz 0ms (cache hit)
+312 http cache @jridgewell/trace-mapping@https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz 0ms (cache hit)
+313 http cache @types/babel__generator@https://registry.npmjs.org/@types/babel__generator/-/babel__generator-7.27.0.tgz 0ms (cache hit)
+314 http cache @jridgewell/sourcemap-codec@https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.5.tgz 0ms (cache hit)
+315 http cache @jridgewell/remapping@https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz 0ms (cache hit)
+316 http cache @jridgewell/resolve-uri@https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.2.tgz 0ms (cache hit)
+317 http cache @humanwhocodes/retry@https://registry.npmjs.org/@humanwhocodes/retry/-/retry-0.4.3.tgz 0ms (cache hit)
+318 http cache @jridgewell/gen-mapping@https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz 0ms (cache hit)
+319 http cache @humanfs/node@https://registry.npmjs.org/@humanfs/node/-/node-0.16.7.tgz 0ms (cache hit)
+320 http cache @humanfs/core@https://registry.npmjs.org/@humanfs/core/-/core-0.19.1.tgz 0ms (cache hit)
+321 http cache @eslint-community/regexpp@https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.12.2.tgz 0ms (cache hit)
+322 http cache @eslint/plugin-kit@https://registry.npmjs.org/@eslint/plugin-kit/-/plugin-kit-0.4.1.tgz 0ms (cache hit)
+323 http cache @humanwhocodes/module-importer@https://registry.npmjs.org/@humanwhocodes/module-importer/-/module-importer-1.0.1.tgz 0ms (cache hit)
+324 http cache @eslint/eslintrc@https://registry.npmjs.org/@eslint/eslintrc/-/eslintrc-3.3.3.tgz 0ms (cache hit)
+325 http cache @eslint/object-schema@https://registry.npmjs.org/@eslint/object-schema/-/object-schema-2.1.7.tgz 0ms (cache hit)
+326 http cache @eslint/core@https://registry.npmjs.org/@eslint/core/-/core-0.17.0.tgz 0ms (cache hit)
+327 http cache @eslint/config-helpers@https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.4.2.tgz 0ms (cache hit)
+328 http cache @eslint/js@https://registry.npmjs.org/@eslint/js/-/js-9.39.2.tgz 0ms (cache hit)
+329 http cache @esbuild/darwin-arm64@https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.27.2.tgz 0ms (cache hit)
+330 http cache @eslint-community/eslint-utils@https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.1.tgz 0ms (cache hit)
+331 http cache @eslint/config-array@https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.1.tgz 0ms (cache hit)
+332 http cache @babel/types@https://registry.npmjs.org/@babel/types/-/types-7.29.0.tgz 0ms (cache hit)
+333 http cache @babel/plugin-transform-react-jsx-source@https://registry.npmjs.org/@babel/plugin-transform-react-jsx-source/-/plugin-transform-react-jsx-source-7.27.1.tgz 0ms (cache hit)
+334 http cache @babel/parser@https://registry.npmjs.org/@babel/parser/-/parser-7.29.0.tgz 0ms (cache hit)
+335 http cache @babel/plugin-transform-react-jsx-self@https://registry.npmjs.org/@babel/plugin-transform-react-jsx-self/-/plugin-transform-react-jsx-self-7.27.1.tgz 0ms (cache hit)
+336 http cache @babel/template@https://registry.npmjs.org/@babel/template/-/template-7.28.6.tgz 0ms (cache hit)
+337 http cache @babel/helpers@https://registry.npmjs.org/@babel/helpers/-/helpers-7.28.6.tgz 0ms (cache hit)
+338 http cache @babel/helper-string-parser@https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.27.1.tgz 0ms (cache hit)
+339 http cache @babel/traverse@https://registry.npmjs.org/@babel/traverse/-/traverse-7.29.0.tgz 0ms (cache hit)
+340 http cache @babel/helper-validator-option@https://registry.npmjs.org/@babel/helper-validator-option/-/helper-validator-option-7.27.1.tgz 0ms (cache hit)
+341 http cache @babel/helper-module-transforms@https://registry.npmjs.org/@babel/helper-module-transforms/-/helper-module-transforms-7.28.6.tgz 0ms (cache hit)
+342 http cache @babel/helper-module-imports@https://registry.npmjs.org/@babel/helper-module-imports/-/helper-module-imports-7.28.6.tgz 0ms (cache hit)
+343 http cache @babel/helper-compilation-targets@https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-7.28.6.tgz 0ms (cache hit)
+344 http cache @babel/helper-globals@https://registry.npmjs.org/@babel/helper-globals/-/helper-globals-7.28.0.tgz 0ms (cache hit)
+345 http cache @babel/generator@https://registry.npmjs.org/@babel/generator/-/generator-7.29.0.tgz 0ms (cache hit)
+346 http cache @babel/helper-plugin-utils@https://registry.npmjs.org/@babel/helper-plugin-utils/-/helper-plugin-utils-7.28.6.tgz 0ms (cache hit)
+347 http cache @babel/compat-data@https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.29.0.tgz 0ms (cache hit)
+348 http cache zod-validation-error@https://registry.npmjs.org/zod-validation-error/-/zod-validation-error-4.0.2.tgz 0ms (cache hit)
+349 http cache zod@https://registry.npmjs.org/zod/-/zod-4.3.6.tgz 0ms (cache hit)
+350 http cache @babel/core@https://registry.npmjs.org/@babel/core/-/core-7.29.0.tgz 0ms (cache hit)
+351 http cache @alloc/quick-lru@https://registry.npmjs.org/@alloc/quick-lru/-/quick-lru-5.2.0.tgz 0ms (cache hit)
+352 http cache @babel/code-frame@https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz 0ms (cache hit)
+353 http cache yallist@https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz 0ms (cache hit)
+354 http cache word-wrap@https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz 0ms (cache hit)
+355 http cache which@https://registry.npmjs.org/which/-/which-2.0.2.tgz 0ms (cache hit)
+356 http cache @babel/helper-validator-identifier@https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz 0ms (cache hit)
+357 http cache victory-vendor@https://registry.npmjs.org/victory-vendor/-/victory-vendor-37.3.6.tgz 0ms (cache hit)
+358 http cache yocto-queue@https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz 0ms (cache hit)
+359 http cache vite@https://registry.npmjs.org/vite/-/vite-7.3.1.tgz 0ms (cache hit)
+360 http cache typescript-eslint@https://registry.npmjs.org/typescript-eslint/-/typescript-eslint-8.54.0.tgz 0ms (cache hit)
+361 http cache uri-js@https://registry.npmjs.org/uri-js/-/uri-js-4.4.1.tgz 0ms (cache hit)
+362 http cache typescript@https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz 0ms (cache hit)
+363 http cache update-browserslist-db@https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.2.3.tgz 0ms (cache hit)
+364 http cache use-sync-external-store@https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.6.0.tgz 0ms (cache hit)
+365 http cache tinyglobby@https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.15.tgz 0ms (cache hit)
+366 http cache ts-api-utils@https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-2.4.0.tgz 0ms (cache hit)
+367 http cache type-check@https://registry.npmjs.org/type-check/-/type-check-0.4.0.tgz 0ms (cache hit)
+368 http cache tiny-invariant@https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz 0ms (cache hit)
+369 http cache supports-color@https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz 0ms (cache hit)
+370 http cache strip-json-comments@https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz 0ms (cache hit)
+371 http cache tapable@https://registry.npmjs.org/tapable/-/tapable-2.3.0.tgz 0ms (cache hit)
+372 http cache shebang-regex@https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz 0ms (cache hit)
+373 http cache tailwindcss@https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.1.18.tgz 0ms (cache hit)
+374 http cache undici-types@https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz 0ms (cache hit)
+375 http cache shebang-command@https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz 0ms (cache hit)
+376 http cache resolve-from@https://registry.npmjs.org/resolve-from/-/resolve-from-4.0.0.tgz 0ms (cache hit)
+377 http cache semver@https://registry.npmjs.org/semver/-/semver-6.3.1.tgz 0ms (cache hit)
+378 http cache scheduler@https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz 0ms (cache hit)
+379 http cache rollup@https://registry.npmjs.org/rollup/-/rollup-4.57.1.tgz 0ms (cache hit)
+380 http cache source-map-js@https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz 0ms (cache hit)
+381 http cache redux@https://registry.npmjs.org/redux/-/redux-5.0.1.tgz 0ms (cache hit)
+382 http cache react-redux@https://registry.npmjs.org/react-redux/-/react-redux-9.2.0.tgz 0ms (cache hit)
+383 http cache reselect@https://registry.npmjs.org/reselect/-/reselect-5.1.1.tgz 0ms (cache hit)
+384 http cache recharts@https://registry.npmjs.org/recharts/-/recharts-3.7.0.tgz 0ms (cache hit)
+385 http cache react-leaflet@https://registry.npmjs.org/react-leaflet/-/react-leaflet-5.0.0.tgz 0ms (cache hit)
+386 http cache react-dom@https://registry.npmjs.org/react-dom/-/react-dom-19.2.4.tgz 0ms (cache hit)
+387 http cache react-refresh@https://registry.npmjs.org/react-refresh/-/react-refresh-0.18.0.tgz 0ms (cache hit)
+388 http cache react-is@https://registry.npmjs.org/react-is/-/react-is-19.2.4.tgz 0ms (cache hit)
+389 http cache prelude-ls@https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.2.1.tgz 0ms (cache hit)
+390 http cache redux-thunk@https://registry.npmjs.org/redux-thunk/-/redux-thunk-3.1.0.tgz 0ms (cache hit)
+391 http cache react@https://registry.npmjs.org/react/-/react-19.2.4.tgz 0ms (cache hit)
+392 http cache picocolors@https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz 0ms (cache hit)
+393 http cache postcss@https://registry.npmjs.org/postcss/-/postcss-8.5.6.tgz 0ms (cache hit)
+394 http cache postcss-value-parser@https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz 0ms (cache hit)
+395 http cache proxy-from-env@https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz 0ms (cache hit)
+396 http cache picomatch@https://registry.npmjs.org/picomatch/-/picomatch-4.0.3.tgz 0ms (cache hit)
+397 http cache p-locate@https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz 0ms (cache hit)
+398 http cache path-exists@https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz 0ms (cache hit)
+399 http cache parent-module@https://registry.npmjs.org/parent-module/-/parent-module-1.0.1.tgz 0ms (cache hit)
+400 http cache punycode@https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz 0ms (cache hit)
+401 http cache node-releases@https://registry.npmjs.org/node-releases/-/node-releases-2.0.27.tgz 0ms (cache hit)
+402 http cache minimatch@https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz 0ms (cache hit)
+403 http cache optionator@https://registry.npmjs.org/optionator/-/optionator-0.9.4.tgz 0ms (cache hit)
+404 http cache nanoid@https://registry.npmjs.org/nanoid/-/nanoid-3.3.11.tgz 0ms (cache hit)
+405 http cache path-key@https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz 0ms (cache hit)
+406 http cache natural-compare@https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz 0ms (cache hit)
+407 http cache p-limit@https://registry.npmjs.org/p-limit/-/p-limit-3.1.0.tgz 0ms (cache hit)
+408 http cache mime-types@https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz 0ms (cache hit)
+409 http cache lucide-react@https://registry.npmjs.org/lucide-react/-/lucide-react-0.563.0.tgz 0ms (cache hit)
+410 http cache lru-cache@https://registry.npmjs.org/lru-cache/-/lru-cache-5.1.1.tgz 0ms (cache hit)
+411 http cache magic-string@https://registry.npmjs.org/magic-string/-/magic-string-0.30.21.tgz 0ms (cache hit)
+412 http cache locate-path@https://registry.npmjs.org/locate-path/-/locate-path-6.0.0.tgz 0ms (cache hit)
+413 http cache lodash.merge@https://registry.npmjs.org/lodash.merge/-/lodash.merge-4.6.2.tgz 0ms (cache hit)
+414 http cache lightningcss@https://registry.npmjs.org/lightningcss/-/lightningcss-1.30.2.tgz 0ms (cache hit)
+415 http cache levn@https://registry.npmjs.org/levn/-/levn-0.4.1.tgz 0ms (cache hit)
+416 http cache lightningcss-darwin-arm64@https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.30.2.tgz 0ms (cache hit)
+417 http cache keyv@https://registry.npmjs.org/keyv/-/keyv-4.5.4.tgz 0ms (cache hit)
+418 http cache ms@https://registry.npmjs.org/ms/-/ms-2.1.3.tgz 0ms (cache hit)
+419 http cache json5@https://registry.npmjs.org/json5/-/json5-2.2.3.tgz 0ms (cache hit)
+420 http cache json-schema-traverse@https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-0.4.1.tgz 0ms (cache hit)
+421 http cache leaflet@https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz 0ms (cache hit)
+422 http cache json-buffer@https://registry.npmjs.org/json-buffer/-/json-buffer-3.0.1.tgz 0ms (cache hit)
+423 http cache js-yaml@https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.1.tgz 0ms (cache hit)
+424 http cache json-stable-stringify-without-jsonify@https://registry.npmjs.org/json-stable-stringify-without-jsonify/-/json-stable-stringify-without-jsonify-1.0.1.tgz 0ms (cache hit)
+425 http cache jsesc@https://registry.npmjs.org/jsesc/-/jsesc-3.1.0.tgz 0ms (cache hit)
+426 http cache js-tokens@https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz 0ms (cache hit)
+427 http cache jiti@https://registry.npmjs.org/jiti/-/jiti-2.6.1.tgz 0ms (cache hit)
+428 http cache isexe@https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz 0ms (cache hit)
+429 http cache is-extglob@https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz 0ms (cache hit)
+430 http cache internmap@https://registry.npmjs.org/internmap/-/internmap-2.0.3.tgz 0ms (cache hit)
+431 http cache imurmurhash@https://registry.npmjs.org/imurmurhash/-/imurmurhash-0.1.4.tgz 0ms (cache hit)
+432 http cache immer@https://registry.npmjs.org/immer/-/immer-10.2.0.tgz 0ms (cache hit)
+433 http cache ignore@https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz 0ms (cache hit)
+434 http cache is-glob@https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz 0ms (cache hit)
+435 http cache mime-db@https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz 0ms (cache hit)
+436 http cache import-fresh@https://registry.npmjs.org/import-fresh/-/import-fresh-3.3.1.tgz 0ms (cache hit)
+437 http cache hermes-parser@https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.25.1.tgz 0ms (cache hit)
+438 http cache has-tostringtag@https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz 0ms (cache hit)
+439 http cache has-symbols@https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz 0ms (cache hit)
+440 http cache has-flag@https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz 0ms (cache hit)
+441 http cache graceful-fs@https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz 0ms (cache hit)
+442 http cache gopd@https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz 0ms (cache hit)
+443 http cache hasown@https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz 0ms (cache hit)
+444 http cache hermes-estree@https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.25.1.tgz 0ms (cache hit)
+445 http cache globals@https://registry.npmjs.org/globals/-/globals-16.5.0.tgz 0ms (cache hit)
+446 http cache glob-parent@https://registry.npmjs.org/glob-parent/-/glob-parent-6.0.2.tgz 0ms (cache hit)
+447 http cache gensync@https://registry.npmjs.org/gensync/-/gensync-1.0.0-beta.2.tgz 0ms (cache hit)
+448 http cache fsevents@https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz 0ms (cache hit)
+449 http cache function-bind@https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz 0ms (cache hit)
+450 http cache fraction.js@https://registry.npmjs.org/fraction.js/-/fraction.js-5.3.4.tgz 0ms (cache hit)
+451 http cache get-proto@https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz 0ms (cache hit)
+452 http cache follow-redirects@https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.15.11.tgz 0ms (cache hit)
+453 http cache form-data@https://registry.npmjs.org/form-data/-/form-data-4.0.5.tgz 0ms (cache hit)
+454 http cache flat-cache@https://registry.npmjs.org/flat-cache/-/flat-cache-4.0.1.tgz 0ms (cache hit)
+455 http cache flatted@https://registry.npmjs.org/flatted/-/flatted-3.3.3.tgz 0ms (cache hit)
+456 http cache get-intrinsic@https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz 0ms (cache hit)
+457 http cache file-entry-cache@https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-8.0.0.tgz 0ms (cache hit)
+458 http cache find-up@https://registry.npmjs.org/find-up/-/find-up-5.0.0.tgz 0ms (cache hit)
+459 http cache fast-json-stable-stringify@https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz 0ms (cache hit)
+460 http cache fast-levenshtein@https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz 0ms (cache hit)
+461 http cache fdir@https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz 0ms (cache hit)
+462 http cache fast-deep-equal@https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz 0ms (cache hit)
+463 http cache esutils@https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz 0ms (cache hit)
+464 http cache math-intrinsics@https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz 0ms (cache hit)
+465 http cache estraverse@https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz 0ms (cache hit)
+466 http cache esrecurse@https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz 0ms (cache hit)
+467 http cache espree@https://registry.npmjs.org/espree/-/espree-10.4.0.tgz 0ms (cache hit)
+468 http cache eventemitter3@https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz 0ms (cache hit)
+469 http cache eslint-visitor-keys@https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-4.2.1.tgz 0ms (cache hit)
+470 http cache esquery@https://registry.npmjs.org/esquery/-/esquery-1.7.0.tgz 0ms (cache hit)
+471 http cache eslint-plugin-react-hooks@https://registry.npmjs.org/eslint-plugin-react-hooks/-/eslint-plugin-react-hooks-7.0.1.tgz 0ms (cache hit)
+472 http cache eslint-plugin-react-refresh@https://registry.npmjs.org/eslint-plugin-react-refresh/-/eslint-plugin-react-refresh-0.4.26.tgz 0ms (cache hit)
+473 http cache eslint@https://registry.npmjs.org/eslint/-/eslint-9.39.2.tgz 0ms (cache hit)
+474 http cache eslint-scope@https://registry.npmjs.org/eslint-scope/-/eslint-scope-8.4.0.tgz 0ms (cache hit)
+475 http cache escalade@https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz 0ms (cache hit)
+476 http cache esbuild@https://registry.npmjs.org/esbuild/-/esbuild-0.27.2.tgz 0ms (cache hit)
+477 http cache es-toolkit@https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.44.0.tgz 0ms (cache hit)
+478 http cache es-set-tostringtag@https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz 0ms (cache hit)
+479 http cache escape-string-regexp@https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-4.0.0.tgz 0ms (cache hit)
+480 http cache es-errors@https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz 0ms (cache hit)
+481 http cache es-define-property@https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz 0ms (cache hit)
+482 http cache es-object-atoms@https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz 0ms (cache hit)
+483 http cache electron-to-chromium@https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.286.tgz 0ms (cache hit)
+484 http cache dunder-proto@https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz 0ms (cache hit)
+485 http cache enhanced-resolve@https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.19.0.tgz 0ms (cache hit)
+486 http cache deep-is@https://registry.npmjs.org/deep-is/-/deep-is-0.1.4.tgz 0ms (cache hit)
+487 http cache decimal.js-light@https://registry.npmjs.org/decimal.js-light/-/decimal.js-light-2.5.1.tgz 0ms (cache hit)
+488 http cache detect-libc@https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz 0ms (cache hit)
+489 http cache d3-timer@https://registry.npmjs.org/d3-timer/-/d3-timer-3.0.1.tgz 0ms (cache hit)
+490 http cache debug@https://registry.npmjs.org/debug/-/debug-4.4.3.tgz 0ms (cache hit)
+491 http cache d3-time@https://registry.npmjs.org/d3-time/-/d3-time-3.1.0.tgz 0ms (cache hit)
+492 http cache delayed-stream@https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz 0ms (cache hit)
+493 http cache d3-scale@https://registry.npmjs.org/d3-scale/-/d3-scale-4.0.2.tgz 0ms (cache hit)
+494 http cache d3-path@https://registry.npmjs.org/d3-path/-/d3-path-3.1.0.tgz 0ms (cache hit)
+495 http cache d3-interpolate@https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.1.tgz 0ms (cache hit)
+496 http cache d3-shape@https://registry.npmjs.org/d3-shape/-/d3-shape-3.2.0.tgz 0ms (cache hit)
+497 http cache d3-format@https://registry.npmjs.org/d3-format/-/d3-format-3.1.2.tgz 0ms (cache hit)
+498 http cache d3-color@https://registry.npmjs.org/d3-color/-/d3-color-3.1.0.tgz 0ms (cache hit)
+499 http cache d3-time-format@https://registry.npmjs.org/d3-time-format/-/d3-time-format-4.1.0.tgz 0ms (cache hit)
+500 http cache d3-ease@https://registry.npmjs.org/d3-ease/-/d3-ease-3.0.1.tgz 0ms (cache hit)
+501 http cache csstype@https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz 0ms (cache hit)
+502 http cache cross-spawn@https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz 0ms (cache hit)
+503 http cache convert-source-map@https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz 0ms (cache hit)
+504 http cache color-name@https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz 0ms (cache hit)
+505 http cache color-convert@https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz 0ms (cache hit)
+506 http cache concat-map@https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz 0ms (cache hit)
+507 http cache d3-array@https://registry.npmjs.org/d3-array/-/d3-array-3.2.4.tgz 0ms (cache hit)
+508 http cache combined-stream@https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz 0ms (cache hit)
+509 http cache caniuse-lite@https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001767.tgz 0ms (cache hit)
+510 http cache chalk@https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz 0ms (cache hit)
+511 http cache call-bind-apply-helpers@https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz 0ms (cache hit)
+512 http cache browserslist@https://registry.npmjs.org/browserslist/-/browserslist-4.28.1.tgz 0ms (cache hit)
+513 http cache clsx@https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz 0ms (cache hit)
+514 http cache callsites@https://registry.npmjs.org/callsites/-/callsites-3.1.0.tgz 0ms (cache hit)
+515 http cache brace-expansion@https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.12.tgz 0ms (cache hit)
+516 http cache baseline-browser-mapping@https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.9.19.tgz 0ms (cache hit)
+517 http cache axios@https://registry.npmjs.org/axios/-/axios-1.13.4.tgz 0ms (cache hit)
+518 http cache balanced-match@https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz 0ms (cache hit)
+519 http cache autoprefixer@https://registry.npmjs.org/autoprefixer/-/autoprefixer-10.4.24.tgz 0ms (cache hit)
+520 http cache ajv@https://registry.npmjs.org/ajv/-/ajv-6.12.6.tgz 0ms (cache hit)
+521 http cache acorn-jsx@https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz 0ms (cache hit)
+522 http cache acorn@https://registry.npmjs.org/acorn/-/acorn-8.15.0.tgz 0ms (cache hit)
+523 http cache argparse@https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz 0ms (cache hit)
+524 http cache asynckit@https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz 0ms (cache hit)
+525 http cache semver@https://registry.npmjs.org/semver/-/semver-7.7.3.tgz 0ms (cache hit)
+526 http cache ignore@https://registry.npmjs.org/ignore/-/ignore-7.0.5.tgz 0ms (cache hit)
+527 http cache ansi-styles@https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz 0ms (cache hit)
+528 http cache brace-expansion@https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.2.tgz 0ms (cache hit)
+529 http cache eslint-visitor-keys@https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-3.4.3.tgz 0ms (cache hit)
+530 http cache immer@https://registry.npmjs.org/immer/-/immer-11.1.3.tgz 0ms (cache hit)
+531 http cache minimatch@https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz 0ms (cache hit)
+532 http cache globals@https://registry.npmjs.org/globals/-/globals-14.0.0.tgz 0ms (cache hit)
+533 silly tarball no local data for @typescript-eslint/visitor-keys@https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.54.0.tgz. Extracting by manifest.
+534 silly tarball no local data for @typescript-eslint/utils@https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.54.0.tgz. Extracting by manifest.
+535 silly tarball no local data for @typescript-eslint/typescript-estree@https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.54.0.tgz. Extracting by manifest.
+536 silly tarball no local data for @vitejs/plugin-react@https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-5.1.3.tgz. Extracting by manifest.
+537 silly tarball no local data for @typescript-eslint/types@https://registry.npmjs.org/@typescript-eslint/types/-/types-8.54.0.tgz. Extracting by manifest.
+538 silly tarball no local data for @typescript-eslint/type-utils@https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.54.0.tgz. Extracting by manifest.
+539 silly tarball no local data for @typescript-eslint/tsconfig-utils@https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.54.0.tgz. Extracting by manifest.
+540 silly tarball no local data for @typescript-eslint/parser@https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.54.0.tgz. Extracting by manifest.
+541 silly tarball no local data for @types/use-sync-external-store@https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.6.tgz. Extracting by manifest.
+542 silly tarball no local data for @typescript-eslint/eslint-plugin@https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.54.0.tgz. Extracting by manifest.
+543 silly tarball no local data for @types/react-dom@https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz. Extracting by manifest.
+544 silly tarball no local data for @types/node@https://registry.npmjs.org/@types/node/-/node-24.10.10.tgz. Extracting by manifest.
+545 silly tarball no local data for @types/json-schema@https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz. Extracting by manifest.
+546 silly tarball no local data for @typescript-eslint/project-service@https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.54.0.tgz. Extracting by manifest.
+547 silly tarball no local data for @types/react@https://registry.npmjs.org/@types/react/-/react-19.2.10.tgz. Extracting by manifest.
+548 silly tarball no local data for @types/d3-timer@https://registry.npmjs.org/@types/d3-timer/-/d3-timer-3.0.2.tgz. Extracting by manifest.
+549 silly tarball no local data for @types/d3-time@https://registry.npmjs.org/@types/d3-time/-/d3-time-3.0.4.tgz. Extracting by manifest.
+550 silly tarball no local data for @types/d3-scale@https://registry.npmjs.org/@types/d3-scale/-/d3-scale-4.0.9.tgz. Extracting by manifest.
+551 silly tarball no local data for @typescript-eslint/scope-manager@https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.54.0.tgz. Extracting by manifest.
+552 silly tarball no local data for @types/d3-path@https://registry.npmjs.org/@types/d3-path/-/d3-path-3.1.1.tgz. Extracting by manifest.
+553 silly tarball no local data for @types/d3-shape@https://registry.npmjs.org/@types/d3-shape/-/d3-shape-3.1.8.tgz. Extracting by manifest.
+554 silly tarball no local data for @types/d3-ease@https://registry.npmjs.org/@types/d3-ease/-/d3-ease-3.0.2.tgz. Extracting by manifest.
+555 silly tarball no local data for @types/estree@https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz. Extracting by manifest.
+556 silly tarball no local data for @types/d3-interpolate@https://registry.npmjs.org/@types/d3-interpolate/-/d3-interpolate-3.0.4.tgz. Extracting by manifest.
+557 silly tarball no local data for @types/d3-color@https://registry.npmjs.org/@types/d3-color/-/d3-color-3.1.3.tgz. Extracting by manifest.
+558 silly tarball no local data for @types/babel__template@https://registry.npmjs.org/@types/babel__template/-/babel__template-7.4.4.tgz. Extracting by manifest.
+559 silly tarball no local data for @types/d3-array@https://registry.npmjs.org/@types/d3-array/-/d3-array-3.2.2.tgz. Extracting by manifest.
+560 silly tarball no local data for @tailwindcss/postcss@https://registry.npmjs.org/@tailwindcss/postcss/-/postcss-4.1.18.tgz. Extracting by manifest.
+561 silly tarball no local data for @types/babel__core@https://registry.npmjs.org/@types/babel__core/-/babel__core-7.20.5.tgz. Extracting by manifest.
+562 silly tarball no local data for @tailwindcss/oxide@https://registry.npmjs.org/@tailwindcss/oxide/-/oxide-4.1.18.tgz. Extracting by manifest.
+563 silly tarball no local data for @tailwindcss/oxide-darwin-arm64@https://registry.npmjs.org/@tailwindcss/oxide-darwin-arm64/-/oxide-darwin-arm64-4.1.18.tgz. Extracting by manifest.
+564 silly tarball no local data for @tailwindcss/node@https://registry.npmjs.org/@tailwindcss/node/-/node-4.1.18.tgz. Extracting by manifest.
+565 silly tarball no local data for @standard-schema/utils@https://registry.npmjs.org/@standard-schema/utils/-/utils-0.3.0.tgz. Extracting by manifest.
+566 silly tarball no local data for @standard-schema/spec@https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz. Extracting by manifest.
+567 silly tarball no local data for @reduxjs/toolkit@https://registry.npmjs.org/@reduxjs/toolkit/-/toolkit-2.11.2.tgz. Extracting by manifest.
+568 silly tarball no local data for @rolldown/pluginutils@https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.0-rc.2.tgz. Extracting by manifest.
+569 silly tarball no local data for @rollup/rollup-darwin-arm64@https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.57.1.tgz. Extracting by manifest.
+570 silly tarball no local data for @types/babel__traverse@https://registry.npmjs.org/@types/babel__traverse/-/babel__traverse-7.28.0.tgz. Extracting by manifest.
+571 silly tarball no local data for @react-leaflet/core@https://registry.npmjs.org/@react-leaflet/core/-/core-3.0.0.tgz. Extracting by manifest.
+572 silly tarball no local data for @jridgewell/trace-mapping@https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz. Extracting by manifest.
+573 silly tarball no local data for @types/babel__generator@https://registry.npmjs.org/@types/babel__generator/-/babel__generator-7.27.0.tgz. Extracting by manifest.
+574 silly tarball no local data for @jridgewell/sourcemap-codec@https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.5.tgz. Extracting by manifest.
+575 silly tarball no local data for @jridgewell/remapping@https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz. Extracting by manifest.
+576 silly tarball no local data for @jridgewell/resolve-uri@https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.2.tgz. Extracting by manifest.
+577 silly tarball no local data for @humanwhocodes/retry@https://registry.npmjs.org/@humanwhocodes/retry/-/retry-0.4.3.tgz. Extracting by manifest.
+578 silly tarball no local data for @jridgewell/gen-mapping@https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz. Extracting by manifest.
+579 silly tarball no local data for @humanfs/node@https://registry.npmjs.org/@humanfs/node/-/node-0.16.7.tgz. Extracting by manifest.
+580 silly tarball no local data for @humanfs/core@https://registry.npmjs.org/@humanfs/core/-/core-0.19.1.tgz. Extracting by manifest.
+581 silly tarball no local data for @eslint-community/regexpp@https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.12.2.tgz. Extracting by manifest.
+582 silly tarball no local data for @eslint/plugin-kit@https://registry.npmjs.org/@eslint/plugin-kit/-/plugin-kit-0.4.1.tgz. Extracting by manifest.
+583 silly tarball no local data for @humanwhocodes/module-importer@https://registry.npmjs.org/@humanwhocodes/module-importer/-/module-importer-1.0.1.tgz. Extracting by manifest.
+584 silly tarball no local data for @eslint/eslintrc@https://registry.npmjs.org/@eslint/eslintrc/-/eslintrc-3.3.3.tgz. Extracting by manifest.
+585 silly tarball no local data for @eslint/object-schema@https://registry.npmjs.org/@eslint/object-schema/-/object-schema-2.1.7.tgz. Extracting by manifest.
+586 silly tarball no local data for @eslint/core@https://registry.npmjs.org/@eslint/core/-/core-0.17.0.tgz. Extracting by manifest.
+587 silly tarball no local data for @eslint/config-helpers@https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.4.2.tgz. Extracting by manifest.
+588 silly tarball no local data for @eslint/js@https://registry.npmjs.org/@eslint/js/-/js-9.39.2.tgz. Extracting by manifest.
+589 silly tarball no local data for @esbuild/darwin-arm64@https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.27.2.tgz. Extracting by manifest.
+590 silly tarball no local data for @eslint-community/eslint-utils@https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.1.tgz. Extracting by manifest.
+591 silly tarball no local data for @eslint/config-array@https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.1.tgz. Extracting by manifest.
+592 silly tarball no local data for @babel/types@https://registry.npmjs.org/@babel/types/-/types-7.29.0.tgz. Extracting by manifest.
+593 silly tarball no local data for @babel/plugin-transform-react-jsx-source@https://registry.npmjs.org/@babel/plugin-transform-react-jsx-source/-/plugin-transform-react-jsx-source-7.27.1.tgz. Extracting by manifest.
+594 silly tarball no local data for @babel/parser@https://registry.npmjs.org/@babel/parser/-/parser-7.29.0.tgz. Extracting by manifest.
+595 silly tarball no local data for @babel/plugin-transform-react-jsx-self@https://registry.npmjs.org/@babel/plugin-transform-react-jsx-self/-/plugin-transform-react-jsx-self-7.27.1.tgz. Extracting by manifest.
+596 silly tarball no local data for @babel/template@https://registry.npmjs.org/@babel/template/-/template-7.28.6.tgz. Extracting by manifest.
+597 silly tarball no local data for @babel/helpers@https://registry.npmjs.org/@babel/helpers/-/helpers-7.28.6.tgz. Extracting by manifest.
+598 silly tarball no local data for @babel/helper-string-parser@https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.27.1.tgz. Extracting by manifest.
+599 silly tarball no local data for @babel/traverse@https://registry.npmjs.org/@babel/traverse/-/traverse-7.29.0.tgz. Extracting by manifest.
+600 silly tarball no local data for @babel/helper-validator-option@https://registry.npmjs.org/@babel/helper-validator-option/-/helper-validator-option-7.27.1.tgz. Extracting by manifest.
+601 silly tarball no local data for @babel/helper-module-transforms@https://registry.npmjs.org/@babel/helper-module-transforms/-/helper-module-transforms-7.28.6.tgz. Extracting by manifest.
+602 silly tarball no local data for @babel/helper-module-imports@https://registry.npmjs.org/@babel/helper-module-imports/-/helper-module-imports-7.28.6.tgz. Extracting by manifest.
+603 silly tarball no local data for @babel/helper-compilation-targets@https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-7.28.6.tgz. Extracting by manifest.
+604 silly tarball no local data for @babel/helper-globals@https://registry.npmjs.org/@babel/helper-globals/-/helper-globals-7.28.0.tgz. Extracting by manifest.
+605 silly tarball no local data for @babel/generator@https://registry.npmjs.org/@babel/generator/-/generator-7.29.0.tgz. Extracting by manifest.
+606 silly tarball no local data for @babel/helper-plugin-utils@https://registry.npmjs.org/@babel/helper-plugin-utils/-/helper-plugin-utils-7.28.6.tgz. Extracting by manifest.
+607 silly tarball no local data for @babel/compat-data@https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.29.0.tgz. Extracting by manifest.
+608 silly tarball no local data for zod-validation-error@https://registry.npmjs.org/zod-validation-error/-/zod-validation-error-4.0.2.tgz. Extracting by manifest.
+609 silly tarball no local data for zod@https://registry.npmjs.org/zod/-/zod-4.3.6.tgz. Extracting by manifest.
+610 silly tarball no local data for @babel/core@https://registry.npmjs.org/@babel/core/-/core-7.29.0.tgz. Extracting by manifest.
+611 silly tarball no local data for @alloc/quick-lru@https://registry.npmjs.org/@alloc/quick-lru/-/quick-lru-5.2.0.tgz. Extracting by manifest.
+612 silly tarball no local data for @babel/code-frame@https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz. Extracting by manifest.
+613 silly tarball no local data for yallist@https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz. Extracting by manifest.
+614 silly tarball no local data for word-wrap@https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz. Extracting by manifest.
+615 silly tarball no local data for which@https://registry.npmjs.org/which/-/which-2.0.2.tgz. Extracting by manifest.
+616 silly tarball no local data for @babel/helper-validator-identifier@https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz. Extracting by manifest.
+617 silly tarball no local data for victory-vendor@https://registry.npmjs.org/victory-vendor/-/victory-vendor-37.3.6.tgz. Extracting by manifest.
+618 silly tarball no local data for yocto-queue@https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz. Extracting by manifest.
+619 silly tarball no local data for vite@https://registry.npmjs.org/vite/-/vite-7.3.1.tgz. Extracting by manifest.
+620 silly tarball no local data for typescript-eslint@https://registry.npmjs.org/typescript-eslint/-/typescript-eslint-8.54.0.tgz. Extracting by manifest.
+621 silly tarball no local data for uri-js@https://registry.npmjs.org/uri-js/-/uri-js-4.4.1.tgz. Extracting by manifest.
+622 silly tarball no local data for typescript@https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz. Extracting by manifest.
+623 silly tarball no local data for update-browserslist-db@https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.2.3.tgz. Extracting by manifest.
+624 silly tarball no local data for use-sync-external-store@https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.6.0.tgz. Extracting by manifest.
+625 silly tarball no local data for tinyglobby@https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.15.tgz. Extracting by manifest.
+626 silly tarball no local data for ts-api-utils@https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-2.4.0.tgz. Extracting by manifest.
+627 silly tarball no local data for type-check@https://registry.npmjs.org/type-check/-/type-check-0.4.0.tgz. Extracting by manifest.
+628 silly tarball no local data for tiny-invariant@https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz. Extracting by manifest.
+629 silly tarball no local data for supports-color@https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz. Extracting by manifest.
+630 silly tarball no local data for strip-json-comments@https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz. Extracting by manifest.
+631 silly tarball no local data for tapable@https://registry.npmjs.org/tapable/-/tapable-2.3.0.tgz. Extracting by manifest.
+632 silly tarball no local data for shebang-regex@https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz. Extracting by manifest.
+633 silly tarball no local data for tailwindcss@https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.1.18.tgz. Extracting by manifest.
+634 silly tarball no local data for undici-types@https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz. Extracting by manifest.
+635 silly tarball no local data for shebang-command@https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz. Extracting by manifest.
+636 silly tarball no local data for resolve-from@https://registry.npmjs.org/resolve-from/-/resolve-from-4.0.0.tgz. Extracting by manifest.
+637 silly tarball no local data for semver@https://registry.npmjs.org/semver/-/semver-6.3.1.tgz. Extracting by manifest.
+638 silly tarball no local data for scheduler@https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz. Extracting by manifest.
+639 silly tarball no local data for rollup@https://registry.npmjs.org/rollup/-/rollup-4.57.1.tgz. Extracting by manifest.
+640 silly tarball no local data for source-map-js@https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz. Extracting by manifest.
+641 silly tarball no local data for redux@https://registry.npmjs.org/redux/-/redux-5.0.1.tgz. Extracting by manifest.
+642 silly tarball no local data for react-redux@https://registry.npmjs.org/react-redux/-/react-redux-9.2.0.tgz. Extracting by manifest.
+643 silly tarball no local data for reselect@https://registry.npmjs.org/reselect/-/reselect-5.1.1.tgz. Extracting by manifest.
+644 silly tarball no local data for recharts@https://registry.npmjs.org/recharts/-/recharts-3.7.0.tgz. Extracting by manifest.
+645 silly tarball no local data for react-leaflet@https://registry.npmjs.org/react-leaflet/-/react-leaflet-5.0.0.tgz. Extracting by manifest.
+646 silly tarball no local data for react-dom@https://registry.npmjs.org/react-dom/-/react-dom-19.2.4.tgz. Extracting by manifest.
+647 silly tarball no local data for react-refresh@https://registry.npmjs.org/react-refresh/-/react-refresh-0.18.0.tgz. Extracting by manifest.
+648 silly tarball no local data for react-is@https://registry.npmjs.org/react-is/-/react-is-19.2.4.tgz. Extracting by manifest.
+649 silly tarball no local data for prelude-ls@https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.2.1.tgz. Extracting by manifest.
+650 silly tarball no local data for redux-thunk@https://registry.npmjs.org/redux-thunk/-/redux-thunk-3.1.0.tgz. Extracting by manifest.
+651 silly tarball no local data for react@https://registry.npmjs.org/react/-/react-19.2.4.tgz. Extracting by manifest.
+652 silly tarball no local data for picocolors@https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz. Extracting by manifest.
+653 silly tarball no local data for postcss@https://registry.npmjs.org/postcss/-/postcss-8.5.6.tgz. Extracting by manifest.
+654 silly tarball no local data for postcss-value-parser@https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz. Extracting by manifest.
+655 silly tarball no local data for proxy-from-env@https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz. Extracting by manifest.
+656 silly tarball no local data for picomatch@https://registry.npmjs.org/picomatch/-/picomatch-4.0.3.tgz. Extracting by manifest.
+657 silly tarball no local data for p-locate@https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz. Extracting by manifest.
+658 silly tarball no local data for path-exists@https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz. Extracting by manifest.
+659 silly tarball no local data for parent-module@https://registry.npmjs.org/parent-module/-/parent-module-1.0.1.tgz. Extracting by manifest.
+660 silly tarball no local data for punycode@https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz. Extracting by manifest.
+661 silly tarball no local data for node-releases@https://registry.npmjs.org/node-releases/-/node-releases-2.0.27.tgz. Extracting by manifest.
+662 silly tarball no local data for minimatch@https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz. Extracting by manifest.
+663 silly tarball no local data for optionator@https://registry.npmjs.org/optionator/-/optionator-0.9.4.tgz. Extracting by manifest.
+664 silly tarball no local data for nanoid@https://registry.npmjs.org/nanoid/-/nanoid-3.3.11.tgz. Extracting by manifest.
+665 silly tarball no local data for path-key@https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz. Extracting by manifest.
+666 silly tarball no local data for natural-compare@https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz. Extracting by manifest.
+667 silly tarball no local data for p-limit@https://registry.npmjs.org/p-limit/-/p-limit-3.1.0.tgz. Extracting by manifest.
+668 silly tarball no local data for mime-types@https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz. Extracting by manifest.
+669 silly tarball no local data for lucide-react@https://registry.npmjs.org/lucide-react/-/lucide-react-0.563.0.tgz. Extracting by manifest.
+670 silly tarball no local data for lru-cache@https://registry.npmjs.org/lru-cache/-/lru-cache-5.1.1.tgz. Extracting by manifest.
+671 silly tarball no local data for magic-string@https://registry.npmjs.org/magic-string/-/magic-string-0.30.21.tgz. Extracting by manifest.
+672 silly tarball no local data for locate-path@https://registry.npmjs.org/locate-path/-/locate-path-6.0.0.tgz. Extracting by manifest.
+673 silly tarball no local data for lodash.merge@https://registry.npmjs.org/lodash.merge/-/lodash.merge-4.6.2.tgz. Extracting by manifest.
+674 silly tarball no local data for lightningcss@https://registry.npmjs.org/lightningcss/-/lightningcss-1.30.2.tgz. Extracting by manifest.
+675 silly tarball no local data for levn@https://registry.npmjs.org/levn/-/levn-0.4.1.tgz. Extracting by manifest.
+676 silly tarball no local data for lightningcss-darwin-arm64@https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.30.2.tgz. Extracting by manifest.
+677 silly tarball no local data for keyv@https://registry.npmjs.org/keyv/-/keyv-4.5.4.tgz. Extracting by manifest.
+678 silly tarball no local data for ms@https://registry.npmjs.org/ms/-/ms-2.1.3.tgz. Extracting by manifest.
+679 silly tarball no local data for json5@https://registry.npmjs.org/json5/-/json5-2.2.3.tgz. Extracting by manifest.
+680 silly tarball no local data for json-schema-traverse@https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-0.4.1.tgz. Extracting by manifest.
+681 silly tarball no local data for leaflet@https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz. Extracting by manifest.
+682 silly tarball no local data for json-buffer@https://registry.npmjs.org/json-buffer/-/json-buffer-3.0.1.tgz. Extracting by manifest.
+683 silly tarball no local data for js-yaml@https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.1.tgz. Extracting by manifest.
+684 silly tarball no local data for json-stable-stringify-without-jsonify@https://registry.npmjs.org/json-stable-stringify-without-jsonify/-/json-stable-stringify-without-jsonify-1.0.1.tgz. Extracting by manifest.
+685 silly tarball no local data for jsesc@https://registry.npmjs.org/jsesc/-/jsesc-3.1.0.tgz. Extracting by manifest.
+686 silly tarball no local data for js-tokens@https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz. Extracting by manifest.
+687 silly tarball no local data for jiti@https://registry.npmjs.org/jiti/-/jiti-2.6.1.tgz. Extracting by manifest.
+688 silly tarball no local data for isexe@https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz. Extracting by manifest.
+689 silly tarball no local data for is-extglob@https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz. Extracting by manifest.
+690 silly tarball no local data for internmap@https://registry.npmjs.org/internmap/-/internmap-2.0.3.tgz. Extracting by manifest.
+691 silly tarball no local data for imurmurhash@https://registry.npmjs.org/imurmurhash/-/imurmurhash-0.1.4.tgz. Extracting by manifest.
+692 silly tarball no local data for immer@https://registry.npmjs.org/immer/-/immer-10.2.0.tgz. Extracting by manifest.
+693 silly tarball no local data for ignore@https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz. Extracting by manifest.
+694 silly tarball no local data for is-glob@https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz. Extracting by manifest.
+695 silly tarball no local data for mime-db@https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz. Extracting by manifest.
+696 silly tarball no local data for import-fresh@https://registry.npmjs.org/import-fresh/-/import-fresh-3.3.1.tgz. Extracting by manifest.
+697 silly tarball no local data for hermes-parser@https://registry.npmjs.org/hermes-parser/-/hermes-parser-0.25.1.tgz. Extracting by manifest.
+698 silly tarball no local data for has-tostringtag@https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz. Extracting by manifest.
+699 silly tarball no local data for has-symbols@https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz. Extracting by manifest.
+700 silly tarball no local data for has-flag@https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz. Extracting by manifest.
+701 silly tarball no local data for graceful-fs@https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz. Extracting by manifest.
+702 silly tarball no local data for gopd@https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz. Extracting by manifest.
+703 silly tarball no local data for hasown@https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz. Extracting by manifest.
+704 silly tarball no local data for hermes-estree@https://registry.npmjs.org/hermes-estree/-/hermes-estree-0.25.1.tgz. Extracting by manifest.
+705 silly tarball no local data for globals@https://registry.npmjs.org/globals/-/globals-16.5.0.tgz. Extracting by manifest.
+706 silly tarball no local data for glob-parent@https://registry.npmjs.org/glob-parent/-/glob-parent-6.0.2.tgz. Extracting by manifest.
+707 silly tarball no local data for gensync@https://registry.npmjs.org/gensync/-/gensync-1.0.0-beta.2.tgz. Extracting by manifest.
+708 silly tarball no local data for fsevents@https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz. Extracting by manifest.
+709 silly tarball no local data for function-bind@https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz. Extracting by manifest.
+710 silly tarball no local data for fraction.js@https://registry.npmjs.org/fraction.js/-/fraction.js-5.3.4.tgz. Extracting by manifest.
+711 silly tarball no local data for get-proto@https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz. Extracting by manifest.
+712 silly tarball no local data for follow-redirects@https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.15.11.tgz. Extracting by manifest.
+713 silly tarball no local data for form-data@https://registry.npmjs.org/form-data/-/form-data-4.0.5.tgz. Extracting by manifest.
+714 silly tarball no local data for flat-cache@https://registry.npmjs.org/flat-cache/-/flat-cache-4.0.1.tgz. Extracting by manifest.
+715 silly tarball no local data for flatted@https://registry.npmjs.org/flatted/-/flatted-3.3.3.tgz. Extracting by manifest.
+716 silly tarball no local data for get-intrinsic@https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz. Extracting by manifest.
+717 silly tarball no local data for file-entry-cache@https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-8.0.0.tgz. Extracting by manifest.
+718 silly tarball no local data for find-up@https://registry.npmjs.org/find-up/-/find-up-5.0.0.tgz. Extracting by manifest.
+719 silly tarball no local data for fast-json-stable-stringify@https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz. Extracting by manifest.
+720 silly tarball no local data for fast-levenshtein@https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz. Extracting by manifest.
+721 silly tarball no local data for fdir@https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz. Extracting by manifest.
+722 silly tarball no local data for fast-deep-equal@https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz. Extracting by manifest.
+723 silly tarball no local data for esutils@https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz. Extracting by manifest.
+724 silly tarball no local data for math-intrinsics@https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz. Extracting by manifest.
+725 silly tarball no local data for estraverse@https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz. Extracting by manifest.
+726 silly tarball no local data for esrecurse@https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz. Extracting by manifest.
+727 silly tarball no local data for espree@https://registry.npmjs.org/espree/-/espree-10.4.0.tgz. Extracting by manifest.
+728 silly tarball no local data for eventemitter3@https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz. Extracting by manifest.
+729 silly tarball no local data for eslint-visitor-keys@https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-4.2.1.tgz. Extracting by manifest.
+730 silly tarball no local data for esquery@https://registry.npmjs.org/esquery/-/esquery-1.7.0.tgz. Extracting by manifest.
+731 silly tarball no local data for eslint-plugin-react-hooks@https://registry.npmjs.org/eslint-plugin-react-hooks/-/eslint-plugin-react-hooks-7.0.1.tgz. Extracting by manifest.
+732 silly tarball no local data for eslint-plugin-react-refresh@https://registry.npmjs.org/eslint-plugin-react-refresh/-/eslint-plugin-react-refresh-0.4.26.tgz. Extracting by manifest.
+733 silly tarball no local data for eslint@https://registry.npmjs.org/eslint/-/eslint-9.39.2.tgz. Extracting by manifest.
+734 silly tarball no local data for eslint-scope@https://registry.npmjs.org/eslint-scope/-/eslint-scope-8.4.0.tgz. Extracting by manifest.
+735 silly tarball no local data for escalade@https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz. Extracting by manifest.
+736 silly tarball no local data for esbuild@https://registry.npmjs.org/esbuild/-/esbuild-0.27.2.tgz. Extracting by manifest.
+737 silly tarball no local data for es-toolkit@https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.44.0.tgz. Extracting by manifest.
+738 silly tarball no local data for es-set-tostringtag@https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz. Extracting by manifest.
+739 silly tarball no local data for escape-string-regexp@https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-4.0.0.tgz. Extracting by manifest.
+740 silly tarball no local data for es-errors@https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz. Extracting by manifest.
+741 silly tarball no local data for es-define-property@https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz. Extracting by manifest.
+742 silly tarball no local data for es-object-atoms@https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz. Extracting by manifest.
+743 silly tarball no local data for electron-to-chromium@https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.286.tgz. Extracting by manifest.
+744 silly tarball no local data for dunder-proto@https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz. Extracting by manifest.
+745 silly tarball no local data for enhanced-resolve@https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.19.0.tgz. Extracting by manifest.
+746 silly tarball no local data for deep-is@https://registry.npmjs.org/deep-is/-/deep-is-0.1.4.tgz. Extracting by manifest.
+747 silly tarball no local data for decimal.js-light@https://registry.npmjs.org/decimal.js-light/-/decimal.js-light-2.5.1.tgz. Extracting by manifest.
+748 silly tarball no local data for detect-libc@https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz. Extracting by manifest.
+749 silly tarball no local data for d3-timer@https://registry.npmjs.org/d3-timer/-/d3-timer-3.0.1.tgz. Extracting by manifest.
+750 silly tarball no local data for debug@https://registry.npmjs.org/debug/-/debug-4.4.3.tgz. Extracting by manifest.
+751 silly tarball no local data for d3-time@https://registry.npmjs.org/d3-time/-/d3-time-3.1.0.tgz. Extracting by manifest.
+752 silly tarball no local data for delayed-stream@https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz. Extracting by manifest.
+753 silly tarball no local data for d3-scale@https://registry.npmjs.org/d3-scale/-/d3-scale-4.0.2.tgz. Extracting by manifest.
+754 silly tarball no local data for d3-path@https://registry.npmjs.org/d3-path/-/d3-path-3.1.0.tgz. Extracting by manifest.
+755 silly tarball no local data for d3-interpolate@https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.1.tgz. Extracting by manifest.
+756 silly tarball no local data for d3-shape@https://registry.npmjs.org/d3-shape/-/d3-shape-3.2.0.tgz. Extracting by manifest.
+757 silly tarball no local data for d3-format@https://registry.npmjs.org/d3-format/-/d3-format-3.1.2.tgz. Extracting by manifest.
+758 silly tarball no local data for d3-color@https://registry.npmjs.org/d3-color/-/d3-color-3.1.0.tgz. Extracting by manifest.
+759 silly tarball no local data for d3-time-format@https://registry.npmjs.org/d3-time-format/-/d3-time-format-4.1.0.tgz. Extracting by manifest.
+760 silly tarball no local data for d3-ease@https://registry.npmjs.org/d3-ease/-/d3-ease-3.0.1.tgz. Extracting by manifest.
+761 silly tarball no local data for csstype@https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz. Extracting by manifest.
+762 silly tarball no local data for cross-spawn@https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz. Extracting by manifest.
+763 silly tarball no local data for convert-source-map@https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz. Extracting by manifest.
+764 silly tarball no local data for color-name@https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz. Extracting by manifest.
+765 silly tarball no local data for color-convert@https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz. Extracting by manifest.
+766 silly tarball no local data for concat-map@https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz. Extracting by manifest.
+767 silly tarball no local data for d3-array@https://registry.npmjs.org/d3-array/-/d3-array-3.2.4.tgz. Extracting by manifest.
+768 silly tarball no local data for combined-stream@https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz. Extracting by manifest.
+769 silly tarball no local data for caniuse-lite@https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001767.tgz. Extracting by manifest.
+770 silly tarball no local data for chalk@https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz. Extracting by manifest.
+771 silly tarball no local data for call-bind-apply-helpers@https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz. Extracting by manifest.
+772 silly tarball no local data for browserslist@https://registry.npmjs.org/browserslist/-/browserslist-4.28.1.tgz. Extracting by manifest.
+773 silly tarball no local data for clsx@https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz. Extracting by manifest.
+774 silly tarball no local data for callsites@https://registry.npmjs.org/callsites/-/callsites-3.1.0.tgz. Extracting by manifest.
+775 silly tarball no local data for brace-expansion@https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.12.tgz. Extracting by manifest.
+776 silly tarball no local data for baseline-browser-mapping@https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.9.19.tgz. Extracting by manifest.
+777 silly tarball no local data for axios@https://registry.npmjs.org/axios/-/axios-1.13.4.tgz. Extracting by manifest.
+778 silly tarball no local data for balanced-match@https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz. Extracting by manifest.
+779 silly tarball no local data for autoprefixer@https://registry.npmjs.org/autoprefixer/-/autoprefixer-10.4.24.tgz. Extracting by manifest.
+780 silly tarball no local data for ajv@https://registry.npmjs.org/ajv/-/ajv-6.12.6.tgz. Extracting by manifest.
+781 silly tarball no local data for acorn-jsx@https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz. Extracting by manifest.
+782 silly tarball no local data for acorn@https://registry.npmjs.org/acorn/-/acorn-8.15.0.tgz. Extracting by manifest.
+783 silly tarball no local data for argparse@https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz. Extracting by manifest.
+784 silly tarball no local data for asynckit@https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz. Extracting by manifest.
+785 silly tarball no local data for semver@https://registry.npmjs.org/semver/-/semver-7.7.3.tgz. Extracting by manifest.
+786 silly tarball no local data for ignore@https://registry.npmjs.org/ignore/-/ignore-7.0.5.tgz. Extracting by manifest.
+787 silly tarball no local data for ansi-styles@https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz. Extracting by manifest.
+788 silly tarball no local data for brace-expansion@https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.2.tgz. Extracting by manifest.
+789 silly tarball no local data for eslint-visitor-keys@https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-3.4.3.tgz. Extracting by manifest.
+790 silly tarball no local data for immer@https://registry.npmjs.org/immer/-/immer-11.1.3.tgz. Extracting by manifest.
+791 silly tarball no local data for minimatch@https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz. Extracting by manifest.
+792 silly tarball no local data for globals@https://registry.npmjs.org/globals/-/globals-14.0.0.tgz. Extracting by manifest.
+793 http fetch GET https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.54.0.tgz attempt 1 failed with ENOTFOUND
+794 http fetch GET https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.54.0.tgz attempt 1 failed with ENOTFOUND
+795 http fetch GET https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.54.0.tgz attempt 1 failed with ENOTFOUND
+796 http fetch GET https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-5.1.3.tgz attempt 1 failed with ENOTFOUND
+797 http fetch GET https://registry.npmjs.org/@typescript-eslint/types/-/types-8.54.0.tgz attempt 1 failed with ENOTFOUND
+798 http fetch GET https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.54.0.tgz attempt 1 failed with ENOTFOUND
+799 http fetch GET https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.54.0.tgz attempt 1 failed with ENOTFOUND
+800 http fetch GET https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.54.0.tgz attempt 1 failed with ENOTFOUND
+801 http fetch GET https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.6.tgz attempt 1 failed with ENOTFOUND
+802 http fetch GET https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.54.0.tgz attempt 1 failed with ENOTFOUND
+803 http fetch GET https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz attempt 1 failed with ENOTFOUND
+804 http fetch GET https://registry.npmjs.org/@types/node/-/node-24.10.10.tgz attempt 1 failed with ENOTFOUND
+805 http fetch GET https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz attempt 1 failed with ENOTFOUND
+806 http fetch GET https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.54.0.tgz attempt 1 failed with ENOTFOUND
+807 http fetch GET https://registry.npmjs.org/@types/react/-/react-19.2.10.tgz attempt 1 failed with ENOTFOUND
+808 http fetch GET https://registry.npmjs.org/npm attempt 2 failed with ENOTFOUND
+809 http fetch GET https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.54.0.tgz attempt 2 failed with ENOTFOUND
+810 http fetch GET https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.54.0.tgz attempt 2 failed with ENOTFOUND
+811 http fetch GET https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.54.0.tgz attempt 2 failed with ENOTFOUND
+812 http fetch GET https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-5.1.3.tgz attempt 2 failed with ENOTFOUND
+813 http fetch GET https://registry.npmjs.org/@typescript-eslint/types/-/types-8.54.0.tgz attempt 2 failed with ENOTFOUND
+814 http fetch GET https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.54.0.tgz attempt 2 failed with ENOTFOUND
+815 http fetch GET https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.54.0.tgz attempt 2 failed with ENOTFOUND
+816 http fetch GET https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.54.0.tgz attempt 2 failed with ENOTFOUND
+817 http fetch GET https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.6.tgz attempt 2 failed with ENOTFOUND
+818 http fetch GET https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.54.0.tgz attempt 2 failed with ENOTFOUND
+819 http fetch GET https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz attempt 2 failed with ENOTFOUND
+820 http fetch GET https://registry.npmjs.org/@types/node/-/node-24.10.10.tgz attempt 2 failed with ENOTFOUND
+821 http fetch GET https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz attempt 2 failed with ENOTFOUND
+822 http fetch GET https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.54.0.tgz attempt 2 failed with ENOTFOUND
+823 http fetch GET https://registry.npmjs.org/@types/react/-/react-19.2.10.tgz attempt 2 failed with ENOTFOUND
+824 http fetch GET https://registry.npmjs.org/npm attempt 3 failed with ENOTFOUND
+825 http fetch GET https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.54.0.tgz attempt 3 failed with ENOTFOUND
+826 http fetch GET https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.54.0.tgz attempt 3 failed with ENOTFOUND
+827 http fetch GET https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.54.0.tgz attempt 3 failed with ENOTFOUND
+828 http fetch GET https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-5.1.3.tgz attempt 3 failed with ENOTFOUND
+829 http fetch GET https://registry.npmjs.org/@typescript-eslint/types/-/types-8.54.0.tgz attempt 3 failed with ENOTFOUND
+830 http fetch GET https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.54.0.tgz attempt 3 failed with ENOTFOUND
+831 http fetch GET https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.54.0.tgz attempt 3 failed with ENOTFOUND
+832 http fetch GET https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.54.0.tgz attempt 3 failed with ENOTFOUND
+833 http fetch GET https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.6.tgz attempt 3 failed with ENOTFOUND
+834 http fetch GET https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.54.0.tgz attempt 3 failed with ENOTFOUND
+835 http fetch GET https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz attempt 3 failed with ENOTFOUND
+836 http fetch GET https://registry.npmjs.org/@types/node/-/node-24.10.10.tgz attempt 3 failed with ENOTFOUND
+837 http fetch GET https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz attempt 3 failed with ENOTFOUND
+838 http fetch GET https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.54.0.tgz attempt 3 failed with ENOTFOUND
+839 http fetch GET https://registry.npmjs.org/@types/react/-/react-19.2.10.tgz attempt 3 failed with ENOTFOUND
+840 verbose cwd /Users/lijinxin/rdowns26-austin-animal-shelter/frontend
+841 verbose os Darwin 25.2.0
+842 verbose node v25.6.1
+843 verbose npm  v11.9.0
+844 error Exit handler never called!
+845 error This is an error with npm itself. Please report this error at:
+846 error   <https://github.com/npm/cli/issues>
+847 verbose exit 1
+848 verbose code 1
+849 error A complete log of this run can be found in: /Users/lijinxin/rdowns26-austin-animal-shelter/.npm-cache/_logs/2026-02-13T16_56_30_371Z-debug-0.log
