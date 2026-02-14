@@ -112,10 +112,18 @@ app.get('/api/stats/global', async (req, res) => {
 
             // 3. Outcomes by Location (Top 200)
             queryDB(`
-                SELECT Intake_Found_Location, City, COUNT(*) as count
-                FROM animals
-                ${whereClause} AND Target_Outcome = 'Adoption'
-                GROUP BY Intake_Found_Location, City
+                SELECT 
+                    a.Intake_Found_Location, 
+                    a.City, 
+                    COUNT(*) as count,
+                    AVG(CASE WHEN a.Intake_Lat IS NOT NULL AND TRIM(a.Intake_Lat) != '' THEN CAST(a.Intake_Lat AS REAL) END) as direct_lat,
+                    AVG(CASE WHEN a.Intake_Lng IS NOT NULL AND TRIM(a.Intake_Lng) != '' THEN CAST(a.Intake_Lng AS REAL) END) as direct_lng,
+                    MAX(gc.lat) as geo_lat,
+                    MAX(gc.lng) as geo_lng
+                FROM animals a
+                LEFT JOIN geo_cache gc ON gc.address = a.Intake_Found_Location
+                ${whereClause} AND a.Target_Outcome = 'Adoption'
+                GROUP BY a.Intake_Found_Location, a.City
                 ORDER BY count DESC
                 LIMIT 200
             `, params),
@@ -147,8 +155,11 @@ app.get('/api/stats/global', async (req, res) => {
         ]);
 
         // Fast Coordinate Generation (No DB calls inside loop)
+        const hasValidPoint = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) > 0.000001 && Math.abs(lng) > 0.000001;
+
         const locations = locationsRaw.map(loc => {
-            const hash = loc.Intake_Found_Location.split("").reduce((a, b) => { a = ((a << 5) - a) + b.charCodeAt(0); return a & a }, 0);
+            const locationText = loc.Intake_Found_Location || '';
+            const hash = locationText.split("").reduce((a, b) => { a = ((a << 5) - a) + b.charCodeAt(0); return a & a }, 0);
             const cityCenter = {
                 'Austin': { lat: 30.2672, lng: -97.7431 },
                 'Long Beach': { lat: 33.7701, lng: -118.1937 },
@@ -161,10 +172,19 @@ app.get('/api/stats/global', async (req, res) => {
             const u = (Math.abs(hash * 13) % 10000) / 10000;
             const dist = Math.sqrt(u) * 0.15; 
 
+            const directLat = Number(loc.direct_lat);
+            const directLng = Number(loc.direct_lng);
+            const geoLat = Number(loc.geo_lat);
+            const geoLng = Number(loc.geo_lng);
+
+            // Priority: direct source coordinates > geocoded cache > pseudo city-offset fallback.
+            const chosenLat = hasValidPoint(directLat, directLng) ? directLat : (hasValidPoint(geoLat, geoLng) ? geoLat : (cityCenter.lat + dist * Math.cos(angle)));
+            const chosenLng = hasValidPoint(directLat, directLng) ? directLng : (hasValidPoint(geoLat, geoLng) ? geoLng : (cityCenter.lng + dist * Math.sin(angle)));
+
             return {
                 ...loc,
-                lat: cityCenter.lat + dist * Math.cos(angle), 
-                lng: cityCenter.lng + dist * Math.sin(angle),
+                lat: chosenLat,
+                lng: chosenLng,
                 top_breeds: [] // Disabled for performance
             };
         });

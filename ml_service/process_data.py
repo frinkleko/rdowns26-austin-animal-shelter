@@ -38,6 +38,8 @@ CANONICAL_COLUMNS = [
     "Outcome_Breed",
     "Outcome_Color",
     "Target_Outcome",
+    "Intake_Lat",
+    "Intake_Lng",
     "Data_Source",
     "City",
     "Source_Record_ID",
@@ -261,6 +263,20 @@ def normalize_city(value, default_city):
     return default_city
 
 
+def normalize_coordinate(value):
+    v = clean(value)
+    if not v:
+        return ""
+    try:
+        num = float(v)
+        # Basic sanity guard for placeholder / invalid values.
+        if abs(num) < 0.000001:
+            return ""
+        return str(num)
+    except ValueError:
+        return ""
+
+
 def map_from_all_records(row):
     intake_dt = normalize_datetime(row.get("DateTime_intake"))
     outcome_dt = normalize_datetime(row.get("DateTime_outcome"))
@@ -293,6 +309,8 @@ def map_from_all_records(row):
         "Outcome_Breed": normalize_title(row.get("Breed_intake")),
         "Outcome_Color": normalize_title(row.get("Color_intake")),
         "Target_Outcome": map_target_outcome(outcome_type),
+        "Intake_Lat": "",
+        "Intake_Lng": "",
         "Data_Source": "Austin_All_Records",
         "City": "Austin",
         "Source_Record_ID": clean(row.get("")),
@@ -340,6 +358,8 @@ def map_from_longbeach(row):
         "Outcome_Breed": "",
         "Outcome_Color": normalize_color(row.get("Primary Color"), row.get("Secondary Color")),
         "Target_Outcome": map_target_outcome(outcome_type),
+        "Intake_Lat": normalize_coordinate(row.get("latitude")),
+        "Intake_Lng": normalize_coordinate(row.get("longitude")),
         "Data_Source": "LongBeach_OpenData",
         "City": normalize_city(jurisdiction, "Long Beach"),
         "Source_Record_ID": clean(row.get("Kennel ID")),
@@ -387,6 +407,8 @@ def map_from_sanjose(row):
         "Outcome_Breed": normalize_title(row.get("PrimaryBreed")),
         "Outcome_Color": normalize_color(row.get("PrimaryColor"), row.get("SecondaryColor")),
         "Target_Outcome": map_target_outcome(outcome_type),
+        "Intake_Lat": "",
+        "Intake_Lng": "",
         "Data_Source": "SanJose_OpenData_FY2526",
         "City": normalize_city(jurisdiction, "San Jose"),
         "Source_Record_ID": clean(row.get("AnimalID")),
