@@ -7,6 +7,9 @@ const axios = require('axios');
 const app = express();
 const PORT = 3000;
 const ML_SERVICE_URL = 'http://127.0.0.1:8000';
+const LLM_API_BASE_URL = process.env.LLM_API_BASE_URL || 'https://api.openai.com/v1';
+const LLM_MODEL = process.env.LLM_MODEL || 'gpt-5.1';
+const LLM_API_KEY = process.env.LLM_API_KEY || '';
 
 app.use(cors());
 app.use(express.json());
@@ -29,6 +32,86 @@ const queryDB = (sql, params = []) => {
         });
     });
 };
+
+const getAustinWeather = async () => {
+    const url = 'https://api.open-meteo.com/v1/forecast';
+    const response = await axios.get(url, {
+        params: {
+            latitude: 30.2672,
+            longitude: -97.7431,
+            current: 'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,is_day',
+            timezone: 'America/Chicago'
+        }
+    });
+
+    const current = response.data?.current;
+    if (!current) {
+        throw new Error('No weather data returned');
+    }
+
+    return {
+        temperature_c: current.temperature_2m,
+        apparent_temperature_c: current.apparent_temperature,
+        humidity_percent: current.relative_humidity_2m,
+        weather_code: current.weather_code,
+        is_day: current.is_day
+    };
+};
+
+const parseJsonFromLLM = (rawText) => {
+    if (!rawText || typeof rawText !== 'string') return null;
+
+    try {
+        return JSON.parse(rawText);
+    } catch (_) {
+        const start = rawText.indexOf('{');
+        const end = rawText.lastIndexOf('}');
+        if (start === -1 || end === -1 || end <= start) return null;
+
+        try {
+            return JSON.parse(rawText.slice(start, end + 1));
+        } catch (_) {
+            return null;
+        }
+    }
+};
+
+const splitSentences = (text = '') => String(text)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .filter(Boolean);
+
+const clampText = (text, maxSentences = 2, maxChars = 260) => {
+    if (!text) return '';
+    const compact = String(text).replace(/\s+/g, ' ').trim();
+    const sentences = splitSentences(compact).slice(0, maxSentences).join(' ');
+    const chosen = sentences || compact;
+    return chosen.length > maxChars ? `${chosen.slice(0, maxChars - 1).trim()}...` : chosen;
+};
+
+const normalizeAdvice = (advice = {}) => {
+    const supplies = Array.isArray(advice.supplies) ? advice.supplies : [];
+    const beginnerTips = Array.isArray(advice.beginner_tips) ? advice.beginner_tips : [];
+
+    return {
+        legal_notice: clampText(advice.legal_notice, 3, 320),
+        weather_advice: clampText(advice.weather_advice, 3, 320),
+        supplies: supplies.slice(0, 4).map((item) => clampText(item, 1, 90)).filter(Boolean),
+        beginner_tips: beginnerTips.slice(0, 3).map((item) => clampText(item, 2, 200)).filter(Boolean),
+        disclaimer: clampText(advice.disclaimer, 2, 220)
+    };
+};
+
+const buildPetContext = (bodyPet, dbPet, animalId) => ({
+    id: animalId || bodyPet?.id || dbPet?.Animal_ID || null,
+    name: bodyPet?.name || dbPet?.Intake_Name || 'Unknown',
+    type: bodyPet?.type || dbPet?.Intake_Animal_Type || 'Unknown',
+    breed: bodyPet?.breed || dbPet?.Intake_Breed || 'Unknown',
+    age: bodyPet?.age || dbPet?.Intake_Age_upon_Intake || 'Unknown',
+    color: bodyPet?.color || dbPet?.Intake_Color || 'Unknown',
+    intake_condition: bodyPet?.intake_condition || dbPet?.Intake_Intake_Condition || 'Unknown'
+});
 
 // Helper to build WHERE clause from filters
 const buildFilters = (query) => {
@@ -187,6 +270,132 @@ app.post('/api/recommend', async (req, res) => {
     } catch (err) {
         console.error("ML Recommendation Error:", err.message);
         res.status(500).json({ error: 'ML Service unavailable' });
+    }
+});
+
+app.post('/api/adoption-advice', async (req, res) => {
+    try {
+        if (!LLM_API_KEY) {
+            return res.status(400).json({
+                error: 'LLM API key is missing. Set LLM_API_KEY in your backend environment.'
+            });
+        }
+
+        const animalId = req.body?.animal_id;
+        const inputPet = req.body?.pet || {};
+        const adopterProfile = req.body?.adopter_profile || {};
+        const location = req.body?.location || 'Austin, Texas';
+
+        let dbPet = null;
+        if (animalId) {
+            const rows = await queryDB(`
+                SELECT
+                    Animal_ID,
+                    Intake_Name,
+                    Intake_Animal_Type,
+                    Intake_Breed,
+                    Intake_Age_upon_Intake,
+                    Intake_Color,
+                    Intake_Intake_Condition
+                FROM animals
+                WHERE Animal_ID = ?
+                LIMIT 1
+            `, [animalId]);
+            dbPet = rows[0] || null;
+        }
+
+        const pet = buildPetContext(inputPet, dbPet, animalId);
+
+        let weather = null;
+        try {
+            weather = await getAustinWeather();
+        } catch (weatherErr) {
+            console.error('Weather API error:', weatherErr.message);
+        }
+
+        const systemPrompt = [
+            'You are an assistant for first-time pet adopters in Austin, Texas.',
+            'Adopt a warm, calm, supportive tone similar to a caring clinic nurse.',
+            'Sound empathetic and encouraging, so adopters feel confident and prepared.',
+            'Use practical language, never guilt-trip, shame, or exaggerate.',
+            'Provide cautious, practical guidance.',
+            'Do not give legal advice and do not invent legal code citations.',
+            'If law details are uncertain, say users should verify with local authorities.',
+            'Keep every section concise and readable.',
+            'legal_notice and weather_advice must each be 2-3 short sentences.',
+            'supplies must be 3-4 short bullet items.',
+            'beginner_tips must be exactly 3 items, each 1-2 short sentences.',
+            'disclaimer must be 1 short sentence.',
+            'When possible, mention the pet name naturally for a personal touch.',
+            'Output ONLY valid JSON with this schema:',
+            '{',
+            '"legal_notice": "string",',
+            '"weather_advice": "string",',
+            '"supplies": ["string", "string"],',
+            '"beginner_tips": ["string", "string", "string"],',
+            '"disclaimer": "string"',
+            '}'
+        ].join(' ');
+
+        const userPrompt = JSON.stringify({
+            task: 'Generate adoption guidance for this specific pet and adopter context.',
+            style_goal: 'Warm, reassuring, people-centered guidance that encourages responsible adoption readiness.',
+            location,
+            known_context: {
+                legal_hint: 'Animal abandonment is illegal; remind user to verify Austin/Texas official sources.',
+                weather
+            },
+            pet,
+            adopter_profile: adopterProfile
+        });
+
+        const response = await axios.post(
+            `${LLM_API_BASE_URL}/chat/completions`,
+            {
+                model: LLM_MODEL,
+                temperature: 0.2,
+                max_completion_tokens: 450,
+                messages: [
+                    { role: 'system', content: systemPrompt },
+                    { role: 'user', content: userPrompt }
+                ]
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${LLM_API_KEY}`,
+                    'Content-Type': 'application/json'
+                }
+            }
+        );
+
+        const messageContent = response.data?.choices?.[0]?.message?.content;
+        const rawContent = typeof messageContent === 'string'
+            ? messageContent
+            : Array.isArray(messageContent)
+                ? messageContent.map((part) => (typeof part === 'string' ? part : part?.text || '')).join('')
+                : '';
+        const parsed = parseJsonFromLLM(rawContent);
+
+        if (!parsed) {
+            return res.status(502).json({
+                error: 'LLM response was not valid JSON',
+                raw_response: rawContent
+            });
+        }
+
+        const conciseAdvice = normalizeAdvice(parsed);
+
+        res.json({
+            pet,
+            location,
+            weather,
+            advice: conciseAdvice,
+            model: LLM_MODEL
+        });
+    } catch (err) {
+        const llmError = err.response?.data || err.message;
+        console.error('LLM Advice Error:', llmError);
+        res.status(500).json({ error: 'Failed to generate adoption advice', detail: llmError });
     }
 });
 

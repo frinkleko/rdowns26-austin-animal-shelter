@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, AreaChart, Area, CartesianGrid, RadialBarChart, RadialBar } from 'recharts';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
-import { Filter, LayoutGrid, Map as MapIcon, List, Info, Search, ShieldCheck, Heart, Clock, ChevronDown, MapPin, TrendingUp, AlertCircle } from 'lucide-react';
+import { Filter, LayoutGrid, Map as MapIcon, List, Info, Search, ShieldCheck, Heart, Clock, ChevronDown, MapPin, TrendingUp, AlertCircle, ArrowLeft, Sparkles } from 'lucide-react';
 import 'leaflet/dist/leaflet.css';
 
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
@@ -30,13 +30,35 @@ interface Animal {
     Intake_Age_upon_Intake: string;
     Intake_Sex_upon_Intake: string;
     Intake_Intake_Condition: string;
+    Intake_Found_Location: string;
     Target_Outcome: string;
+}
+
+interface AdoptionAdvice {
+  legal_notice?: string;
+  weather_advice?: string;
+  supplies?: string[];
+  beginner_tips?: string[];
+  disclaimer?: string;
+}
+
+interface AdviceResponse {
+  advice: AdoptionAdvice;
+  weather?: {
+    temperature_c?: number;
+    apparent_temperature_c?: number;
+    humidity_percent?: number;
+  } | null;
+  model?: string;
 }
 
 export default function Dashboard({ externalFilters }: { externalFilters?: any }) {
   const [view, setView] = useState<'map' | 'gallery' | 'stream'>('map');
   const [stats, setStats] = useState<Stats | null>(null);
   const [animals, setAnimals] = useState<Animal[]>([]);
+  const [adviceByAnimal, setAdviceByAnimal] = useState<Record<string, AdviceResponse>>({});
+  const [tipsPage, setTipsPage] = useState<{ animal: Animal; response: AdviceResponse } | null>(null);
+  const [loadingAdviceId, setLoadingAdviceId] = useState<string | null>(null);
   const [filters, setFilters] = useState({
       type: 'All',
       age: 'All',
@@ -86,9 +108,146 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
       setFilters(prev => ({ ...prev, [key]: value }));
   };
 
+  const getAnimalKey = (animal: Animal, index: number) => animal.Animal_ID || `${animal.Intake_Name || 'animal'}-${index}`;
+
+  const handleGenerateAdvice = async (animal: Animal, index: number) => {
+      const key = getAnimalKey(animal, index);
+
+      if (adviceByAnimal[key]) {
+          setTipsPage({ animal, response: adviceByAnimal[key] });
+          return;
+      }
+
+      setLoadingAdviceId(key);
+
+      try {
+          const res = await axios.post('http://localhost:3000/api/adoption-advice', {
+              animal_id: animal.Animal_ID,
+              pet: {
+                  id: animal.Animal_ID,
+                  name: animal.Intake_Name,
+                  type: animal.Intake_Animal_Type,
+                  breed: animal.Intake_Breed,
+                  age: animal.Intake_Age_upon_Intake,
+                  color: animal.Intake_Color,
+                  intake_condition: animal.Intake_Intake_Condition
+              },
+              location: `${city}, Texas`,
+              adopter_profile: {
+                  first_time_owner: true
+              }
+          });
+
+          const payload: AdviceResponse = {
+              advice: res.data.advice || {},
+              weather: res.data.weather || null,
+              model: res.data.model
+          };
+          setAdviceByAnimal(prev => ({ ...prev, [key]: payload }));
+          setTipsPage({ animal, response: payload });
+      } catch (err: any) {
+          console.error(err);
+          const message = err?.response?.data?.error || 'Failed to generate adoption tips';
+          alert(message);
+      }
+
+      setLoadingAdviceId(null);
+  };
+
   // Helper to get totals for the overview bar
   const totalAdoptions = stats?.outcomes.find(o => o.Target_Outcome === 'Adoption')?.count || 0;
   const totalAnimals = stats?.intakes.reduce((acc, curr) => acc + curr.count, 0) || 0;
+
+  if (tipsPage) {
+    const { animal, response } = tipsPage;
+    const advice = response.advice || {};
+    const weather = response.weather;
+
+    return (
+      <div className="h-full overflow-auto bg-[radial-gradient(1200px_600px_at_10%_0%,#dbeafe_0%,rgba(219,234,254,0)_60%),radial-gradient(1000px_500px_at_100%_0%,#fce7f3_0%,rgba(252,231,243,0)_60%),linear-gradient(180deg,#f8fbff_0%,#eef4ff_55%,#eef2ff_100%)]">
+        <div className="max-w-5xl mx-auto px-4 md:px-8 py-6 md:py-10">
+          <div className="bg-white/65 backdrop-blur-2xl border border-white/80 rounded-3xl shadow-[0_18px_60px_rgba(15,23,42,0.16)] p-4 md:p-6 mb-6">
+            <div className="flex items-start md:items-center justify-between gap-4">
+              <button
+                onClick={() => setTipsPage(null)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-slate-700 transition"
+              >
+                <ArrowLeft size={16} />
+                Back to Results
+              </button>
+              <div className="text-right">
+                <p className="text-xs uppercase tracking-[0.2em] text-slate-500 font-bold">Personal Adoption Guide</p>
+                <p className="text-xs text-slate-500">{response.model ? `Powered by ${response.model}` : 'LLM Assisted'}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white/60 backdrop-blur-2xl border border-white/80 rounded-[2rem] shadow-[0_20px_70px_rgba(15,23,42,0.18)] p-6 md:p-8">
+            <div className="grid md:grid-cols-[1fr_auto] gap-6 items-start">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.22em] text-blue-600 mb-2">For Your Selected Pet</p>
+                <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">{animal.Intake_Name || 'New Arrival'}</h2>
+                <p className="text-lg text-slate-600 mt-2 font-semibold">{animal.Intake_Breed}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">{animal.Intake_Sex_upon_Intake}</span>
+                  <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">{animal.Intake_Age_upon_Intake}</span>
+                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">{city}, Texas</span>
+                </div>
+              </div>
+              <div className="w-28 h-28 md:w-36 md:h-36 rounded-3xl bg-white/70 border border-white/80 grid place-items-center text-6xl shadow-inner">
+                {animal.Intake_Animal_Type === 'Dog' ? '🐶' : animal.Intake_Animal_Type === 'Cat' ? '🐱' : '🐾'}
+              </div>
+            </div>
+
+            {weather && (
+              <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-cyan-100/70 to-blue-100/70 border border-white/70">
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-800 mb-1">Current Local Weather</p>
+                <p className="text-sm font-semibold text-slate-700">
+                  {Math.round(weather.temperature_c || 0)}°C feel like {Math.round(weather.apparent_temperature_c || 0)}°C, humidity {weather.humidity_percent || '--'}%.
+                </p>
+              </div>
+            )}
+
+            <div className="mt-8 grid md:grid-cols-2 gap-4">
+              <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
+                <p className="font-black text-slate-900 flex items-center gap-2"><ShieldCheck size={16} className="text-blue-600" />Legal Reminder</p>
+                <p className="text-slate-700 mt-2 text-sm leading-relaxed">{advice.legal_notice}</p>
+              </section>
+
+              <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
+                <p className="font-black text-slate-900 flex items-center gap-2"><MapPin size={16} className="text-amber-600" />Weather Care</p>
+                <p className="text-slate-700 mt-2 text-sm leading-relaxed">{advice.weather_advice}</p>
+              </section>
+
+              <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
+                <p className="font-black text-slate-900 flex items-center gap-2"><Sparkles size={16} className="text-emerald-600" />Starter Supplies</p>
+                <ul className="mt-2 space-y-2 text-sm text-slate-700">
+                  {(advice.supplies || []).map((item, idx) => (
+                    <li key={idx} className="flex gap-2"><span className="text-emerald-600">•</span><span>{item}</span></li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
+                <p className="font-black text-slate-900 flex items-center gap-2"><Heart size={16} className="text-pink-600 fill-pink-600" />First-Time Owner Tips</p>
+                <ul className="mt-2 space-y-2 text-sm text-slate-700">
+                  {(advice.beginner_tips || []).map((item, idx) => (
+                    <li key={idx} className="flex gap-2"><span className="text-pink-600">•</span><span>{item}</span></li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            {advice.disclaimer && (
+              <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                <p className="text-xs font-medium text-slate-500">{advice.disclaimer}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col h-full bg-[#f8fafc] relative overflow-hidden">
@@ -377,7 +536,7 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                                 </div>
                                 <div className="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
                                 <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black text-blue-600 shadow-sm border border-slate-100 uppercase z-20">
-                                    {animal.Intake_ID || animal.Animal_ID}
+                                    {animal.Animal_ID}
                                 </div>
                             </div>
                             <div className="p-6">
@@ -388,6 +547,14 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                                     <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-[10px] font-bold">{animal.Intake_Sex_upon_Intake}</span>
                                     <span className="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">{animal.Intake_Age_upon_Intake}</span>
                                 </div>
+
+                                <button
+                                    onClick={() => handleGenerateAdvice(animal, i)}
+                                    disabled={loadingAdviceId === getAnimalKey(animal, i)}
+                                    className="w-full mb-4 bg-emerald-600 text-white py-2 rounded-xl text-xs font-black uppercase tracking-wide hover:bg-emerald-700 transition disabled:opacity-70"
+                                >
+                                    {loadingAdviceId === getAnimalKey(animal, i) ? 'Preparing Guide...' : 'Get Adoption Tips'}
+                                </button>
 
                                 <div className="flex items-center justify-between pt-4 border-t border-slate-50">
                                     <div className="flex items-center gap-2">

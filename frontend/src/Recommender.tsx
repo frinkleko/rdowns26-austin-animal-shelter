@@ -6,33 +6,81 @@ interface RecommendationRequest {
     preferred_breed: string;
 }
 
+interface RecommendationResult {
+  id?: string;
+  name?: string;
+  breed?: string;
+  color?: string;
+  age?: string;
+}
+
+interface AdoptionAdvice {
+  legal_notice?: string;
+  weather_advice?: string;
+  supplies?: string[];
+  beginner_tips?: string[];
+  disclaimer?: string;
+}
+
 export default function Recommender({ onResult }: { onResult?: (filters: any) => void }) {
   const [prefs, setPrefs] = useState<RecommendationRequest>({
     preferred_type: 'Dog',
     preferred_breed: ''
   });
-  const [results, setResults] = useState<any[]>([]);
+  const [results, setResults] = useState<RecommendationResult[]>([]);
+  const [adviceByPet, setAdviceByPet] = useState<Record<string, AdoptionAdvice>>({});
+  const [loadingAdviceId, setLoadingAdviceId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  const petKey = (pet: RecommendationResult, index: number) => String(pet.id || `${pet.name || 'pet'}-${index}`);
 
   const handleSearch = async () => {
     setLoading(true);
+    setAdviceByPet({});
     try {
       const res = await axios.post('http://localhost:3000/api/recommend', prefs);
       setResults(res.data.recommendations);
-      
-      // If parent callback exists, use it to update main dashboard
+
+      // Also update dashboard filters while keeping this panel open.
       if (onResult) {
-          onResult({ 
-              type: prefs.preferred_type, 
-              // We can't filter by 'breed' easily in the main dashboard yet without exact match, 
-              // so we just filter by type for now to show "similar" animals.
-          });
+        onResult({
+          type: prefs.preferred_type,
+        });
       }
     } catch (err) {
       console.error(err);
       alert('Error fetching recommendations');
     }
     setLoading(false);
+  };
+
+  const handleGenerateAdvice = async (pet: RecommendationResult, index: number) => {
+    const key = petKey(pet, index);
+    setLoadingAdviceId(key);
+    try {
+      const res = await axios.post('http://localhost:3000/api/adoption-advice', {
+        animal_id: pet.id,
+        pet: {
+          id: pet.id,
+          name: pet.name,
+          type: prefs.preferred_type,
+          breed: pet.breed,
+          age: pet.age,
+          color: pet.color
+        },
+        location: 'Austin, Texas',
+        adopter_profile: {
+          first_time_owner: true
+        }
+      });
+
+      setAdviceByPet(prev => ({ ...prev, [key]: res.data.advice || {} }));
+    } catch (err: any) {
+      console.error(err);
+      const message = err?.response?.data?.error || 'Failed to generate adoption tips';
+      alert(message);
+    }
+    setLoadingAdviceId(null);
   };
 
   return (
@@ -81,21 +129,55 @@ export default function Recommender({ onResult }: { onResult?: (filters: any) =>
       {/* Grid */}
       <div className="flex-1 overflow-y-auto">
         <div className="grid grid-cols-1 gap-6">
-            {results.map((pet, i) => (
-                <div key={i} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-4 hover:shadow-md transition">
-                    <div className="w-20 h-20 bg-slate-50 rounded-xl flex items-center justify-center text-4xl shrink-0">
-                        {prefs.preferred_type === 'Dog' ? '🐶' : prefs.preferred_type === 'Cat' ? '🐱' : '🐾'}
-                    </div>
-                    <div>
-                        <h3 className="text-lg font-black text-slate-800">{pet.name || 'Unnamed'}</h3>
-                        <p className="text-sm font-medium text-slate-500">{pet.breed}</p>
-                        <div className="mt-2 flex gap-2">
-                            <span className="text-[10px] font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-lg">{pet.age}</span>
-                            <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-lg">{pet.color}</span>
+            {results.map((pet, i) => {
+                const key = petKey(pet, i);
+                const advice = adviceByPet[key];
+                return (
+                <div key={key} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div className="flex items-center gap-4">
+                        <div className="w-20 h-20 bg-slate-50 rounded-xl flex items-center justify-center text-4xl shrink-0">
+                            {prefs.preferred_type === 'Dog' ? '🐶' : prefs.preferred_type === 'Cat' ? '🐱' : '🐾'}
+                        </div>
+                        <div className="flex-1">
+                            <h3 className="text-lg font-black text-slate-800">{pet.name || 'Unnamed'}</h3>
+                            <p className="text-sm font-medium text-slate-500">{pet.breed}</p>
+                            <div className="mt-2 flex gap-2">
+                                <span className="text-[10px] font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-lg">{pet.age}</span>
+                                <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-lg">{pet.color}</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-            ))}
+
+                    <button
+                        onClick={() => handleGenerateAdvice(pet, i)}
+                        disabled={loadingAdviceId === key}
+                        className="mt-4 w-full bg-emerald-600 text-white py-2 rounded-xl font-bold hover:bg-emerald-700 transition disabled:opacity-70"
+                    >
+                        {loadingAdviceId === key ? 'Generating tips...' : 'Get Adoption Tips'}
+                    </button>
+
+                    {advice && (
+                        <div className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50/40 p-3 text-sm text-slate-700 space-y-2">
+                            {advice.legal_notice && (
+                                <p><span className="font-bold text-slate-900">Legal:</span> {advice.legal_notice}</p>
+                            )}
+                            {advice.weather_advice && (
+                                <p><span className="font-bold text-slate-900">Weather:</span> {advice.weather_advice}</p>
+                            )}
+                            {Array.isArray(advice.supplies) && advice.supplies.length > 0 && (
+                                <p><span className="font-bold text-slate-900">Supplies:</span> {advice.supplies.join(', ')}</p>
+                            )}
+                            {Array.isArray(advice.beginner_tips) && advice.beginner_tips.length > 0 && (
+                                <p><span className="font-bold text-slate-900">Tips:</span> {advice.beginner_tips.join(' | ')}</p>
+                            )}
+                            {advice.disclaimer && (
+                                <p className="text-xs text-slate-500">{advice.disclaimer}</p>
+                            )}
+                        </div>
+                    )}
+                    </div>
+                );
+            })}
             {results.length === 0 && !loading && (
                 <div className="text-center py-10 text-slate-400 italic">
                     matches will appear here...
