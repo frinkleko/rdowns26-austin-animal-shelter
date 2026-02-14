@@ -49,6 +49,8 @@ To keep frontend/backend compatibility, the merged table keeps the existing app-
 - `Target_Outcome`
 
 Added metadata columns:
+- `Intake_Lat`
+- `Intake_Lng`
 - `Data_Source`
 - `City`
 - `Source_Record_ID`
@@ -89,6 +91,9 @@ Added metadata columns:
 ### 3) Non-equivalent or partially missing fields handled carefully
 - Breed:
   - Long Beach file does not provide breed. `Intake_Breed` and `Outcome_Breed` are left blank there.
+- Coordinates:
+  - Long Beach provides real `latitude`/`longitude`, mapped into `Intake_Lat`/`Intake_Lng`.
+  - Austin and San Jose do not provide normalized coordinates in these source files, so `Intake_Lat`/`Intake_Lng` remain blank for them at ingest time.
 - Age:
   - Austin already has age strings.
   - San Jose has `Age` and was normalized.
@@ -110,6 +115,10 @@ Added metadata columns:
   - Austin: 0
   - Long Beach: 53,114 (all rows)
   - San Jose: 0
+- Coordinate availability by source (`Intake_Lat`/`Intake_Lng`):
+  - Austin: 0 / 76,940
+  - Long Beach: 53,114 / 53,114
+  - San Jose: 0 / 9,910
 - Missing/unknown intake age by source:
   - Austin: 0
   - Long Beach: 6,862
@@ -127,6 +136,7 @@ This avoids accidental double counting while preserving legitimate repeated inta
 
 ## Files/Code Updated for Merge
 - `ml_service/process_data.py` (rewritten to build unified dataset from all 3 sources)
+- `ml_service/geocode_locations.py` (updated to geocode `Intake_Found_Location` across cities into `geo_cache`)
 - `data/all_records_merged.csv` (new merged output)
 - `backend/shelter.db` (reloaded `animals` table with merged data)
 - `ml_service/processed_data.csv` (regenerated ML training input)

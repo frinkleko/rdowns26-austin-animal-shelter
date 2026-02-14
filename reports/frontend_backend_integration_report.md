@@ -28,11 +28,25 @@ File updated: `backend/index.js`
   - `YYYY-MM-DD...`
 - Unknown date patterns are excluded from trend results (`HAVING month_year != 'Unknown'`).
 
-#### d) Map point generation adapted to city
-- Pseudo-coordinates (hash-based) now use city-specific center points:
-  - Austin: `(30.2672, -97.7431)`
-  - Long Beach: `(33.7701, -118.1937)`
-  - San Jose: `(37.3382, -121.8863)`
+#### d) Map point generation upgraded to 3-level coordinate priority
+- The location query now computes both direct-source and geocoded candidates:
+  - direct coordinates from `animals.Intake_Lat/Intake_Lng`
+  - geocoded coordinates from `geo_cache` (`Intake_Found_Location` lookup)
+- Final point selection in backend now follows:
+  1. `Intake_Lat/Intake_Lng` if present (real source coordinates)
+  2. `geo_cache.lat/lng` if available
+  3. city-centered pseudo-coordinate fallback (hash jitter)
+- This keeps all points mappable while preserving real location precision whenever available.
+
+#### e) Geocoding pipeline added for non-coordinate records
+File updated: `ml_service/geocode_locations.py`
+
+- Geocoding provider changed to a generic multi-city flow (Nominatim).
+- Geocoding now runs against `(Intake_Found_Location, City)` instead of Austin-only assumptions.
+- Added CLI controls:
+  - `--limit` (batch size)
+  - `--sleep` (request interval / throttling)
+- Geocoded results are cached in SQLite `geo_cache` and reused by backend.
 
 ### 2) Frontend updates
 File updated: `frontend/src/Dashboard.tsx`
@@ -57,6 +71,8 @@ File updated: `frontend/src/Dashboard.tsx`
 File updated: `ml_service/process_data.py`
 
 - Replaced single-source intake/outcome merge logic with a multi-source harmonization pipeline.
+- Added `Intake_Lat` and `Intake_Lng` columns to canonical merged schema.
+- Long Beach source `latitude/longitude` is now persisted directly into those canonical columns.
 - Outputs now include:
   - `data/all_records_merged.csv`
   - `backend/shelter.db` (table: `animals`)
@@ -68,11 +84,14 @@ File updated: `ml_service/process_data.py`
 - DB rows: `139,964`
 - Distinct cities: `3`
 - Source counts and outcome distributions validated directly in SQLite.
+- Long Beach direct coordinate coverage: `53,114 / 53,114` rows.
+- `geo_cache` has been populated and is now used as a secondary coordinate source for non-direct rows.
 
 ### Syntax/build checks run
 - `python -m py_compile ml_service/process_data.py` -> passed
+- `python -m py_compile ml_service/geocode_locations.py` -> passed
 - `node --check backend/index.js` -> passed
-- `npm run build` in frontend -> failed in this environment because `tsc` is missing (`sh: tsc: command not found`)
+- `npm run build` in frontend -> failed due to existing TypeScript type issues in the project (not dependency missing).
 
 ## Compatibility Notes
 - Existing endpoint URLs and response shapes were preserved.
@@ -86,6 +105,7 @@ File updated: `ml_service/process_data.py`
 
 ## Files Changed
 - `ml_service/process_data.py`
+- `ml_service/geocode_locations.py`
 - `backend/index.js`
 - `frontend/src/Dashboard.tsx`
 - `data/animalshelterdata_fy2526_sanjoze.csv` (copied in for reproducible local pipeline)
