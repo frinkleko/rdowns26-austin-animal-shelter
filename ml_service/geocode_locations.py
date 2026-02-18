@@ -1,10 +1,11 @@
 import sqlite3
 import requests
 import time
-import os
+import argparse
 
 DB_PATH = "../backend/shelter.db"
-API_URL = "https://geo.austintexas.gov/arcgis/rest/services/Geocode/COA_Composite_Locator/GeocodeServer/findAddressCandidates"
+API_URL = "https://nominatim.openstreetmap.org/search"
+USER_AGENT = "pets-go-home-geocoder/1.0"
 
 def get_db_connection():
     return sqlite3.connect(DB_PATH)
@@ -27,12 +28,14 @@ def init_db():
 def get_top_locations(limit=500):
     conn = get_db_connection()
     c = conn.cursor()
-    # Get most frequent locations that aren't already geocoded
+    # Get most frequent non-empty locations that aren't already geocoded.
     c.execute(f'''
-        SELECT Intake_Found_Location, COUNT(*) as cnt
+        SELECT Intake_Found_Location, City, COUNT(*) as cnt
         FROM animals
-        WHERE Intake_Found_Location NOT IN (SELECT address FROM geo_cache)
-        GROUP BY Intake_Found_Location
+        WHERE Intake_Found_Location IS NOT NULL
+          AND TRIM(Intake_Found_Location) != ''
+          AND Intake_Found_Location NOT IN (SELECT address FROM geo_cache)
+        GROUP BY Intake_Found_Location, City
         ORDER BY cnt DESC
         LIMIT {limit}
     ''')
@@ -40,35 +43,40 @@ def get_top_locations(limit=500):
     conn.close()
     return rows
 
-def geocode_address(address):
-    # The API expects just 'Street' if it's within Austin, but we pass SingleLine for flexibility
+def geocode_address(address, city):
+    # Use a generic geocoder so all city datasets can be handled.
+    query = address
+    if city and city.lower() not in address.lower():
+        query = f"{address}, {city}, USA"
+
     params = {
-        'SingleLine': address,
-        'City': 'Austin',
-        'State': 'TX',
-        'outSR': 4326, # Output in WGS84 (Lat/Lng)
-        'maxLocations': 1,
-        'f': 'json'
+        'q': query,
+        'format': 'jsonv2',
+        'limit': 1,
+        'addressdetails': 0,
     }
+    headers = {'User-Agent': USER_AGENT}
+
     try:
-        response = requests.get(API_URL, params=params, timeout=10)
+        response = requests.get(API_URL, params=params, headers=headers, timeout=12)
+        response.raise_for_status()
         data = response.json()
-        
-        if data.get('candidates') and len(data['candidates']) > 0:
-            candidate = data['candidates'][0]
-            loc = candidate['location']
-            score = candidate['score']
-            return loc['y'], loc['x'], score
-        else:
-            return None, None, 0
+
+        if data and len(data) > 0:
+            candidate = data[0]
+            lat = float(candidate.get('lat'))
+            lng = float(candidate.get('lon'))
+            score = float(candidate.get('importance', 0))
+            return lat, lng, score
+        return None, None, 0
     except Exception as e:
         print(f"Error geocoding {address}: {e}")
         return None, None, 0
 
-def run():
+def run(limit=500, sleep_seconds=1.0):
     init_db()
-    locations = get_top_locations(300) # Start with top 300 for speed
-    print(f"Found {len(locations)} locations to geocode...")
+    locations = get_top_locations(limit)
+    print(f"Found {len(locations)} locations to geocode...", flush=True)
 
     conn = get_db_connection()
     c = conn.cursor()
@@ -76,30 +84,33 @@ def run():
     count = 0
     for loc_row in locations:
         address = loc_row[0]
-        # Clean address slightly (remove 'in Austin (TX)') for better matching if needed, 
-        # but the API is usually smart. Let's try raw first, or strip the state suffix.
+        city = loc_row[1] or ""
         clean_address = address.replace(" in Austin (TX)", "").replace(" Austin (TX)", "")
-        
-        print(f"[{count+1}/{len(locations)}] Geocoding: {clean_address}...")
-        
-        lat, lng, score = geocode_address(clean_address)
+
+        print(f"[{count+1}/{len(locations)}] Geocoding: {clean_address} ({city})...", flush=True)
+
+        lat, lng, score = geocode_address(clean_address, city)
         
         if lat and lng:
             c.execute('INSERT OR REPLACE INTO geo_cache (address, lat, lng, score) VALUES (?, ?, ?, ?)', 
                       (address, lat, lng, score))
-            print(f"  -> Success: {lat}, {lng} (Score: {score})")
+            print(f"  -> Success: {lat}, {lng} (Score: {score})", flush=True)
         else:
-            # Insert dummy 0,0 so we don't retry failed ones immediately
+            # Insert 0,0 to avoid retry storms; can be reprocessed manually later if needed.
             c.execute('INSERT OR REPLACE INTO geo_cache (address, lat, lng, score) VALUES (?, ?, ?, ?)', 
                       (address, 0, 0, 0))
-            print("  -> Failed/No Match")
+            print("  -> Failed/No Match", flush=True)
 
         count += 1
         conn.commit()
-        time.sleep(0.2) # Be polite to the API
+        time.sleep(sleep_seconds)  # Be polite to Nominatim usage policy.
 
     conn.close()
-    print("Geocoding complete.")
+    print("Geocoding complete.", flush=True)
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Geocode Intake_Found_Location into geo_cache")
+    parser.add_argument("--limit", type=int, default=500, help="Maximum number of new locations to geocode")
+    parser.add_argument("--sleep", type=float, default=1.0, help="Sleep seconds between requests")
+    args = parser.parse_args()
+    run(limit=args.limit, sleep_seconds=args.sleep)

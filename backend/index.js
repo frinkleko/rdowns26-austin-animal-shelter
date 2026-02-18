@@ -118,6 +118,11 @@ const buildFilters = (query) => {
     let sql = ' WHERE 1=1';
     let params = [];
 
+    if (query.city && query.city !== 'All') {
+        sql += ' AND City = ?';
+        params.push(query.city);
+    }
+
     if (query.type && query.type !== 'All') {
         sql += ' AND Intake_Animal_Type = ?';
         params.push(query.type);
@@ -190,10 +195,18 @@ app.get('/api/stats/global', async (req, res) => {
 
             // 3. Outcomes by Location (Top 200)
             queryDB(`
-                SELECT Intake_Found_Location, COUNT(*) as count
-                FROM animals
-                ${whereClause} AND Target_Outcome = 'Adoption'
-                GROUP BY Intake_Found_Location
+                SELECT 
+                    a.Intake_Found_Location, 
+                    a.City, 
+                    COUNT(*) as count,
+                    AVG(CASE WHEN a.Intake_Lat IS NOT NULL AND TRIM(a.Intake_Lat) != '' THEN CAST(a.Intake_Lat AS REAL) END) as direct_lat,
+                    AVG(CASE WHEN a.Intake_Lng IS NOT NULL AND TRIM(a.Intake_Lng) != '' THEN CAST(a.Intake_Lng AS REAL) END) as direct_lng,
+                    MAX(gc.lat) as geo_lat,
+                    MAX(gc.lng) as geo_lng
+                FROM animals a
+                LEFT JOIN geo_cache gc ON gc.address = a.Intake_Found_Location
+                ${whereClause} AND a.Target_Outcome = 'Adoption'
+                GROUP BY a.Intake_Found_Location, a.City
                 ORDER BY count DESC
                 LIMIT 200
             `, params),
@@ -201,11 +214,16 @@ app.get('/api/stats/global', async (req, res) => {
             // 4. Time Series Trend (Adoptions per Month)
             queryDB(`
                 SELECT 
-                    substr(Outcome_DateTime, 7, 4) || '-' || substr(Outcome_DateTime, 1, 2) as month_year,
+                    CASE
+                        WHEN Outcome_DateTime LIKE '__/__/%' THEN substr(Outcome_DateTime, 7, 4) || '-' || substr(Outcome_DateTime, 1, 2)
+                        WHEN Outcome_DateTime LIKE '____-__-%' THEN substr(Outcome_DateTime, 1, 4) || '-' || substr(Outcome_DateTime, 6, 2)
+                        ELSE 'Unknown'
+                    END as month_year,
                     COUNT(*) as count
                 FROM animals
                 ${whereClause} AND Target_Outcome = 'Adoption'
                 GROUP BY month_year
+                HAVING month_year != 'Unknown'
                 ORDER BY month_year DESC
                 LIMIT 24
             `, params),
@@ -220,8 +238,16 @@ app.get('/api/stats/global', async (req, res) => {
         ]);
 
         // Fast Coordinate Generation (No DB calls inside loop)
+        const hasValidPoint = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) > 0.000001 && Math.abs(lng) > 0.000001;
+
         const locations = locationsRaw.map(loc => {
-            const hash = loc.Intake_Found_Location.split("").reduce((a, b) => { a = ((a << 5) - a) + b.charCodeAt(0); return a & a }, 0);
+            const locationText = loc.Intake_Found_Location || '';
+            const hash = locationText.split("").reduce((a, b) => { a = ((a << 5) - a) + b.charCodeAt(0); return a & a }, 0);
+            const cityCenter = {
+                'Austin': { lat: 30.2672, lng: -97.7431 },
+                'Long Beach': { lat: 33.7701, lng: -118.1937 },
+                'San Jose': { lat: 37.3382, lng: -121.8863 },
+            }[loc.City] || { lat: 30.2672, lng: -97.7431 };
             
             // Radial Distribution
             const seed = (Math.abs(hash) % 10000) / 10000;
@@ -229,10 +255,19 @@ app.get('/api/stats/global', async (req, res) => {
             const u = (Math.abs(hash * 13) % 10000) / 10000;
             const dist = Math.sqrt(u) * 0.15; 
 
+            const directLat = Number(loc.direct_lat);
+            const directLng = Number(loc.direct_lng);
+            const geoLat = Number(loc.geo_lat);
+            const geoLng = Number(loc.geo_lng);
+
+            // Priority: direct source coordinates > geocoded cache > pseudo city-offset fallback.
+            const chosenLat = hasValidPoint(directLat, directLng) ? directLat : (hasValidPoint(geoLat, geoLng) ? geoLat : (cityCenter.lat + dist * Math.cos(angle)));
+            const chosenLng = hasValidPoint(directLat, directLng) ? directLng : (hasValidPoint(geoLat, geoLng) ? geoLng : (cityCenter.lng + dist * Math.sin(angle)));
+
             return {
                 ...loc,
-                lat: 30.2672 + dist * Math.cos(angle), 
-                lng: -97.7431 + dist * Math.sin(angle),
+                lat: chosenLat,
+                lng: chosenLng,
                 top_breeds: [] // Disabled for performance
             };
         });
