@@ -8,17 +8,17 @@ import 'leaflet/dist/leaflet.css';
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
 
 interface Stats {
-  outcomes: { Target_Outcome: string; count: number }[];
-  intakes: { Intake_Animal_Type: string; count: number }[];
-  locations: { 
-      Intake_Found_Location: string; 
-      count: number; 
-      lat?: number; 
-      lng?: number;
-      top_breeds: string[];
-  }[];
-  trends: { month_year: string; count: number }[];
-  intake_types: { Intake_Intake_Type: string; count: number }[];
+    outcomes: { Target_Outcome: string; count: number }[];
+    intakes: { Intake_Animal_Type: string; count: number }[];
+    locations: {
+        Intake_Found_Location: string;
+        count: number;
+        lat?: number;
+        lng?: number;
+        top_breeds: string[];
+    }[];
+    trends: { month_year: string; count: number }[];
+    intake_types: { Intake_Intake_Type: string; count: number }[];
 }
 
 interface Animal {
@@ -32,602 +32,612 @@ interface Animal {
     Intake_Intake_Condition: string;
     Intake_Found_Location: string;
     Target_Outcome: string;
+    album_file?: string;
 }
 
 interface AdoptionAdvice {
-  legal_notice?: string;
-  weather_advice?: string;
-  supplies?: string[];
-  beginner_tips?: string[];
-  disclaimer?: string;
+    legal_notice?: string;
+    weather_advice?: string;
+    supplies?: string[];
+    beginner_tips?: string[];
+    disclaimer?: string;
 }
 
 interface AdviceResponse {
-  advice: AdoptionAdvice;
-  weather?: {
-    temperature_c?: number;
-    apparent_temperature_c?: number;
-    humidity_percent?: number;
-  } | null;
-  model?: string;
+    advice: AdoptionAdvice;
+    weather?: {
+        temperature_c?: number;
+        apparent_temperature_c?: number;
+        humidity_percent?: number;
+    } | null;
+    model?: string;
 }
 
 export default function Dashboard({ externalFilters }: { externalFilters?: any }) {
-  const [view, setView] = useState<'map' | 'gallery' | 'stream'>('map');
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [animals, setAnimals] = useState<Animal[]>([]);
-  const [adviceByAnimal, setAdviceByAnimal] = useState<Record<string, AdviceResponse>>({});
-  const [tipsPage, setTipsPage] = useState<{ animal: Animal; response: AdviceResponse } | null>(null);
-  const [loadingAdviceId, setLoadingAdviceId] = useState<string | null>(null);
-  const [filters, setFilters] = useState({
-      type: 'All',
-      age: 'All',
-      sex: 'All',
-      condition: 'All'
-  });
-  const [showFilters, setShowFilters] = useState(false);
-  const [city, setCity] = useState("Austin");
-  const cityCenters: Record<string, [number, number]> = {
-    "Austin": [30.2672, -97.7431],
-    "Long Beach": [33.7701, -118.1937],
-    "San Jose": [37.3382, -121.8863],
-  };
+    const [view, setView] = useState<'map' | 'gallery' | 'stream'>('map');
+    const [stats, setStats] = useState<Stats | null>(null);
+    const [animals, setAnimals] = useState<Animal[]>([]);
+    const [adviceByAnimal, setAdviceByAnimal] = useState<Record<string, AdviceResponse>>({});
+    const [tipsPage, setTipsPage] = useState<{ animal: Animal; response: AdviceResponse } | null>(null);
+    const [loadingAdviceId, setLoadingAdviceId] = useState<string | null>(null);
+    const [filters, setFilters] = useState({
+        type: 'All',
+        age: 'All',
+        sex: 'All',
+        condition: 'All'
+    });
+    const [showFilters, setShowFilters] = useState(false);
+    const [city, setCity] = useState("Austin");
+    const cityCenters: Record<string, [number, number]> = {
+        "Austin": [30.2672, -97.7431],
+        "Long Beach": [33.7701, -118.1937],
+        "San Jose": [37.3382, -121.8863],
+    };
 
-  // React to external filter requests (e.g. from AI Tools)
-  useEffect(() => {
-      if (externalFilters) {
-          setFilters(prev => ({ ...prev, ...externalFilters }));
-          setView('gallery'); // Switch to gallery to show matches
-      }
-  }, [externalFilters]);
+    // React to external filter requests (e.g. from AI Tools)
+    useEffect(() => {
+        if (externalFilters) {
+            setFilters(prev => ({ ...prev, ...externalFilters }));
+            setView('gallery'); // Switch to gallery to show matches
+        }
+    }, [externalFilters]);
 
-  const handleCityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-      setCity(e.target.value);
-  };
+    const handleCityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setCity(e.target.value);
+    };
 
-  useEffect(() => {
-    const params = { ...filters, city };
-    if (params.type === 'All') delete (params as any).type;
-    if (params.age === 'All') delete (params as any).age;
-    if (params.sex === 'All') delete (params as any).sex;
-    if (params.condition === 'All') delete (params as any).condition;
-    if ((params as any).city === 'All') delete (params as any).city;
+    useEffect(() => {
+        const params = { ...filters, city };
+        if (params.type === 'All') delete (params as any).type;
+        if (params.age === 'All') delete (params as any).age;
+        if (params.sex === 'All') delete (params as any).sex;
+        if (params.condition === 'All') delete (params as any).condition;
+        if ((params as any).city === 'All') delete (params as any).city;
 
-    if (view === 'map') {
-        axios.get('http://localhost:3000/api/stats/global', { params })
-        .then(res => setStats(res.data))
-        .catch(console.error);
-    } else {
-        axios.get('http://localhost:3000/api/animals', { params: { ...params, limit: 60 } })
-        .then(res => setAnimals(res.data))
-        .catch(console.error);
+        if (view === 'map') {
+            axios.get('http://localhost:3000/api/stats/global', { params })
+                .then(res => setStats(res.data))
+                .catch(console.error);
+        } else {
+            axios.get('http://localhost:3000/api/animals', { params: { ...params, limit: 60 } })
+                .then(res => setAnimals(res.data))
+                .catch(console.error);
+        }
+    }, [filters, view, city]);
+
+    const handleFilterChange = (key: string, value: string) => {
+        setFilters(prev => ({ ...prev, [key]: value }));
+    };
+
+    const getAnimalKey = (animal: Animal, index: number) => animal.Animal_ID || `${animal.Intake_Name || 'animal'}-${index}`;
+
+    const handleGenerateAdvice = async (animal: Animal, index: number) => {
+        const key = getAnimalKey(animal, index);
+
+        if (adviceByAnimal[key]) {
+            setTipsPage({ animal, response: adviceByAnimal[key] });
+            return;
+        }
+
+        setLoadingAdviceId(key);
+
+        try {
+            const res = await axios.post('http://localhost:3000/api/adoption-advice', {
+                animal_id: animal.Animal_ID,
+                pet: {
+                    id: animal.Animal_ID,
+                    name: animal.Intake_Name,
+                    type: animal.Intake_Animal_Type,
+                    breed: animal.Intake_Breed,
+                    age: animal.Intake_Age_upon_Intake,
+                    color: animal.Intake_Color,
+                    intake_condition: animal.Intake_Intake_Condition
+                },
+                location: `${city}, Texas`,
+                adopter_profile: {
+                    first_time_owner: true
+                }
+            });
+
+            const payload: AdviceResponse = {
+                advice: res.data.advice || {},
+                weather: res.data.weather || null,
+                model: res.data.model
+            };
+            setAdviceByAnimal(prev => ({ ...prev, [key]: payload }));
+            setTipsPage({ animal, response: payload });
+        } catch (err: any) {
+            console.error(err);
+            const message = err?.response?.data?.error || 'Failed to generate adoption tips';
+            alert(message);
+        }
+
+        setLoadingAdviceId(null);
+    };
+
+    // Helper to get totals for the overview bar
+    const totalAdoptions = stats?.outcomes.find(o => o.Target_Outcome === 'Adoption')?.count || 0;
+    const totalAnimals = stats?.intakes.reduce((acc, curr) => acc + curr.count, 0) || 0;
+
+    if (tipsPage) {
+        const { animal, response } = tipsPage;
+        const advice = response.advice || {};
+        const weather = response.weather;
+
+        return (
+            <div className="h-full overflow-auto bg-[radial-gradient(1200px_600px_at_10%_0%,#dbeafe_0%,rgba(219,234,254,0)_60%),radial-gradient(1000px_500px_at_100%_0%,#fce7f3_0%,rgba(252,231,243,0)_60%),linear-gradient(180deg,#f8fbff_0%,#eef4ff_55%,#eef2ff_100%)]">
+                <div className="max-w-5xl mx-auto px-4 md:px-8 py-6 md:py-10">
+                    <div className="bg-white/65 backdrop-blur-2xl border border-white/80 rounded-3xl shadow-[0_18px_60px_rgba(15,23,42,0.16)] p-4 md:p-6 mb-6">
+                        <div className="flex items-start md:items-center justify-between gap-4">
+                            <button
+                                onClick={() => setTipsPage(null)}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-slate-700 transition"
+                            >
+                                <ArrowLeft size={16} />
+                                Back to Results
+                            </button>
+                            <div className="text-right">
+                                <p className="text-xs uppercase tracking-[0.2em] text-slate-500 font-bold">Personal Adoption Guide</p>
+                                <p className="text-xs text-slate-500">{response.model ? `Powered by ${response.model}` : 'LLM Assisted'}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white/60 backdrop-blur-2xl border border-white/80 rounded-[2rem] shadow-[0_20px_70px_rgba(15,23,42,0.18)] p-6 md:p-8">
+                        <div className="grid md:grid-cols-[1fr_auto] gap-6 items-start">
+                            <div>
+                                <p className="text-xs font-black uppercase tracking-[0.22em] text-blue-600 mb-2">For Your Selected Pet</p>
+                                <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">{animal.Intake_Name || 'New Arrival'}</h2>
+                                <p className="text-lg text-slate-600 mt-2 font-semibold">{animal.Intake_Breed}</p>
+                                <div className="mt-4 flex flex-wrap gap-2">
+                                    <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">{animal.Intake_Sex_upon_Intake}</span>
+                                    <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">{animal.Intake_Age_upon_Intake}</span>
+                                    <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">{city}, Texas</span>
+                                </div>
+                            </div>
+                            <div className="w-28 h-28 md:w-36 md:h-36 rounded-3xl bg-white/70 border border-white/80 grid place-items-center text-6xl shadow-inner overflow-hidden">
+                                {animal.album_file ? (
+                                    <img src={animal.album_file} alt={animal.Intake_Name || 'Pet'} className="w-full h-full object-cover" />
+                                ) : (
+                                    animal.Intake_Animal_Type === 'Dog' ? '🐶' : animal.Intake_Animal_Type === 'Cat' ? '🐱' : '🐾'
+                                )}
+                            </div>
+                        </div>
+
+                        {weather && (
+                            <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-cyan-100/70 to-blue-100/70 border border-white/70">
+                                <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-800 mb-1">Current Local Weather</p>
+                                <p className="text-sm font-semibold text-slate-700">
+                                    {Math.round(weather.temperature_c || 0)}°C feel like {Math.round(weather.apparent_temperature_c || 0)}°C, humidity {weather.humidity_percent || '--'}%.
+                                </p>
+                            </div>
+                        )}
+
+                        <div className="mt-8 grid md:grid-cols-2 gap-4">
+                            <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
+                                <p className="font-black text-slate-900 flex items-center gap-2"><ShieldCheck size={16} className="text-blue-600" />Legal Reminder</p>
+                                <p className="text-slate-700 mt-2 text-sm leading-relaxed">{advice.legal_notice}</p>
+                            </section>
+
+                            <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
+                                <p className="font-black text-slate-900 flex items-center gap-2"><MapPin size={16} className="text-amber-600" />Weather Care</p>
+                                <p className="text-slate-700 mt-2 text-sm leading-relaxed">{advice.weather_advice}</p>
+                            </section>
+
+                            <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
+                                <p className="font-black text-slate-900 flex items-center gap-2"><Sparkles size={16} className="text-emerald-600" />Starter Supplies</p>
+                                <ul className="mt-2 space-y-2 text-sm text-slate-700">
+                                    {(advice.supplies || []).map((item, idx) => (
+                                        <li key={idx} className="flex gap-2"><span className="text-emerald-600">•</span><span>{item}</span></li>
+                                    ))}
+                                </ul>
+                            </section>
+
+                            <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
+                                <p className="font-black text-slate-900 flex items-center gap-2"><Heart size={16} className="text-pink-600 fill-pink-600" />First-Time Owner Tips</p>
+                                <ul className="mt-2 space-y-2 text-sm text-slate-700">
+                                    {(advice.beginner_tips || []).map((item, idx) => (
+                                        <li key={idx} className="flex gap-2"><span className="text-pink-600">•</span><span>{item}</span></li>
+                                    ))}
+                                </ul>
+                            </section>
+                        </div>
+
+                        {advice.disclaimer && (
+                            <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                                <p className="text-xs font-medium text-slate-500">{advice.disclaimer}</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+        );
     }
-  }, [filters, view, city]);
-
-  const handleFilterChange = (key: string, value: string) => {
-      setFilters(prev => ({ ...prev, [key]: value }));
-  };
-
-  const getAnimalKey = (animal: Animal, index: number) => animal.Animal_ID || `${animal.Intake_Name || 'animal'}-${index}`;
-
-  const handleGenerateAdvice = async (animal: Animal, index: number) => {
-      const key = getAnimalKey(animal, index);
-
-      if (adviceByAnimal[key]) {
-          setTipsPage({ animal, response: adviceByAnimal[key] });
-          return;
-      }
-
-      setLoadingAdviceId(key);
-
-      try {
-          const res = await axios.post('http://localhost:3000/api/adoption-advice', {
-              animal_id: animal.Animal_ID,
-              pet: {
-                  id: animal.Animal_ID,
-                  name: animal.Intake_Name,
-                  type: animal.Intake_Animal_Type,
-                  breed: animal.Intake_Breed,
-                  age: animal.Intake_Age_upon_Intake,
-                  color: animal.Intake_Color,
-                  intake_condition: animal.Intake_Intake_Condition
-              },
-              location: `${city}, Texas`,
-              adopter_profile: {
-                  first_time_owner: true
-              }
-          });
-
-          const payload: AdviceResponse = {
-              advice: res.data.advice || {},
-              weather: res.data.weather || null,
-              model: res.data.model
-          };
-          setAdviceByAnimal(prev => ({ ...prev, [key]: payload }));
-          setTipsPage({ animal, response: payload });
-      } catch (err: any) {
-          console.error(err);
-          const message = err?.response?.data?.error || 'Failed to generate adoption tips';
-          alert(message);
-      }
-
-      setLoadingAdviceId(null);
-  };
-
-  // Helper to get totals for the overview bar
-  const totalAdoptions = stats?.outcomes.find(o => o.Target_Outcome === 'Adoption')?.count || 0;
-  const totalAnimals = stats?.intakes.reduce((acc, curr) => acc + curr.count, 0) || 0;
-
-  if (tipsPage) {
-    const { animal, response } = tipsPage;
-    const advice = response.advice || {};
-    const weather = response.weather;
 
     return (
-      <div className="h-full overflow-auto bg-[radial-gradient(1200px_600px_at_10%_0%,#dbeafe_0%,rgba(219,234,254,0)_60%),radial-gradient(1000px_500px_at_100%_0%,#fce7f3_0%,rgba(252,231,243,0)_60%),linear-gradient(180deg,#f8fbff_0%,#eef4ff_55%,#eef2ff_100%)]">
-        <div className="max-w-5xl mx-auto px-4 md:px-8 py-6 md:py-10">
-          <div className="bg-white/65 backdrop-blur-2xl border border-white/80 rounded-3xl shadow-[0_18px_60px_rgba(15,23,42,0.16)] p-4 md:p-6 mb-6">
-            <div className="flex items-start md:items-center justify-between gap-4">
-              <button
-                onClick={() => setTipsPage(null)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-slate-700 transition"
-              >
-                <ArrowLeft size={16} />
-                Back to Results
-              </button>
-              <div className="text-right">
-                <p className="text-xs uppercase tracking-[0.2em] text-slate-500 font-bold">Personal Adoption Guide</p>
-                <p className="text-xs text-slate-500">{response.model ? `Powered by ${response.model}` : 'LLM Assisted'}</p>
-              </div>
-            </div>
-          </div>
+        <div className="flex flex-col h-full bg-[#f8fafc] relative overflow-hidden">
 
-          <div className="bg-white/60 backdrop-blur-2xl border border-white/80 rounded-[2rem] shadow-[0_20px_70px_rgba(15,23,42,0.18)] p-6 md:p-8">
-            <div className="grid md:grid-cols-[1fr_auto] gap-6 items-start">
-              <div>
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-blue-600 mb-2">For Your Selected Pet</p>
-                <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">{animal.Intake_Name || 'New Arrival'}</h2>
-                <p className="text-lg text-slate-600 mt-2 font-semibold">{animal.Intake_Breed}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">{animal.Intake_Sex_upon_Intake}</span>
-                  <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">{animal.Intake_Age_upon_Intake}</span>
-                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">{city}, Texas</span>
-                </div>
-              </div>
-              <div className="w-28 h-28 md:w-36 md:h-36 rounded-3xl bg-white/70 border border-white/80 grid place-items-center text-6xl shadow-inner">
-                {animal.Intake_Animal_Type === 'Dog' ? '🐶' : animal.Intake_Animal_Type === 'Cat' ? '🐱' : '🐾'}
-              </div>
-            </div>
+            {/* 1. TOP NAVIGATION & OVERVIEW */}
+            <div className="bg-white border-b border-slate-200 px-8 py-4 z-30 shadow-sm">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <div className="flex items-center gap-2 mb-1">
+                            <h1 className="text-2xl font-black text-slate-800 tracking-tight">Pets Go Home</h1>
+                            <div className="relative group">
+                                <select
+                                    value={city}
+                                    onChange={handleCityChange}
+                                    className="appearance-none bg-blue-50 border border-blue-100 text-blue-700 font-bold py-1 pl-3 pr-8 rounded-lg cursor-pointer focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:bg-blue-100 transition-colors"
+                                >
+                                    <option value="Austin">Austin</option>
+                                    <option value="Long Beach">Long Beach</option>
+                                    <option value="San Jose">San Jose</option>
+                                </select>
+                                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 text-blue-500 pointer-events-none" size={16} />
+                            </div>
+                        </div>
+                        <p className="text-slate-500 text-xs font-medium uppercase tracking-widest">Real-time Adoption Intelligence</p>
+                    </div>
 
-            {weather && (
-              <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-cyan-100/70 to-blue-100/70 border border-white/70">
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-800 mb-1">Current Local Weather</p>
-                <p className="text-sm font-semibold text-slate-700">
-                  {Math.round(weather.temperature_c || 0)}°C feel like {Math.round(weather.apparent_temperature_c || 0)}°C, humidity {weather.humidity_percent || '--'}%.
-                </p>
-              </div>
-            )}
+                    <div className="flex items-center space-x-4">
+                        <div className="flex bg-slate-100 p-1 rounded-xl">
+                            {[
+                                { id: 'map', icon: MapIcon, label: 'Map Explorer' },
+                                { id: 'gallery', icon: LayoutGrid, label: 'Gallery' },
+                                { id: 'stream', icon: List, label: 'Data Stream' }
+                            ].map(tab => (
+                                <button
+                                    key={tab.id}
+                                    onClick={() => setView(tab.id as any)}
+                                    className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${view === tab.id ? 'bg-white text-blue-600 shadow-md ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-800'
+                                        }`}
+                                >
+                                    <tab.icon size={16} />
+                                    <span className="hidden sm:inline">{tab.label}</span>
+                                </button>
+                            ))}
+                        </div>
 
-            <div className="mt-8 grid md:grid-cols-2 gap-4">
-              <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
-                <p className="font-black text-slate-900 flex items-center gap-2"><ShieldCheck size={16} className="text-blue-600" />Legal Reminder</p>
-                <p className="text-slate-700 mt-2 text-sm leading-relaxed">{advice.legal_notice}</p>
-              </section>
-
-              <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
-                <p className="font-black text-slate-900 flex items-center gap-2"><MapPin size={16} className="text-amber-600" />Weather Care</p>
-                <p className="text-slate-700 mt-2 text-sm leading-relaxed">{advice.weather_advice}</p>
-              </section>
-
-              <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
-                <p className="font-black text-slate-900 flex items-center gap-2"><Sparkles size={16} className="text-emerald-600" />Starter Supplies</p>
-                <ul className="mt-2 space-y-2 text-sm text-slate-700">
-                  {(advice.supplies || []).map((item, idx) => (
-                    <li key={idx} className="flex gap-2"><span className="text-emerald-600">•</span><span>{item}</span></li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="rounded-2xl bg-white/75 border border-white/90 shadow-sm p-4">
-                <p className="font-black text-slate-900 flex items-center gap-2"><Heart size={16} className="text-pink-600 fill-pink-600" />First-Time Owner Tips</p>
-                <ul className="mt-2 space-y-2 text-sm text-slate-700">
-                  {(advice.beginner_tips || []).map((item, idx) => (
-                    <li key={idx} className="flex gap-2"><span className="text-pink-600">•</span><span>{item}</span></li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-
-            {advice.disclaimer && (
-              <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
-                <p className="text-xs font-medium text-slate-500">{advice.disclaimer}</p>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex flex-col h-full bg-[#f8fafc] relative overflow-hidden">
-      
-      {/* 1. TOP NAVIGATION & OVERVIEW */}
-      <div className="bg-white border-b border-slate-200 px-8 py-4 z-30 shadow-sm">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                    <h1 className="text-2xl font-black text-slate-800 tracking-tight">Pets Go Home</h1>
-                    <div className="relative group">
-                        <select 
-                            value={city}
-                            onChange={handleCityChange}
-                            className="appearance-none bg-blue-50 border border-blue-100 text-blue-700 font-bold py-1 pl-3 pr-8 rounded-lg cursor-pointer focus:ring-2 focus:ring-blue-500 focus:border-blue-500 hover:bg-blue-100 transition-colors"
+                        <button
+                            onClick={() => setShowFilters(!showFilters)}
+                            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-bold border-2 transition-all ${showFilters ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-white border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600'
+                                }`}
                         >
-                            <option value="Austin">Austin</option>
-                            <option value="Long Beach">Long Beach</option>
-                            <option value="San Jose">San Jose</option>
-                        </select>
-                        <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 text-blue-500 pointer-events-none" size={16} />
+                            <Filter size={16} />
+                            <span>Filters</span>
+                        </button>
                     </div>
                 </div>
-                <p className="text-slate-500 text-xs font-medium uppercase tracking-widest">Real-time Adoption Intelligence</p>
-              </div>
 
-              <div className="flex items-center space-x-4">
-                <div className="flex bg-slate-100 p-1 rounded-xl">
-                    {[
-                        { id: 'map', icon: MapIcon, label: 'Map Explorer' },
-                        { id: 'gallery', icon: LayoutGrid, label: 'Gallery' },
-                        { id: 'stream', icon: List, label: 'Data Stream' }
-                    ].map(tab => (
-                        <button
-                            key={tab.id}
-                            onClick={() => setView(tab.id as any)}
-                            className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
-                                view === tab.id ? 'bg-white text-blue-600 shadow-md ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-800'
-                            }`}
-                        >
-                            <tab.icon size={16} />
-                            <span className="hidden sm:inline">{tab.label}</span>
-                        </button>
-                    ))}
+                {/* QUICK STATS BAR */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                    <div className="bg-blue-50 border border-blue-100 p-3 rounded-xl">
+                        <p className="text-blue-600 text-[10px] font-black uppercase mb-1">Total Impact</p>
+                        <p className="text-2xl font-bold text-blue-900">{totalAnimals.toLocaleString()}</p>
+                        <p className="text-blue-700/60 text-[10px]">Animals Tracked</p>
+                    </div>
+                    <div className="bg-emerald-50 border border-emerald-100 p-3 rounded-xl">
+                        <p className="text-emerald-600 text-[10px] font-black uppercase mb-1">Adoption Success</p>
+                        <p className="text-2xl font-bold text-emerald-900">{totalAdoptions.toLocaleString()}</p>
+                        <p className="text-emerald-700/60 text-[10px]">Family Matches</p>
+                    </div>
+                    <div className="bg-amber-50 border border-amber-100 p-3 rounded-xl">
+                        <p className="text-amber-600 text-[10px] font-black uppercase mb-1">Rescue Rate</p>
+                        <p className="text-2xl font-bold text-amber-900">{totalAnimals ? ((totalAdoptions / totalAnimals) * 100).toFixed(1) : 0}%</p>
+                        <p className="text-amber-700/60 text-[10px]">Overall Efficiency</p>
+                    </div>
+                    <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
+                        <p className="text-slate-600 text-[10px] font-black uppercase mb-1">Active Filters</p>
+                        <p className="text-lg font-bold text-slate-900 truncate">
+                            {filters.type} • {filters.age}
+                        </p>
+                        <p className="text-slate-700/60 text-[10px]">Scope of Analysis</p>
+                    </div>
                 </div>
-                
-                <button 
-                    onClick={() => setShowFilters(!showFilters)}
-                    className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-bold border-2 transition-all ${
-                        showFilters ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-white border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600'
-                    }`}
-                >
-                    <Filter size={16} />
-                    <span>Filters</span>
-                </button>
-              </div>
-          </div>
+            </div>
 
-          {/* QUICK STATS BAR */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-              <div className="bg-blue-50 border border-blue-100 p-3 rounded-xl">
-                  <p className="text-blue-600 text-[10px] font-black uppercase mb-1">Total Impact</p>
-                  <p className="text-2xl font-bold text-blue-900">{totalAnimals.toLocaleString()}</p>
-                  <p className="text-blue-700/60 text-[10px]">Animals Tracked</p>
-              </div>
-              <div className="bg-emerald-50 border border-emerald-100 p-3 rounded-xl">
-                  <p className="text-emerald-600 text-[10px] font-black uppercase mb-1">Adoption Success</p>
-                  <p className="text-2xl font-bold text-emerald-900">{totalAdoptions.toLocaleString()}</p>
-                  <p className="text-emerald-700/60 text-[10px]">Family Matches</p>
-              </div>
-              <div className="bg-amber-50 border border-amber-100 p-3 rounded-xl">
-                  <p className="text-amber-600 text-[10px] font-black uppercase mb-1">Rescue Rate</p>
-                  <p className="text-2xl font-bold text-amber-900">{totalAnimals ? ((totalAdoptions/totalAnimals)*100).toFixed(1) : 0}%</p>
-                  <p className="text-amber-700/60 text-[10px]">Overall Efficiency</p>
-              </div>
-              <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
-                  <p className="text-slate-600 text-[10px] font-black uppercase mb-1">Active Filters</p>
-                  <p className="text-lg font-bold text-slate-900 truncate">
-                      {filters.type} • {filters.age}
-                  </p>
-                  <p className="text-slate-700/60 text-[10px]">Scope of Analysis</p>
-              </div>
-          </div>
-      </div>
+            {/* 2. FILTER PANEL (Collapsible) */}
+            {showFilters && (
+                <div className="bg-white border-b border-slate-200 p-6 animate-in slide-in-from-top duration-300 z-20">
+                    <div className="max-w-7xl mx-auto space-y-6">
+                        {[
+                            { label: 'Species', key: 'type', options: ['All', 'Dog', 'Cat', 'Bird', 'Other'] },
+                            { label: 'Age Group', key: 'age', options: ['All', 'Baby', 'Adult', 'Senior'] },
+                            { label: 'Sex', key: 'sex', options: ['All', 'Male', 'Female'] },
+                            { label: 'Condition', key: 'condition', options: ['All', 'Normal', 'Injured', 'Sick', 'Nursing', 'Aged'] }
+                        ].map(f => (
+                            <div key={f.key} className="flex flex-col sm:flex-row sm:items-center gap-3">
+                                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest w-24 shrink-0">{f.label}</label>
+                                <div className="flex flex-wrap gap-2">
+                                    {f.options.map(o => {
+                                        const isActive = (filters as any)[f.key] === o;
+                                        return (
+                                            <button
+                                                key={o}
+                                                onClick={() => handleFilterChange(f.key, o)}
+                                                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border ${isActive
+                                                        ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-200'
+                                                        : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-600'
+                                                    }`}
+                                            >
+                                                {o}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
 
-      {/* 2. FILTER PANEL (Collapsible) */}
-      {showFilters && (
-          <div className="bg-white border-b border-slate-200 p-6 animate-in slide-in-from-top duration-300 z-20">
-              <div className="max-w-7xl mx-auto space-y-6">
-                  {[
-                    { label: 'Species', key: 'type', options: ['All', 'Dog', 'Cat', 'Bird', 'Other'] },
-                    { label: 'Age Group', key: 'age', options: ['All', 'Baby', 'Adult', 'Senior'] },
-                    { label: 'Sex', key: 'sex', options: ['All', 'Male', 'Female'] },
-                    { label: 'Condition', key: 'condition', options: ['All', 'Normal', 'Injured', 'Sick', 'Nursing', 'Aged'] }
-                  ].map(f => (
-                    <div key={f.key} className="flex flex-col sm:flex-row sm:items-center gap-3">
-                        <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest w-24 shrink-0">{f.label}</label>
-                        <div className="flex flex-wrap gap-2">
-                            {f.options.map(o => {
-                                const isActive = (filters as any)[f.key] === o;
-                                return (
-                                    <button
-                                        key={o}
-                                        onClick={() => handleFilterChange(f.key, o)}
-                                        className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border ${
-                                            isActive 
-                                            ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-200' 
-                                            : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-600'
-                                        }`}
+            {/* 3. MAIN CONTENT AREA */}
+            <div className="flex-1 overflow-auto p-8">
+
+                {/* VIEW: MAP */}
+                {view === 'map' && stats && (
+                    <div className="space-y-8 animate-in fade-in zoom-in-95 duration-500 pb-10">
+                        <div className="h-[65vh] min-h-[500px] rounded-3xl overflow-hidden shadow-2xl shadow-blue-100/50 border-4 border-white relative z-0">
+                            <MapContainer center={cityCenters[city] || cityCenters["Austin"]} zoom={11} style={{ height: '100%', width: '100%' }} key={city}>
+                                <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" attribution='&copy; CARTO' />
+                                {stats.locations.filter(loc => loc.lat && loc.lng).map((loc, idx) => (
+                                    <CircleMarker
+                                        key={idx}
+                                        center={[loc.lat!, loc.lng!]}
+                                        pathOptions={{
+                                            color: filters.type === 'Cat' ? '#F59E0B' : '#2563EB',
+                                            fillColor: filters.type === 'Cat' ? '#FBBF24' : '#3B82F6',
+                                            fillOpacity: 0.6,
+                                            weight: 2
+                                        }}
+                                        radius={Math.max(6, Math.min(loc.count / 2.5, 30))}
                                     >
-                                        {o}
-                                    </button>
-                                );
-                            })}
+                                        <Popup className="custom-popup">
+                                            <div className="p-3 min-w-[220px]">
+                                                <p className="text-[10px] font-black text-blue-500 uppercase tracking-tighter mb-1">Location Hotspot</p>
+                                                <h3 className="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2 mb-3">{loc.Intake_Found_Location}</h3>
+                                                <div className="flex justify-between items-center mb-4">
+                                                    <span className="text-xs font-medium text-slate-400 italic">Total Adoptions</span>
+                                                    <span className="font-black text-blue-600 text-xl tracking-tighter">{loc.count}</span>
+                                                </div>
+                                                {loc.top_breeds && loc.top_breeds.length > 0 && (
+                                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                                        <p className="text-[9px] font-black text-slate-400 uppercase mb-2">Dominant Breed</p>
+                                                        <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                                                            <div className="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                                                            {loc.top_breeds[0]}
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </Popup>
+                                    </CircleMarker>
+                                ))}
+                            </MapContainer>
+
+                            {/* FLOATING LEGEND */}
+                            <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl z-[1000] border border-slate-100 max-w-xs">
+                                <h4 className="text-xs font-black text-slate-800 uppercase mb-3 flex items-center gap-2">
+                                    <Info size={14} className="text-blue-500" />
+                                    Austin Insights
+                                </h4>
+                                <div className="space-y-2 text-[11px] text-slate-600 font-medium">
+                                    <p>• Bubbles scale by adoption density.</p>
+                                    <p>• <span className="text-blue-600 font-bold">Blue</span> represents Dogs/Other species.</p>
+                                    <p>• <span className="text-amber-600 font-bold">Orange</span> indicates Cat hotspots.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* ROW 1: Distribution Charts */}
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+                            <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
+                                <div className="flex items-center justify-between mb-8">
+                                    <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                                        <ShieldCheck size={18} className="text-blue-500" />
+                                        Outcome Distribution
+                                    </h3>
+                                </div>
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <PieChart>
+                                        <Pie data={stats.outcomes} cx="50%" cy="45%" innerRadius={70} outerRadius={95} paddingAngle={8} dataKey="count" nameKey="Target_Outcome">
+                                            {stats.outcomes.map((_, index) => <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />)}
+                                        </Pie>
+                                        <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                                        <Legend layout="vertical" verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: '20px' }} />
+                                    </PieChart>
+                                </ResponsiveContainer>
+                            </div>
+                            <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
+                                <div className="flex items-center justify-between mb-8">
+                                    <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                                        <Search size={18} className="text-emerald-500" />
+                                        Population Mix
+                                    </h3>
+                                </div>
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <BarChart data={stats.intakes}>
+                                        <XAxis dataKey="Intake_Animal_Type" axisLine={false} tickLine={false} fontSize={12} />
+                                        <YAxis axisLine={false} tickLine={false} fontSize={12} />
+                                        <Tooltip cursor={{ fill: '#f8fafc' }} contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                                        <Bar dataKey="count" fill="#3B82F6" radius={[10, 10, 0, 0]} barSize={40} />
+                                    </BarChart>
+                                </ResponsiveContainer>
+                            </div>
+                        </div>
+
+                        {/* ROW 2: Trends & Intake Source */}
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto mt-8">
+                            {/* Adoption Trends */}
+                            <div className="lg:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
+                                <div className="flex items-center justify-between mb-8">
+                                    <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                                        <TrendingUp size={18} className="text-amber-500" />
+                                        Adoption Trends (Monthly)
+                                    </h3>
+                                </div>
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <AreaChart data={stats.trends}>
+                                        <defs>
+                                            <linearGradient id="colorTrend" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.8} />
+                                                <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0} />
+                                            </linearGradient>
+                                        </defs>
+                                        <XAxis dataKey="month_year" axisLine={false} tickLine={false} fontSize={12} minTickGap={30} />
+                                        <YAxis axisLine={false} tickLine={false} fontSize={12} />
+                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                                        <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                                        <Area type="monotone" dataKey="count" stroke="#8B5CF6" fillOpacity={1} fill="url(#colorTrend)" strokeWidth={3} />
+                                    </AreaChart>
+                                </ResponsiveContainer>
+                            </div>
+
+                            {/* Intake Source */}
+                            <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
+                                <div className="flex items-center justify-between mb-8">
+                                    <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                                        <AlertCircle size={18} className="text-rose-500" />
+                                        Intake Sources
+                                    </h3>
+                                </div>
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <RadialBarChart innerRadius="10%" outerRadius="80%" barSize={10} data={stats.intake_types}>
+                                        <RadialBar
+                                            label={{ position: 'insideStart', fill: '#fff' }}
+                                            background
+                                            dataKey="count"
+                                            cornerRadius={10}
+                                        />
+                                        <Legend iconSize={10} layout="vertical" verticalAlign="middle" wrapperStyle={{ right: 0 }} />
+                                        <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                                    </RadialBarChart>
+                                </ResponsiveContainer>
+                            </div>
                         </div>
                     </div>
-                  ))}
-              </div>
-          </div>
-      )}
+                )}
 
-      {/* 3. MAIN CONTENT AREA */}
-      <div className="flex-1 overflow-auto p-8">
-        
-        {/* VIEW: MAP */}
-        {view === 'map' && stats && (
-            <div className="space-y-8 animate-in fade-in zoom-in-95 duration-500 pb-10">
-                <div className="h-[65vh] min-h-[500px] rounded-3xl overflow-hidden shadow-2xl shadow-blue-100/50 border-4 border-white relative z-0">
-                    <MapContainer center={cityCenters[city] || cityCenters["Austin"]} zoom={11} style={{ height: '100%', width: '100%' }} key={city}>
-                        <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" attribution='&copy; CARTO' />
-                        {stats.locations.filter(loc => loc.lat && loc.lng).map((loc, idx) => (
-                            <CircleMarker 
-                                key={idx} 
-                                center={[loc.lat!, loc.lng!]}
-                                pathOptions={{ 
-                                    color: filters.type === 'Cat' ? '#F59E0B' : '#2563EB', 
-                                    fillColor: filters.type === 'Cat' ? '#FBBF24' : '#3B82F6', 
-                                    fillOpacity: 0.6,
-                                    weight: 2
-                                }}
-                                radius={Math.max(6, Math.min(loc.count / 2.5, 30))}
-                            >
-                                <Popup className="custom-popup">
-                                    <div className="p-3 min-w-[220px]">
-                                        <p className="text-[10px] font-black text-blue-500 uppercase tracking-tighter mb-1">Location Hotspot</p>
-                                        <h3 className="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2 mb-3">{loc.Intake_Found_Location}</h3>
-                                        <div className="flex justify-between items-center mb-4">
-                                            <span className="text-xs font-medium text-slate-400 italic">Total Adoptions</span>
-                                            <span className="font-black text-blue-600 text-xl tracking-tighter">{loc.count}</span>
-                                        </div>
-                                        {loc.top_breeds && loc.top_breeds.length > 0 && (
-                                            <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                                                <p className="text-[9px] font-black text-slate-400 uppercase mb-2">Dominant Breed</p>
-                                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                                                    <div className="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
-                                                    {loc.top_breeds[0]}
-                                                </div>
+                {/* VIEW: GALLERY */}
+                {view === 'gallery' && (
+                    <div className="animate-in slide-in-from-bottom-4 duration-500">
+                        <div className="flex justify-between items-center mb-8">
+                            <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
+                                <Heart className="text-red-500 fill-red-500" size={24} />
+                                Available for Matching
+                            </h2>
+                            <span className="text-slate-400 text-sm font-medium italic">Showing {animals.length} candidates</span>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                            {animals.map((animal, i) => (
+                                <div key={i} className="group bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+                                    <div className="h-56 bg-slate-50 flex flex-col items-center justify-center relative overflow-hidden">
+                                        {animal.album_file ? (
+                                            <img src={animal.album_file} alt={animal.Intake_Name || 'Pet'} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 z-10" />
+                                        ) : (
+                                            <div className="text-7xl group-hover:scale-125 transition-transform duration-500 z-10">
+                                                {animal.Intake_Animal_Type === 'Dog' ? '🐶' : animal.Intake_Animal_Type === 'Cat' ? '🐱' : '🐾'}
                                             </div>
                                         )}
+                                        <div className="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
+                                        <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black text-blue-600 shadow-sm border border-slate-100 uppercase z-20">
+                                            {animal.Animal_ID}
+                                        </div>
                                     </div>
-                                </Popup>
-                            </CircleMarker>
-                        ))}
-                    </MapContainer>
+                                    <div className="p-6">
+                                        <h3 className="font-black text-xl text-slate-800 mb-1 group-hover:text-blue-600 transition-colors">{animal.Intake_Name || 'New Arrival'}</h3>
+                                        <p className="text-sm font-bold text-slate-400 mb-5 leading-tight">{animal.Intake_Breed}</p>
 
-                    {/* FLOATING LEGEND */}
-                    <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl z-[1000] border border-slate-100 max-w-xs">
-                        <h4 className="text-xs font-black text-slate-800 uppercase mb-3 flex items-center gap-2">
-                            <Info size={14} className="text-blue-500" />
-                            Austin Insights
-                        </h4>
-                        <div className="space-y-2 text-[11px] text-slate-600 font-medium">
-                            <p>• Bubbles scale by adoption density.</p>
-                            <p>• <span className="text-blue-600 font-bold">Blue</span> represents Dogs/Other species.</p>
-                            <p>• <span className="text-amber-600 font-bold">Orange</span> indicates Cat hotspots.</p>
-                        </div>
-                    </div>
-                </div>
+                                        <div className="flex flex-wrap gap-2 mb-6">
+                                            <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-[10px] font-bold">{animal.Intake_Sex_upon_Intake}</span>
+                                            <span className="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">{animal.Intake_Age_upon_Intake}</span>
+                                        </div>
 
-                {/* ROW 1: Distribution Charts */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
-                        <div className="flex items-center justify-between mb-8">
-                            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                                <ShieldCheck size={18} className="text-blue-500" />
-                                Outcome Distribution
-                            </h3>
-                        </div>
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie data={stats.outcomes} cx="50%" cy="45%" innerRadius={70} outerRadius={95} paddingAngle={8} dataKey="count" nameKey="Target_Outcome">
-                                    {stats.outcomes.map((_, index) => <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />)}
-                                </Pie>
-                                <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                                <Legend layout="vertical" verticalAlign="bottom" align="center" wrapperStyle={{ paddingTop: '20px' }}/>
-                            </PieChart>
-                        </ResponsiveContainer>
-                    </div>
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
-                        <div className="flex items-center justify-between mb-8">
-                            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                                <Search size={18} className="text-emerald-500" />
-                                Population Mix
-                            </h3>
-                        </div>
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={stats.intakes}>
-                                <XAxis dataKey="Intake_Animal_Type" axisLine={false} tickLine={false} fontSize={12} />
-                                <YAxis axisLine={false} tickLine={false} fontSize={12} />
-                                <Tooltip cursor={{fill: '#f8fafc'}} contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                                <Bar dataKey="count" fill="#3B82F6" radius={[10, 10, 0, 0]} barSize={40} />
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </div>
-                </div>
+                                        <button
+                                            onClick={() => handleGenerateAdvice(animal, i)}
+                                            disabled={loadingAdviceId === getAnimalKey(animal, i)}
+                                            className="w-full mb-4 bg-emerald-600 text-white py-2 rounded-xl text-xs font-black uppercase tracking-wide hover:bg-emerald-700 transition disabled:opacity-70"
+                                        >
+                                            {loadingAdviceId === getAnimalKey(animal, i) ? 'Preparing Guide...' : 'Get Adoption Tips'}
+                                        </button>
 
-                {/* ROW 2: Trends & Intake Source */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto mt-8">
-                    {/* Adoption Trends */}
-                    <div className="lg:col-span-2 bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
-                        <div className="flex items-center justify-between mb-8">
-                            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                                <TrendingUp size={18} className="text-amber-500" />
-                                Adoption Trends (Monthly)
-                            </h3>
-                        </div>
-                        <ResponsiveContainer width="100%" height="100%">
-                            <AreaChart data={stats.trends}>
-                                <defs>
-                                    <linearGradient id="colorTrend" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.8}/>
-                                        <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0}/>
-                                    </linearGradient>
-                                </defs>
-                                <XAxis dataKey="month_year" axisLine={false} tickLine={false} fontSize={12} minTickGap={30} />
-                                <YAxis axisLine={false} tickLine={false} fontSize={12} />
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                                <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                                <Area type="monotone" dataKey="count" stroke="#8B5CF6" fillOpacity={1} fill="url(#colorTrend)" strokeWidth={3} />
-                            </AreaChart>
-                        </ResponsiveContainer>
-                    </div>
-
-                    {/* Intake Source */}
-                    <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 h-[450px]">
-                        <div className="flex items-center justify-between mb-8">
-                            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                                <AlertCircle size={18} className="text-rose-500" />
-                                Intake Sources
-                            </h3>
-                        </div>
-                        <ResponsiveContainer width="100%" height="100%">
-                            <RadialBarChart innerRadius="10%" outerRadius="80%" barSize={10} data={stats.intake_types}>
-                                <RadialBar
-                                    label={{ position: 'insideStart', fill: '#fff' }}
-                                    background
-                                    dataKey="count"
-                                    cornerRadius={10}
-                                />
-                                <Legend iconSize={10} layout="vertical" verticalAlign="middle" wrapperStyle={{ right: 0 }} />
-                                <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                            </RadialBarChart>
-                        </ResponsiveContainer>
-                    </div>
-                </div>
-            </div>
-        )}
-
-        {/* VIEW: GALLERY */}
-        {view === 'gallery' && (
-            <div className="animate-in slide-in-from-bottom-4 duration-500">
-                <div className="flex justify-between items-center mb-8">
-                    <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
-                        <Heart className="text-red-500 fill-red-500" size={24} />
-                        Available for Matching
-                    </h2>
-                    <span className="text-slate-400 text-sm font-medium italic">Showing {animals.length} candidates</span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    {animals.map((animal, i) => (
-                        <div key={i} className="group bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-                            <div className="h-56 bg-slate-50 flex flex-col items-center justify-center relative overflow-hidden">
-                                <div className="text-7xl group-hover:scale-125 transition-transform duration-500 z-10">
-                                    {animal.Intake_Animal_Type === 'Dog' ? '🐶' : animal.Intake_Animal_Type === 'Cat' ? '🐱' : '🐾'}
-                                </div>
-                                <div className="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
-                                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black text-blue-600 shadow-sm border border-slate-100 uppercase z-20">
-                                    {animal.Animal_ID}
-                                </div>
-                            </div>
-                            <div className="p-6">
-                                <h3 className="font-black text-xl text-slate-800 mb-1 group-hover:text-blue-600 transition-colors">{animal.Intake_Name || 'New Arrival'}</h3>
-                                <p className="text-sm font-bold text-slate-400 mb-5 leading-tight">{animal.Intake_Breed}</p>
-                                
-                                <div className="flex flex-wrap gap-2 mb-6">
-                                    <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-lg text-[10px] font-bold">{animal.Intake_Sex_upon_Intake}</span>
-                                    <span className="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">{animal.Intake_Age_upon_Intake}</span>
-                                </div>
-
-                                <button
-                                    onClick={() => handleGenerateAdvice(animal, i)}
-                                    disabled={loadingAdviceId === getAnimalKey(animal, i)}
-                                    className="w-full mb-4 bg-emerald-600 text-white py-2 rounded-xl text-xs font-black uppercase tracking-wide hover:bg-emerald-700 transition disabled:opacity-70"
-                                >
-                                    {loadingAdviceId === getAnimalKey(animal, i) ? 'Preparing Guide...' : 'Get Adoption Tips'}
-                                </button>
-
-                                <div className="flex items-center justify-between pt-4 border-t border-slate-50">
-                                    <div className="flex items-center gap-2">
-                                        <div className={`w-2 h-2 rounded-full ${animal.Intake_Intake_Condition === 'Normal' ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'}`}></div>
-                                        <span className="text-[10px] font-bold text-slate-400 uppercase">{animal.Intake_Intake_Condition}</span>
-                                    </div>
-                                    <button className="text-blue-600 text-[10px] font-black uppercase hover:underline">View Profile</button>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        )}
-
-        {/* VIEW: STREAM */}
-        {view === 'stream' && (
-            <div className="animate-in fade-in duration-500 bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
-                <div className="p-8 border-b border-slate-100 flex items-center justify-between">
-                    <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
-                        <Clock className="text-slate-400" size={24} />
-                        Live Intake Stream
-                    </h2>
-                    <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></div>
-                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Real-time Data Fetching</span>
-                    </div>
-                </div>
-                <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-slate-100">
-                        <thead className="bg-slate-50/50">
-                            <tr>
-                                <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Tracking ID</th>
-                                <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Animal</th>
-                                <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Status</th>
-                                <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Health</th>
-                                <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Location</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-50">
-                            {animals.map((animal, i) => (
-                                <tr key={i} className="hover:bg-slate-50/50 transition-colors group">
-                                    <td className="px-8 py-6 whitespace-nowrap text-sm font-black text-blue-600 tabular-nums">{animal.Animal_ID}</td>
-                                    <td className="px-8 py-6 whitespace-nowrap">
-                                        <div className="flex items-center gap-3">
-                                            <span className="text-2xl">{animal.Intake_Animal_Type === 'Dog' ? '🐶' : '🐱'}</span>
-                                            <div>
-                                                <div className="text-sm font-bold text-slate-800">{animal.Intake_Name || 'New Entry'}</div>
-                                                <div className="text-[10px] font-medium text-slate-400">{animal.Intake_Breed}</div>
+                                        <div className="flex items-center justify-between pt-4 border-t border-slate-50">
+                                            <div className="flex items-center gap-2">
+                                                <div className={`w-2 h-2 rounded-full ${animal.Intake_Intake_Condition === 'Normal' ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'}`}></div>
+                                                <span className="text-[10px] font-bold text-slate-400 uppercase">{animal.Intake_Intake_Condition}</span>
                                             </div>
+                                            <button className="text-blue-600 text-[10px] font-black uppercase hover:underline">View Profile</button>
                                         </div>
-                                    </td>
-                                    <td className="px-8 py-6 whitespace-nowrap">
-                                        <span className="bg-blue-50 text-blue-600 text-[10px] font-bold px-3 py-1 rounded-full">{animal.Target_Outcome}</span>
-                                    </td>
-                                    <td className="px-8 py-6 whitespace-nowrap">
-                                        <div className="flex flex-col">
-                                            <span className={`text-[11px] font-bold ${animal.Intake_Intake_Condition === 'Normal' ? 'text-emerald-600' : 'text-amber-600'}`}>
-                                                {animal.Intake_Intake_Condition}
-                                            </span>
-                                            <span className="text-[9px] text-slate-400 uppercase">{animal.Intake_Age_upon_Intake}</span>
-                                        </div>
-                                    </td>
-                                    <td className="px-8 py-6 whitespace-nowrap text-[11px] font-medium text-slate-500 italic max-w-xs truncate">
-                                        {animal.Intake_Found_Location}
-                                    </td>
-                                </tr>
+                                    </div>
+                                </div>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* VIEW: STREAM */}
+                {view === 'stream' && (
+                    <div className="animate-in fade-in duration-500 bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                        <div className="p-8 border-b border-slate-100 flex items-center justify-between">
+                            <h2 className="text-xl font-bold text-slate-800 flex items-center gap-3">
+                                <Clock className="text-slate-400" size={24} />
+                                Live Intake Stream
+                            </h2>
+                            <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></div>
+                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Real-time Data Fetching</span>
+                            </div>
+                        </div>
+                        <div className="overflow-x-auto">
+                            <table className="min-w-full divide-y divide-slate-100">
+                                <thead className="bg-slate-50/50">
+                                    <tr>
+                                        <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Tracking ID</th>
+                                        <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Animal</th>
+                                        <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Status</th>
+                                        <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Health</th>
+                                        <th className="px-8 py-5 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Location</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-50">
+                                    {animals.map((animal, i) => (
+                                        <tr key={i} className="hover:bg-slate-50/50 transition-colors group">
+                                            <td className="px-8 py-6 whitespace-nowrap text-sm font-black text-blue-600 tabular-nums">{animal.Animal_ID}</td>
+                                            <td className="px-8 py-6 whitespace-nowrap">
+                                                <div className="flex items-center gap-3">
+                                                    {animal.album_file ? (
+                                                        <img src={animal.album_file} alt={animal.Intake_Name || 'Pet'} className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />
+                                                    ) : (
+                                                        <span className="text-2xl">{animal.Intake_Animal_Type === 'Dog' ? '🐶' : '🐱'}</span>
+                                                    )}
+                                                    <div>
+                                                        <div className="text-sm font-bold text-slate-800">{animal.Intake_Name || 'New Entry'}</div>
+                                                        <div className="text-[10px] font-medium text-slate-400">{animal.Intake_Breed}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td className="px-8 py-6 whitespace-nowrap">
+                                                <span className="bg-blue-50 text-blue-600 text-[10px] font-bold px-3 py-1 rounded-full">{animal.Target_Outcome}</span>
+                                            </td>
+                                            <td className="px-8 py-6 whitespace-nowrap">
+                                                <div className="flex flex-col">
+                                                    <span className={`text-[11px] font-bold ${animal.Intake_Intake_Condition === 'Normal' ? 'text-emerald-600' : 'text-amber-600'}`}>
+                                                        {animal.Intake_Intake_Condition}
+                                                    </span>
+                                                    <span className="text-[9px] text-slate-400 uppercase">{animal.Intake_Age_upon_Intake}</span>
+                                                </div>
+                                            </td>
+                                            <td className="px-8 py-6 whitespace-nowrap text-[11px] font-medium text-slate-500 italic max-w-xs truncate">
+                                                {animal.Intake_Found_Location}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                )}
             </div>
-        )}
-      </div>
-    </div>
-  );
+        </div>
+    );
 }

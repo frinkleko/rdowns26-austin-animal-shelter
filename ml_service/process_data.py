@@ -46,6 +46,7 @@ CANONICAL_COLUMNS = [
     "Raw_Intake_Type",
     "Raw_Intake_Condition",
     "Raw_Outcome_Type",
+    "album_file",
 ]
 
 ML_COLUMNS = [
