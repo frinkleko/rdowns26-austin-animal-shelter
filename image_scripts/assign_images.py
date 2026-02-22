@@ -3,7 +3,7 @@ import math
 import os
 from collections import defaultdict
 
-MERGED_CSV = os.path.join("data", "all_records_merged.csv")
+MERGED_CSV = os.path.join("../data", "all_records_merged.csv")
 TAIWAN_CSV = "taiwan_data.csv"
 COLOR_MAP = {
     "black": "黑色",
@@ -309,17 +309,19 @@ def main():
             avg_so_far = total_score / (i + 1)
             print(f"  {i + 1}/{len(rows)}  (avg score so far: {avg_so_far:.4f})")
 
-    if "album_file" not in fieldnames:
-        fieldnames.append("album_file")
-
-    with open(MERGED_CSV, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+    IMAGES_CSV = os.path.join("../data", "images.csv")
+    with open(IMAGES_CSV, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["animal_id", "album_file"])
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            writer.writerow({
+                "animal_id": row.get("Animal_ID", ""),
+                "album_file": row.get("album_file", ""),
+            })
 
     avg_score = total_score / len(rows)
     matched = sum(1 for r in rows if r.get("album_file", "").strip())
-    print(f"\nDone! Wrote {len(rows)} rows -> {MERGED_CSV}")
+    print(f"\nDone! Wrote {len(rows)} rows -> {IMAGES_CSV}")
     print(f"  Records with photos: {matched}/{len(rows)}")
     print(f"  Average similarity:  {avg_score:.4f}  (range 0.0 - 1.0)")
 
