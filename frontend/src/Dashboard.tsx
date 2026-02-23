@@ -548,7 +548,22 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                                 <div key={i} className="group bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                                     <div className="h-56 bg-slate-50 flex flex-col items-center justify-center relative overflow-hidden">
                                         {animal.album_file ? (
-                                            <img src={animal.album_file} alt={animal.Intake_Name || 'Pet'} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 z-10" />
+                                            <img
+                                                src={animal.album_file}
+                                                alt={animal.Intake_Name || 'Pet'}
+                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 z-10"
+                                                data-animal-type={animal.Intake_Animal_Type}
+                                                onError={(e) => {
+                                                    const type = e.currentTarget.getAttribute('data-animal-type');
+                                                    let emoji = '🐾';
+                                                    if (type === 'Dog') emoji = '🐶';
+                                                    else if (type === 'Cat') emoji = '🐱';
+                                                    const fallback = document.createElement('div');
+                                                    fallback.className = 'text-7xl group-hover:scale-125 transition-transform duration-500 z-10';
+                                                    fallback.textContent = emoji;
+                                                    e.currentTarget.replaceWith(fallback);
+                                                }}
+                                            />
                                         ) : (
                                             <div className="text-7xl group-hover:scale-125 transition-transform duration-500 z-10">
                                                 {animal.Intake_Animal_Type === 'Dog' ? '🐶' : animal.Intake_Animal_Type === 'Cat' ? '🐱' : '🐾'}
