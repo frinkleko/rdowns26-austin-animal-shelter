@@ -621,7 +621,19 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                                             <td className="px-8 py-6 whitespace-nowrap">
                                                 <div className="flex items-center gap-3">
                                                     {animal.album_file ? (
-                                                        <img src={animal.album_file} alt={animal.Intake_Name || 'Pet'} className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />
+                                                        <img
+                                                            src={animal.album_file}
+                                                            alt={animal.Intake_Name || 'Pet'}
+                                                            className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
+                                                            onError={(e) => {
+                                                                // Prevent infinite loop if the fallback also fails
+                                                                e.currentTarget.onerror = null;
+                                                                e.currentTarget.src =
+                                                                    animal.Intake_Animal_Type === 'Dog'
+                                                                        ? 'https://twemoji.maxcdn.com/v/latest/72x72/1f436.png'
+                                                                        : 'https://twemoji.maxcdn.com/v/latest/72x72/1f431.png';
+                                                            }}
+                                                        />
                                                     ) : (
                                                         <span className="text-2xl">{animal.Intake_Animal_Type === 'Dog' ? '🐶' : '🐱'}</span>
                                                     )}
