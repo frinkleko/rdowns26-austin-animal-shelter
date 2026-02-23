@@ -1,3 +1,4 @@
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const express = require('express');
 const sqlite3 = require('sqlite3').verbose();
 const cors = require('cors');
@@ -7,6 +8,9 @@ const axios = require('axios');
 const app = express();
 const PORT = 3000;
 const ML_SERVICE_URL = 'http://127.0.0.1:8000';
+
+// Google Maps API Key - set via environment variable or replace with your key
+const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY || '';
 const LLM_API_BASE_URL = process.env.LLM_API_BASE_URL || 'https://api.openai.com/v1';
 const LLM_MODEL = process.env.LLM_MODEL || 'gpt-5.1';
 const LLM_API_KEY = process.env.LLM_API_KEY || '';
@@ -287,7 +291,75 @@ app.get('/api/stats/global', async (req, res) => {
     }
 });
 
-// 3. Proxy to ML Service
+// 3. Google Maps API Key endpoint
+app.get('/api/config/maps', (req, res) => {
+    res.json({ apiKey: GOOGLE_MAPS_API_KEY });
+});
+
+// 4. Geocode locations using Google Maps Geocoding API (batch with caching)
+app.post('/api/geocode', async (req, res) => {
+    try {
+        const { addresses, city } = req.body; // Array of address strings + optional city
+        if (!addresses || !Array.isArray(addresses)) {
+            return res.status(400).json({ error: 'addresses array required' });
+        }
+
+        const results = {};
+        const toGeocode = [];
+
+        // Check cache first
+        for (const addr of addresses) {
+            const cached = await queryDB(
+                'SELECT lat, lng FROM geo_cache WHERE address = ? AND lat != 0 AND lng != 0',
+                [addr]
+            );
+            if (cached.length > 0) {
+                results[addr] = { lat: cached[0].lat, lng: cached[0].lng };
+            } else {
+                toGeocode.push(addr);
+            }
+        }
+
+        // Geocode uncached addresses using Google Maps API
+        if (GOOGLE_MAPS_API_KEY && toGeocode.length > 0) {
+            const citySuffix = city || 'Austin, TX';
+            for (const addr of toGeocode.slice(0, 50)) { // Limit to 50 per request
+                try {
+                    const cleanAddr = addr.replace(/ in .+\(TX\)$/, '') + ', ' + citySuffix;
+                    const response = await axios.get(
+                        'https://maps.googleapis.com/maps/api/geocode/json',
+                        {
+                            params: {
+                                address: cleanAddr,
+                                key: GOOGLE_MAPS_API_KEY
+                            },
+                            timeout: 5000
+                        }
+                    );
+                    
+                    if (response.data.status === 'OK' && response.data.results.length > 0) {
+                        const loc = response.data.results[0].geometry.location;
+                        results[addr] = { lat: loc.lat, lng: loc.lng };
+                        
+                        // Cache the result
+                        db.run(
+                            'INSERT OR REPLACE INTO geo_cache (address, lat, lng, score) VALUES (?, ?, ?, ?)',
+                            [addr, loc.lat, loc.lng, 100]
+                        );
+                    }
+                } catch (e) {
+                    console.error(`Geocode error for ${addr}: ${e.message}`);
+                }
+            }
+        }
+
+        res.json(results);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// 5. Proxy to ML Service
 app.post('/api/predict', async (req, res) => {
     try {
         const response = await axios.post(`${ML_SERVICE_URL}/predict`, req.body);
