@@ -53,7 +53,6 @@ def geocode_address(address, city):
             return 'CA'
         return ''
 
-    # 过滤无效描述
     if not address or 'BORN IN SHELTER' in address.upper() or 'UNKNOWN' in address.upper():
         return None, None, 0
 

@@ -12,6 +12,7 @@ SANJOSE_PATH = os.path.join(DATA_DIR, "animalshelterdata_fy2526_sanjoze.csv")
 DB_PATH = "../backend/shelter.db"
 PROCESSED_DATA_PATH = "processed_data.csv"
 MERGED_DATA_PATH = os.path.join(DATA_DIR, "all_records_merged.csv")
+IMAGES_CSV_PATH = os.path.join(DATA_DIR, "images.csv")
 
 CANONICAL_COLUMNS = [
     "Animal_ID",
@@ -46,6 +47,7 @@ CANONICAL_COLUMNS = [
     "Raw_Intake_Type",
     "Raw_Intake_Condition",
     "Raw_Outcome_Type",
+    "album_file",
 ]
 
 ML_COLUMNS = [
@@ -459,7 +461,44 @@ def load_and_clean_data():
     for source, count in source_counts.items():
         print(f"  - {source}: {count}")
 
+    # Deduplicate by Animal_ID, keeping the most recent record
+    print(f"Total rows before Animal_ID dedup: {len(merged_rows)}")
+    best_by_id = {}
+    for row in merged_rows:
+        aid = row.get("Animal_ID", "")
+        if not aid:
+            continue
+        existing = best_by_id.get(aid)
+        if existing is None:
+            best_by_id[aid] = row
+        else:
+            # Keep the row with the most recent outcome, then intake
+            min_dt = datetime.min
+            new_outcome = parse_dt(row.get("Outcome_DateTime", "")) or min_dt
+            old_outcome = parse_dt(existing.get("Outcome_DateTime", "")) or min_dt
+            new_intake = parse_dt(row.get("Intake_DateTime", "")) or min_dt
+            old_intake = parse_dt(existing.get("Intake_DateTime", "")) or min_dt
+            if (new_outcome, new_intake) > (old_outcome, old_intake):
+                best_by_id[aid] = row
+    merged_rows = list(best_by_id.values())
+    print(f"Total rows after Animal_ID dedup: {len(merged_rows)}")
+
     return merged_rows
+
+
+def load_image_map():
+    if not os.path.exists(IMAGES_CSV_PATH):
+        print(f"Warning: {IMAGES_CSV_PATH} not found, album_file will be empty.")
+        return {}
+    rows = read_csv_rows(IMAGES_CSV_PATH)
+    mapping = {}
+    for row in rows:
+        aid = clean(row.get("animal_id", ""))
+        url = clean(row.get("album_file", ""))
+        if aid:
+            mapping[aid] = url
+    print(f"Loaded {len(mapping)} image mappings from {IMAGES_CSV_PATH}")
+    return mapping
 
 
 def save_merged_csv(rows):
@@ -520,6 +559,10 @@ def print_summary(rows):
 
 if __name__ == "__main__":
     merged_rows = load_and_clean_data()
+    image_map = load_image_map()
+    for row in merged_rows:
+        row["album_file"] = image_map.get(row.get("Animal_ID", ""), "")
+
     save_merged_csv(merged_rows)
     save_to_sqlite(merged_rows)
     save_for_ml(merged_rows)
