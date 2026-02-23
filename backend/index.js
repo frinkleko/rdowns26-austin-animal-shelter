@@ -249,38 +249,50 @@ app.get('/api/stats/global', async (req, res) => {
             `, params)
         ]);
 
-        // Fast Coordinate Generation (No DB calls inside loop)
-        const hasValidPoint = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) > 0.000001 && Math.abs(lng) > 0.000001;
+        const hasValidPoint = (lat, lng) => Number.isFinite(lat) && Math.abs(lat) > 0.000001 && Math.abs(lng) > 0.000001;
+
+        const cityCenters = {
+            'Austin': { lat: 30.2672, lng: -97.7431, radius: 0.09 }, // ~10km
+            'Long Beach': { lat: 33.7701, lng: -118.1937, radius: 0.07 }, // ~8km
+            'San Jose': { lat: 37.3382, lng: -121.8863, radius: 0.09 }, // ~10km
+        };
+
+        function randomPointInCity(city) {
+            const center = cityCenters[city] || cityCenters['Austin'];
+            const r = center.radius * Math.sqrt(Math.random()); 
+            const theta = Math.random() * 2 * Math.PI;
+
+            const dLat = r * Math.cos(theta);
+            const dLng = r * Math.sin(theta) / Math.cos(center.lat * Math.PI / 180);
+            return {
+                lat: center.lat + dLat,
+                lng: center.lng + dLng
+            };
+        }
 
         const locations = locationsRaw.map(loc => {
-            const locationText = loc.Intake_Found_Location || '';
-            const hash = locationText.split("").reduce((a, b) => { a = ((a << 5) - a) + b.charCodeAt(0); return a & a }, 0);
-            const cityCenter = {
-                'Austin': { lat: 30.2672, lng: -97.7431 },
-                'Long Beach': { lat: 33.7701, lng: -118.1937 },
-                'San Jose': { lat: 37.3382, lng: -121.8863 },
-            }[loc.City] || { lat: 30.2672, lng: -97.7431 };
-
-            // Radial Distribution
-            const seed = (Math.abs(hash) % 10000) / 10000;
-            const angle = seed * Math.PI * 2;
-            const u = (Math.abs(hash * 13) % 10000) / 10000;
-            const dist = Math.sqrt(u) * 0.15;
-
             const directLat = Number(loc.direct_lat);
             const directLng = Number(loc.direct_lng);
             const geoLat = Number(loc.geo_lat);
             const geoLng = Number(loc.geo_lng);
-
-            // Priority: direct source coordinates > geocoded cache > pseudo city-offset fallback.
-            const chosenLat = hasValidPoint(directLat, directLng) ? directLat : (hasValidPoint(geoLat, geoLng) ? geoLat : (cityCenter.lat + dist * Math.cos(angle)));
-            const chosenLng = hasValidPoint(directLat, directLng) ? directLng : (hasValidPoint(geoLat, geoLng) ? geoLng : (cityCenter.lng + dist * Math.sin(angle)));
-
+            let chosenLat, chosenLng;
+            if (hasValidPoint(directLat, directLng)) {
+                chosenLat = directLat;
+                chosenLng = directLng;
+            } else if (hasValidPoint(geoLat, geoLng)) {
+                chosenLat = geoLat;
+                chosenLng = geoLng;
+            } else {
+                const city = loc.City || 'Austin';
+                const pt = randomPointInCity(city);
+                chosenLat = pt.lat;
+                chosenLng = pt.lng;
+            }
             return {
                 ...loc,
                 lat: chosenLat,
                 lng: chosenLng,
-                top_breeds: [] // Disabled for performance
+                top_breeds: [] 
             };
         });
 

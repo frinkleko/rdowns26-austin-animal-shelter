@@ -67,21 +67,21 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
         condition: 'All'
     });
     const [showFilters, setShowFilters] = useState(false);
-        const [city, setCity] = useState("Austin");
-        const cityCenters: Record<string, [number, number]> = {
-            "Austin": [30.2672, -97.7431],
-            "Long Beach": [33.7701, -118.1937],
-            "San Jose": [37.3382, -121.8863],
-        };
-        const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string>('');
+    const [city, setCity] = useState("Austin");
+    const cityCenters: Record<string, [number, number]> = {
+        "Austin": [30.2672, -97.7431],
+        "Long Beach": [33.7701, -118.1937],
+        "San Jose": [37.3382, -121.8863],
+    };
+    const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string>('');
 
-        // Fetch Google Maps API key from backend
-        useEffect(() => {
-                fetch('http://localhost:3000/api/config/maps')
-                        .then(res => res.json())
-                        .then(data => setGoogleMapsApiKey(data.apiKey || ''))
-                        .catch(() => {});
-        }, []);
+    // Fetch Google Maps API key from backend
+    useEffect(() => {
+        fetch('http://localhost:3000/api/config/maps')
+            .then(res => res.json())
+            .then(data => setGoogleMapsApiKey(data.apiKey || ''))
+            .catch(() => {});
+    }, []);
 
     // React to external filter requests (e.g. from AI Tools)
     useEffect(() => {
