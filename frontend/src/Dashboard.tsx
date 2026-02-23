@@ -197,7 +197,22 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                             </div>
                             <div className="w-28 h-28 md:w-36 md:h-36 rounded-3xl bg-white/70 border border-white/80 grid place-items-center text-6xl shadow-inner overflow-hidden">
                                 {animal.album_file ? (
-                                    <img src={animal.album_file} alt={animal.Intake_Name || 'Pet'} className="w-full h-full object-cover" />
+                                    <img
+                                        src={animal.album_file}
+                                        alt={animal.Intake_Name || 'Pet'}
+                                        className="w-full h-full object-cover"
+                                        onError={(e) => {
+                                            e.currentTarget.onerror = null;
+                                            const emoji =
+                                                animal.Intake_Animal_Type === 'Dog'
+                                                    ? '🐶'
+                                                    : animal.Intake_Animal_Type === 'Cat'
+                                                    ? '🐱'
+                                                    : '🐾';
+                                            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="white"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="120">${emoji}</text></svg>`;
+                                            e.currentTarget.src = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+                                        }}
+                                    />
                                 ) : (
                                     animal.Intake_Animal_Type === 'Dog' ? '🐶' : animal.Intake_Animal_Type === 'Cat' ? '🐱' : '🐾'
                                 )}
