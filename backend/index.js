@@ -20,6 +20,14 @@ const db = new sqlite3.Database(DB_PATH, (err) => {
         console.error('Error opening database', err.message);
     } else {
         console.log('Connected to the SQLite database.');
+        // Migration: add album_file column if it doesn't exist
+        db.run('ALTER TABLE animals ADD COLUMN album_file TEXT', (alterErr) => {
+            if (alterErr && !alterErr.message.includes('duplicate column')) {
+                console.error('Migration error:', alterErr.message);
+            } else {
+                console.log('album_file column ready.');
+            }
+        });
     }
 });
 
@@ -127,7 +135,7 @@ const buildFilters = (query) => {
         sql += ' AND Intake_Animal_Type = ?';
         params.push(query.type);
     }
-    
+
     if (query.sex && query.sex !== 'All') {
         sql += ' AND Intake_Sex_upon_Intake LIKE ?';
         params.push(`%${query.sex}%`); // Matches "Intact Male", "Neutered Male" etc.
@@ -143,7 +151,7 @@ const buildFilters = (query) => {
         if (query.age === 'Baby') {
             sql += ' AND (Intake_Age_upon_Intake LIKE "%month%" OR Intake_Age_upon_Intake LIKE "%week%" OR Intake_Age_upon_Intake LIKE "%day%")';
         } else if (query.age === 'Adult') {
-            sql += ' AND (Intake_Age_upon_Intake LIKE "%year%" AND Intake_Age_upon_Intake NOT LIKE "10 year%" AND Intake_Age_upon_Intake NOT LIKE "11 year%" AND Intake_Age_upon_Intake NOT LIKE "12 year%" AND Intake_Age_upon_Intake NOT LIKE "13 year%" AND Intake_Age_upon_Intake NOT LIKE "14 year%" AND Intake_Age_upon_Intake NOT LIKE "15 year%")'; 
+            sql += ' AND (Intake_Age_upon_Intake LIKE "%year%" AND Intake_Age_upon_Intake NOT LIKE "10 year%" AND Intake_Age_upon_Intake NOT LIKE "11 year%" AND Intake_Age_upon_Intake NOT LIKE "12 year%" AND Intake_Age_upon_Intake NOT LIKE "13 year%" AND Intake_Age_upon_Intake NOT LIKE "14 year%" AND Intake_Age_upon_Intake NOT LIKE "15 year%")';
         } else if (query.age === 'Senior') {
             sql += ' AND (Intake_Age_upon_Intake LIKE "1_ year%" OR Intake_Age_upon_Intake LIKE "2_ year%")'; // 10+ years
         }
@@ -157,12 +165,12 @@ app.get('/api/animals', async (req, res) => {
     try {
         const { page = 1, limit = 50 } = req.query;
         const offset = (page - 1) * limit;
-        
+
         const { sql: whereClause, params: whereParams } = buildFilters(req.query);
-        
+
         const sql = `SELECT * FROM animals ${whereClause} LIMIT ? OFFSET ?`;
         const params = [...whereParams, limit, offset];
-        
+
         const rows = await queryDB(sql, params);
         res.json(rows);
     } catch (err) {
@@ -248,12 +256,12 @@ app.get('/api/stats/global', async (req, res) => {
                 'Long Beach': { lat: 33.7701, lng: -118.1937 },
                 'San Jose': { lat: 37.3382, lng: -121.8863 },
             }[loc.City] || { lat: 30.2672, lng: -97.7431 };
-            
+
             // Radial Distribution
             const seed = (Math.abs(hash) % 10000) / 10000;
             const angle = seed * Math.PI * 2;
             const u = (Math.abs(hash * 13) % 10000) / 10000;
-            const dist = Math.sqrt(u) * 0.15; 
+            const dist = Math.sqrt(u) * 0.15;
 
             const directLat = Number(loc.direct_lat);
             const directLng = Number(loc.direct_lng);
