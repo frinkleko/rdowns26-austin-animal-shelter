@@ -73,6 +73,15 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
         "Long Beach": [33.7701, -118.1937],
         "San Jose": [37.3382, -121.8863],
     };
+    const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string>('');
+
+    // Fetch Google Maps API key from backend
+    useEffect(() => {
+        fetch('http://localhost:3000/api/config/maps')
+            .then(res => res.json())
+            .then(data => setGoogleMapsApiKey(data.apiKey || ''))
+            .catch(() => {});
+    }, []);
 
     // React to external filter requests (e.g. from AI Tools)
     useEffect(() => {
@@ -394,14 +403,22 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                     <div className="space-y-8 animate-in fade-in zoom-in-95 duration-500 pb-10">
                         <div className="h-[65vh] min-h-[500px] rounded-3xl overflow-hidden shadow-2xl shadow-blue-100/50 border-4 border-white relative z-0">
                             <MapContainer center={cityCenters[city] || cityCenters["Austin"]} zoom={11} style={{ height: '100%', width: '100%' }} key={city}>
-                                <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" attribution='&copy; CARTO' />
+                                {googleMapsApiKey ? (
+                                    <TileLayer
+                                        url={`https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&key=${googleMapsApiKey}`}
+                                        attribution='&copy; Google Maps'
+                                        maxZoom={20}
+                                    />
+                                ) : (
+                                    <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" attribution='&copy; CARTO' />
+                                )}
                                 {stats.locations.filter(loc => loc.lat && loc.lng).map((loc, idx) => (
-                                    <CircleMarker
-                                        key={idx}
+                                    <CircleMarker 
+                                        key={idx} 
                                         center={[loc.lat!, loc.lng!]}
-                                        pathOptions={{
-                                            color: filters.type === 'Cat' ? '#F59E0B' : '#2563EB',
-                                            fillColor: filters.type === 'Cat' ? '#FBBF24' : '#3B82F6',
+                                        pathOptions={{ 
+                                            color: filters.type === 'Cat' ? '#F59E0B' : '#2563EB', 
+                                            fillColor: filters.type === 'Cat' ? '#FBBF24' : '#3B82F6', 
                                             fillOpacity: 0.6,
                                             weight: 2
                                         }}
@@ -411,6 +428,17 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                                             <div className="p-3 min-w-[220px]">
                                                 <p className="text-[10px] font-black text-blue-500 uppercase tracking-tighter mb-1">Location Hotspot</p>
                                                 <h3 className="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2 mb-3">{loc.Intake_Found_Location}</h3>
+                                                {/* GPS Coordinates */}
+                                                <div className="bg-blue-50 p-2.5 rounded-lg border border-blue-100 mb-3">
+                                                    <p className="text-[9px] font-black text-blue-400 uppercase mb-1.5 flex items-center gap-1">
+                                                        <MapPin size={10} />
+                                                        GPS Coordinates
+                                                    </p>
+                                                    <div className="flex flex-col gap-1 text-xs font-mono">
+                                                        <span className="text-slate-600">Lat: <span className="font-bold text-slate-800">{loc.lat!.toFixed(4)}</span></span>
+                                                        <span className="text-slate-600">Lng: <span className="font-bold text-slate-800">{loc.lng!.toFixed(4)}</span></span>
+                                                    </div>
+                                                </div>
                                                 <div className="flex justify-between items-center mb-4">
                                                     <span className="text-xs font-medium text-slate-400 italic">Total Adoptions</span>
                                                     <span className="font-black text-blue-600 text-xl tracking-tighter">{loc.count}</span>

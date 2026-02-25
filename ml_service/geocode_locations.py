@@ -45,9 +45,32 @@ def get_top_locations(limit=500):
 
 def geocode_address(address, city):
     # Use a generic geocoder so all city datasets can be handled.
-    query = address
-    if city and city.lower() not in address.lower():
-        query = f"{address}, {city}, USA"
+    def get_state_for_city(city):
+        city = (city or '').strip().lower()
+        if city == 'austin':
+            return 'TX'
+        elif city in ('long beach', 'san jose'):
+            return 'CA'
+        return ''
+
+    if not address or 'BORN IN SHELTER' in address.upper() or 'UNKNOWN' in address.upper():
+        return None, None, 0
+
+    query = address.strip()
+    state = get_state_for_city(city)
+    if city:
+        if city.lower() not in query.lower():
+            if state:
+                query = f"{query}, {city}, {state}, USA"
+            else:
+                query = f"{query}, {city}, USA"
+        else:
+            if state:
+                query = f"{query}, {state}, USA"
+            else:
+                query = f"{query}, USA"
+    else:
+        query = f"{query}, USA"
 
     params = {
         'q': query,
@@ -70,7 +93,7 @@ def geocode_address(address, city):
             return lat, lng, score
         return None, None, 0
     except Exception as e:
-        print(f"Error geocoding {address}: {e}")
+        print(f"Error geocoding {query}: {e}")
         return None, None, 0
 
 def run(limit=500, sleep_seconds=1.0):
