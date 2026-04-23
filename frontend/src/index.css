@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+.marker-cluster {
+    background: transparent !important;
+}
+.marker-cluster div {
+    transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+}
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
+    background: transparent !important;
+}

@@ -1,11 +1,152 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, AreaChart, Area, CartesianGrid, RadialBarChart, RadialBar } from 'recharts';
-import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
-import { Filter, LayoutGrid, Map as MapIcon, List, Info, Search, ShieldCheck, Heart, Clock, ChevronDown, MapPin, TrendingUp, AlertCircle, ArrowLeft, Sparkles } from 'lucide-react';
+import { MapContainer, TileLayer, useMap } from 'react-leaflet';
+import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import 'leaflet.markercluster';
+import 'leaflet.markercluster/dist/MarkerCluster.css';
+import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+import { Filter, LayoutGrid, Map as MapIcon, List, Info, Search, ShieldCheck, Heart, Clock, ChevronDown, MapPin, TrendingUp, AlertCircle, ArrowLeft, Sparkles } from 'lucide-react';
 
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
+
+const SPECIES_COLORS: Record<string, { fill: string; border: string; label: string }> = {
+    Dog: { fill: '#3B82F6', border: '#2563EB', label: 'Dogs' },
+    Cat: { fill: '#FBBF24', border: '#F59E0B', label: 'Cats' },
+    Bird: { fill: '#34D399', border: '#10B981', label: 'Birds' },
+    Other: { fill: '#A78BFA', border: '#8B5CF6', label: 'Other' },
+};
+const DEFAULT_MAP_COLOR = { fill: '#3B82F6', border: '#2563EB' };
+
+interface LocationData {
+    Intake_Found_Location: string;
+    count: number;
+    lat?: number;
+    lng?: number;
+    top_breeds: string[];
+}
+
+interface MarkerGroup {
+    type: string;
+    locations: LocationData[];
+    fillColor: string;
+    borderColor: string;
+}
+
+function ClusteredMarkers({ groups }: { groups: MarkerGroup[] }) {
+    const map = useMap();
+
+    useEffect(() => {
+        const isSingleColor = groups.length <= 1;
+
+        const clusterGroup = (L as any).markerClusterGroup({
+            maxClusterRadius: 120,
+            spiderfyOnMaxZoom: true,
+            showCoverageOnHover: false,
+            zoomToBoundsOnClick: true,
+            animateAddingMarkers: true,
+            iconCreateFunction: (cluster: any) => {
+                const markers = cluster.getAllChildMarkers();
+                const childCount = markers.reduce(
+                    (sum: number, m: any) => sum + (m.options.locationCount || 1), 0
+                );
+
+                let cFill: string, cBorder: string;
+                if (isSingleColor) {
+                    cFill = groups[0]?.fillColor || DEFAULT_MAP_COLOR.fill;
+                    cBorder = groups[0]?.borderColor || DEFAULT_MAP_COLOR.border;
+                } else {
+                    const typeCounts: Record<string, number> = {};
+                    markers.forEach((m: any) => {
+                        const t = m.options.speciesType || 'all';
+                        typeCounts[t] = (typeCounts[t] || 0) + (m.options.locationCount || 1);
+                    });
+                    const dominant = Object.entries(typeCounts).sort((a, b) => b[1] - a[1])[0]?.[0];
+                    const dominantColor = SPECIES_COLORS[dominant] || DEFAULT_MAP_COLOR;
+                    cFill = dominantColor.fill;
+                    cBorder = dominantColor.border;
+                }
+
+                const size = Math.max(32, Math.min(Math.sqrt(childCount) * 6, 65));
+                return L.divIcon({
+                    html: `<div style="
+                        width:${size}px;height:${size}px;border-radius:50%;
+                        background:${cFill};opacity:0.65;
+                        border:2.5px solid ${cBorder};
+                        display:flex;align-items:center;justify-content:center;
+                        color:#fff;font-weight:800;font-size:${size > 50 ? 14 : 11}px;
+                        box-shadow:0 2px 8px rgba(0,0,0,0.15);
+                    ">${childCount}</div>`,
+                    className: '',
+                    iconSize: L.point(size, size),
+                    iconAnchor: L.point(size / 2, size / 2),
+                });
+            },
+        });
+
+        groups.forEach(({ type, locations, fillColor, borderColor }) => {
+            locations.filter(l => l.lat != null && l.lng != null).forEach(loc => {
+                const markerSize = 14;
+                const marker = L.marker([loc.lat!, loc.lng!], {
+                    icon: L.divIcon({
+                        html: `<div style="
+                            width:${markerSize}px;height:${markerSize}px;border-radius:50%;
+                            background:${fillColor};opacity:0.8;
+                            border:2px solid ${borderColor};
+                            box-shadow:0 1px 4px rgba(0,0,0,0.12);
+                        "></div>`,
+                        className: '',
+                        iconSize: L.point(markerSize, markerSize),
+                        iconAnchor: L.point(markerSize / 2, markerSize / 2),
+                    }),
+                    locationCount: loc.count,
+                    speciesType: type,
+                } as any);
+
+                const topBreed = loc.top_breeds?.[0];
+                const tagColor = SPECIES_COLORS[type] || DEFAULT_MAP_COLOR;
+                marker.bindPopup(`
+                    <div style="padding:12px;min-width:220px;font-family:system-ui,sans-serif">
+                        <p style="font-size:10px;font-weight:900;color:${tagColor.border};text-transform:uppercase;letter-spacing:-0.03em;margin:0 0 4px">
+                            ${type === 'all' ? 'Location Hotspot' : type + ' Hotspot'}
+                        </p>
+                        <h3 style="font-weight:700;color:#1e293b;font-size:14px;border-bottom:1px solid #f1f5f9;padding-bottom:8px;margin:0 0 12px">${loc.Intake_Found_Location}</h3>
+                        <div style="background:#eff6ff;padding:10px;border-radius:8px;border:1px solid #dbeafe;margin-bottom:12px">
+                            <p style="font-size:9px;font-weight:900;color:#60a5fa;text-transform:uppercase;margin:0 0 6px">GPS Coordinates</p>
+                            <div style="font-size:12px;font-family:monospace;color:#475569">
+                                Lat: <strong style="color:#1e293b">${loc.lat!.toFixed(4)}</strong><br/>
+                                Lng: <strong style="color:#1e293b">${loc.lng!.toFixed(4)}</strong>
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                            <span style="font-size:12px;color:#94a3b8;font-style:italic">Total Adoptions</span>
+                            <span style="font-weight:900;color:${tagColor.border};font-size:20px;letter-spacing:-0.05em">${loc.count}</span>
+                        </div>
+                        ${topBreed ? `
+                        <div style="background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #f1f5f9">
+                            <p style="font-size:9px;font-weight:900;color:#94a3b8;text-transform:uppercase;margin:0 0 8px">Dominant Breed</p>
+                            <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#334155">
+                                <div style="width:6px;height:6px;border-radius:50%;background:${tagColor.fill}"></div>
+                                ${topBreed}
+                            </div>
+                        </div>` : ''}
+                    </div>
+                `);
+
+                clusterGroup.addLayer(marker);
+            });
+        });
+
+        map.addLayer(clusterGroup);
+
+        return () => {
+            map.removeLayer(clusterGroup);
+        };
+    }, [map, groups]);
+
+    return null;
+}
 
 interface Stats {
     outcomes: { Target_Outcome: string; count: number }[];
@@ -56,12 +197,13 @@ interface AdviceResponse {
 export default function Dashboard({ externalFilters }: { externalFilters?: any }) {
     const [view, setView] = useState<'map' | 'gallery' | 'stream'>('map');
     const [stats, setStats] = useState<Stats | null>(null);
+    const [mapLocationsByType, setMapLocationsByType] = useState<Record<string, LocationData[]>>({});
     const [animals, setAnimals] = useState<Animal[]>([]);
     const [adviceByAnimal, setAdviceByAnimal] = useState<Record<string, AdviceResponse>>({});
     const [tipsPage, setTipsPage] = useState<{ animal: Animal; response: AdviceResponse } | null>(null);
     const [loadingAdviceId, setLoadingAdviceId] = useState<string | null>(null);
+    const [speciesFilter, setSpeciesFilter] = useState<string[]>([]);
     const [filters, setFilters] = useState({
-        type: 'All',
         age: 'All',
         sex: 'All',
         condition: 'All'
@@ -86,8 +228,12 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
     // React to external filter requests (e.g. from AI Tools)
     useEffect(() => {
         if (externalFilters) {
-            setFilters(prev => ({ ...prev, ...externalFilters }));
-            setView('gallery'); // Switch to gallery to show matches
+            const { type, ...rest } = externalFilters;
+            if (type && type !== 'All') {
+                setSpeciesFilter([type]);
+            }
+            setFilters(prev => ({ ...prev, ...rest }));
+            setView('gallery');
         }
     }, [externalFilters]);
 
@@ -96,23 +242,54 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
     };
 
     useEffect(() => {
-        const params = { ...filters, city };
-        if (params.type === 'All') delete (params as any).type;
-        if (params.age === 'All') delete (params as any).age;
-        if (params.sex === 'All') delete (params as any).sex;
-        if (params.condition === 'All') delete (params as any).condition;
-        if ((params as any).city === 'All') delete (params as any).city;
+        const baseParams: Record<string, string> = { city };
+        if (filters.age !== 'All') baseParams.age = filters.age;
+        if (filters.sex !== 'All') baseParams.sex = filters.sex;
+        if (filters.condition !== 'All') baseParams.condition = filters.condition;
+        if (city === 'All') delete baseParams.city;
 
         if (view === 'map') {
-            axios.get('http://localhost:3000/api/stats/global', { params })
-                .then(res => setStats(res.data))
-                .catch(console.error);
+            if (speciesFilter.length === 0) {
+                axios.get('http://localhost:3000/api/stats/global', { params: baseParams })
+                    .then(res => {
+                        setStats(res.data);
+                        setMapLocationsByType({ all: res.data.locations || [] });
+                    })
+                    .catch(console.error);
+            } else {
+                const calls = speciesFilter.map(type =>
+                    axios.get('http://localhost:3000/api/stats/global', { params: { ...baseParams, type } })
+                );
+                Promise.all([
+                    axios.get('http://localhost:3000/api/stats/global', { params: baseParams }),
+                    ...calls,
+                ]).then(([statsRes, ...typeResults]) => {
+                    setStats(statsRes.data);
+                    const locsByType: Record<string, LocationData[]> = {};
+                    speciesFilter.forEach((type, i) => {
+                        locsByType[type] = typeResults[i].data.locations || [];
+                    });
+                    setMapLocationsByType(locsByType);
+                }).catch(console.error);
+            }
         } else {
-            axios.get('http://localhost:3000/api/animals', { params: { ...params, limit: 60 } })
-                .then(res => setAnimals(res.data))
-                .catch(console.error);
+            if (speciesFilter.length === 0) {
+                axios.get('http://localhost:3000/api/animals', { params: { ...baseParams, limit: 60 } })
+                    .then(res => setAnimals(res.data))
+                    .catch(console.error);
+            } else if (speciesFilter.length === 1) {
+                axios.get('http://localhost:3000/api/animals', { params: { ...baseParams, type: speciesFilter[0], limit: 60 } })
+                    .then(res => setAnimals(res.data))
+                    .catch(console.error);
+            } else {
+                Promise.all(speciesFilter.map(type =>
+                    axios.get('http://localhost:3000/api/animals', { params: { ...baseParams, type, limit: 60 } })
+                )).then(results => {
+                    setAnimals(results.flatMap(r => r.data));
+                }).catch(console.error);
+            }
         }
-    }, [filters, view, city]);
+    }, [filters, speciesFilter, view, city]);
 
     const handleFilterChange = (key: string, value: string) => {
         setFilters(prev => ({ ...prev, [key]: value }));
@@ -353,7 +530,7 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                     <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
                         <p className="text-slate-600 text-[10px] font-black uppercase mb-1">Active Filters</p>
                         <p className="text-lg font-bold text-slate-900 truncate">
-                            {filters.type} • {filters.age}
+                            {speciesFilter.length === 0 ? 'All' : speciesFilter.join(', ')} • {filters.age}
                         </p>
                         <p className="text-slate-700/60 text-[10px]">Scope of Analysis</p>
                     </div>
@@ -364,8 +541,38 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
             {showFilters && (
                 <div className="bg-white border-b border-slate-200 p-6 animate-in slide-in-from-top duration-300 z-20">
                     <div className="max-w-7xl mx-auto space-y-6">
+                        {/* Species — multi-select */}
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                            <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest w-24 shrink-0">Species</label>
+                            <div className="flex flex-wrap gap-2">
+                                <button
+                                    onClick={() => setSpeciesFilter([])}
+                                    className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border ${speciesFilter.length === 0
+                                        ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-200'
+                                        : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-600'
+                                    }`}
+                                >All</button>
+                                {['Dog', 'Cat', 'Bird', 'Other'].map(species => {
+                                    const isActive = speciesFilter.includes(species);
+                                    const color = SPECIES_COLORS[species];
+                                    return (
+                                        <button
+                                            key={species}
+                                            onClick={() => setSpeciesFilter(prev =>
+                                                prev.includes(species) ? prev.filter(s => s !== species) : [...prev, species]
+                                            )}
+                                            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border ${isActive
+                                                ? 'text-white shadow-md'
+                                                : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-600'
+                                            }`}
+                                            style={isActive ? { background: color.border, borderColor: color.border } : {}}
+                                        >{species}</button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        {/* Other filters — single-select */}
                         {[
-                            { label: 'Species', key: 'type', options: ['All', 'Dog', 'Cat', 'Bird', 'Other'] },
                             { label: 'Age Group', key: 'age', options: ['All', 'Baby', 'Adult', 'Senior'] },
                             { label: 'Sex', key: 'sex', options: ['All', 'Male', 'Female'] },
                             { label: 'Condition', key: 'condition', options: ['All', 'Normal', 'Injured', 'Sick', 'Nursing', 'Aged'] }
@@ -412,62 +619,30 @@ export default function Dashboard({ externalFilters }: { externalFilters?: any }
                                 ) : (
                                     <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" attribution='&copy; CARTO' />
                                 )}
-                                {stats.locations.filter(loc => loc.lat && loc.lng).map((loc, idx) => (
-                                    <CircleMarker 
-                                        key={idx} 
-                                        center={[loc.lat!, loc.lng!]}
-                                        pathOptions={{ 
-                                            color: filters.type === 'Cat' ? '#F59E0B' : '#2563EB', 
-                                            fillColor: filters.type === 'Cat' ? '#FBBF24' : '#3B82F6', 
-                                            fillOpacity: 0.6,
-                                            weight: 2
-                                        }}
-                                        radius={Math.max(6, Math.min(loc.count / 2.5, 30))}
-                                    >
-                                        <Popup className="custom-popup">
-                                            <div className="p-3 min-w-[220px]">
-                                                <p className="text-[10px] font-black text-blue-500 uppercase tracking-tighter mb-1">Location Hotspot</p>
-                                                <h3 className="font-bold text-slate-800 text-sm border-b border-slate-100 pb-2 mb-3">{loc.Intake_Found_Location}</h3>
-                                                {/* GPS Coordinates */}
-                                                <div className="bg-blue-50 p-2.5 rounded-lg border border-blue-100 mb-3">
-                                                    <p className="text-[9px] font-black text-blue-400 uppercase mb-1.5 flex items-center gap-1">
-                                                        <MapPin size={10} />
-                                                        GPS Coordinates
-                                                    </p>
-                                                    <div className="flex flex-col gap-1 text-xs font-mono">
-                                                        <span className="text-slate-600">Lat: <span className="font-bold text-slate-800">{loc.lat!.toFixed(4)}</span></span>
-                                                        <span className="text-slate-600">Lng: <span className="font-bold text-slate-800">{loc.lng!.toFixed(4)}</span></span>
-                                                    </div>
-                                                </div>
-                                                <div className="flex justify-between items-center mb-4">
-                                                    <span className="text-xs font-medium text-slate-400 italic">Total Adoptions</span>
-                                                    <span className="font-black text-blue-600 text-xl tracking-tighter">{loc.count}</span>
-                                                </div>
-                                                {loc.top_breeds && loc.top_breeds.length > 0 && (
-                                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                                                        <p className="text-[9px] font-black text-slate-400 uppercase mb-2">Dominant Breed</p>
-                                                        <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                                                            <div className="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
-                                                            {loc.top_breeds[0]}
-                                                        </div>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </Popup>
-                                    </CircleMarker>
-                                ))}
+                                <ClusteredMarkers groups={Object.entries(mapLocationsByType).map(([type, locs]) => {
+                                    const color = type === 'all' ? DEFAULT_MAP_COLOR : (SPECIES_COLORS[type] || DEFAULT_MAP_COLOR);
+                                    return { type, locations: locs, fillColor: color.fill, borderColor: color.border };
+                                })} />
                             </MapContainer>
 
                             {/* FLOATING LEGEND */}
                             <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl z-[1000] border border-slate-100 max-w-xs">
                                 <h4 className="text-xs font-black text-slate-800 uppercase mb-3 flex items-center gap-2">
                                     <Info size={14} className="text-blue-500" />
-                                    Austin Insights
+                                    {city} Insights
                                 </h4>
                                 <div className="space-y-2 text-[11px] text-slate-600 font-medium">
                                     <p>• Bubbles scale by adoption density.</p>
-                                    <p>• <span className="text-blue-600 font-bold">Blue</span> represents Dogs/Other species.</p>
-                                    <p>• <span className="text-amber-600 font-bold">Orange</span> indicates Cat hotspots.</p>
+                                    {speciesFilter.length === 0 ? (
+                                        <p>• <span className="text-blue-600 font-bold">Blue</span> represents all species.</p>
+                                    ) : (
+                                        speciesFilter.map(type => {
+                                            const c = SPECIES_COLORS[type];
+                                            return c ? (
+                                                <p key={type}>• <span style={{ color: c.border }} className="font-bold">{c.label}</span> shown in <span style={{ color: c.border }} className="font-bold">{type === 'Cat' ? 'Orange' : type === 'Dog' ? 'Blue' : type === 'Bird' ? 'Green' : 'Purple'}</span>.</p>
+                                            ) : null;
+                                        })
+                                    )}
                                 </div>
                             </div>
                         </div>
