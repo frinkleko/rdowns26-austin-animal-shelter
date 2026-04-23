@@ -1,0 +1,7 @@
+Model,Macro-F1,Weighted-F1,Euthanasia Recall,AUC-ROC
+Zero-Rule,0.1055,0.1889,0.0,0.5
+Logistic Regression,0.5488,0.5792,0.5276,0.8409
+Random Forest (no imbalance handling),0.438,0.5085,0.3647,0.8341
+Random Forest + class weights,0.4734,0.4645,0.6943,0.8289
+Random Forest + SMOTE,0.4989,0.4924,0.7142,0.8328
+Random Forest + both (ours),0.4989,0.4924,0.7142,0.8328
