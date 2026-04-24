@@ -283,32 +283,49 @@ def main():
     COL_AGE   = "Intake_Age_upon_Intake"
     COL_BREED = "Intake_Breed"
 
+    # Group rows by species
+    rows_by_species = defaultdict(list)
+    for row in rows:
+        species = map_species(row.get(COL_TYPE, ""))
+        rows_by_species[species].append(row)
+
     print("\nMatching (nonlinear scoring with breed similarity)...")
     total_score = 0.0
-    for i, row in enumerate(rows):
-        species_tw = map_species(row.get(COL_TYPE, ""))
-        candidates = tw_by_species.get(species_tw, tw_with_pic)
+    # Initialize album_file to empty
+    for row in rows:
+        row["album_file"] = ""
 
-        color_tags   = normalize_color(row.get(COL_COLOR, ""))
-        sex          = map_sex(row.get(COL_SEX, ""))
-        age          = map_age(row.get(COL_AGE, ""))
-        size         = infer_size(row.get(COL_BREED, ""))
-        breed_tokens = breed_to_tokens(row.get(COL_BREED, ""))
-
+    assignments = []
+    for tw_idx, tw in enumerate(tw_with_pic):
+        species = tw["animal_kind"].strip()
+        candidates = rows_by_species.get(species, [])
         best_score = -1.0
-        best_url = ""
-        for tw in candidates:
+        best_row = None
+        for row in candidates:
+            color_tags = normalize_color(row.get(COL_COLOR, ""))
+            sex = map_sex(row.get(COL_SEX, ""))
+            age = map_age(row.get(COL_AGE, ""))
+            size = infer_size(row.get(COL_BREED, ""))
+            breed_tokens = breed_to_tokens(row.get(COL_BREED, ""))
             s = compute_score(color_tags, sex, age, size, breed_tokens, tw)
             if s > best_score:
                 best_score = s
-                best_url = tw["album_file"]
+                best_row = row
+        if best_row is not None:
+            row_idx = rows.index(best_row)
+            assignments.append((best_score, tw_idx, row_idx))
+        if (tw_idx + 1) % 100 == 0:
+            print(f"  Processed {tw_idx + 1}/{len(tw_with_pic)} Taiwan images")
 
-        row["album_file"] = best_url
-        total_score += best_score
-
-        if (i + 1) % 20000 == 0:
-            avg_so_far = total_score / (i + 1)
-            print(f"  {i + 1}/{len(rows)}  (avg score so far: {avg_so_far:.4f})")
+    # Sort by score descending
+    assignments.sort(reverse=True)
+    print(f"  Found {len(assignments)} potential assignments")
+    assigned_rows = set()
+    for score, tw_idx, row_idx in assignments:
+        if row_idx not in assigned_rows:
+            rows[row_idx]["album_file"] = tw_with_pic[tw_idx]["album_file"]
+            assigned_rows.add(row_idx)
+            total_score += score
 
     IMAGES_CSV = os.path.join("../data", "images.csv")
     with open(IMAGES_CSV, "w", encoding="utf-8", newline="") as f:
@@ -320,8 +337,8 @@ def main():
                 "album_file": row.get("album_file", ""),
             })
 
-    avg_score = total_score / len(rows)
-    matched = sum(1 for r in rows if r.get("album_file", "").strip())
+    avg_score = total_score / len(assigned_rows) if assigned_rows else 0.0
+    matched = len(assigned_rows)
     print(f"\nDone! Wrote {len(rows)} rows -> {IMAGES_CSV}")
     print(f"  Records with photos: {matched}/{len(rows)}")
     print(f"  Average similarity:  {avg_score:.4f}  (range 0.0 - 1.0)")
